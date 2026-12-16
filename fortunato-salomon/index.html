@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Fortunato Salomón · Implantes y rehabilitación oral en Almagro (demo)</title>
+<meta name="description" content="Centro Odontológico de Alta Complejidad en Av. Córdoba 3266, Almagro. Implantes dentales, All-on-4, prótesis, ortodoncia, carillas y estética orofacial. Más de 36 años de experiencia.">
+<meta name="theme-color" content="#0c2340">
+<link rel="icon" href="img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/portada.webp" imagesrcset="img/portada-sm.webp 760w, img/portada.webp 1338w" imagesizes="100vw" fetchpriority="high">
+<style>
+:root{
+  --azul:#0c2340; --azul-2:#14335c; --azul-3:#1d4677;
+  --oro:#b8924a; --oro-claro:#dcc08a; --oro-osc:#86662a;
+  --tinta:#13213a; --suave:#56647a; --papel:#fbfaf7; --hueso:#f4f0e8; --linea:#e6dfd2;
+  --teal:#62b9af; --wa:#1fa855; --wa-osc:#168a45;
+  --radio:18px; --sombra:0 24px 50px -28px rgb(12 35 64/.45);
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(2.15rem,5.2vw,3.5rem)}
+h3{font-size:1.6rem}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:300;background:var(--azul);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Etiqueta chica arriba de cada título */
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oro-osc)}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+.sec-azul .eyebrow{color:var(--oro-claro)}
+.lead{color:var(--suave);font-size:1.08rem;max-width:60ch}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:.85em 1.6em;border-radius:999px;border:0;font:700 1rem/1.1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn svg{width:1.2em;height:1.2em;flex:none}
+.btn-oro{background:linear-gradient(135deg,#c9a560,#a98238);color:#fff;box-shadow:0 12px 26px -12px rgb(169 130 56/.8)}
+.btn-oro:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgb(169 130 56/.9)}
+.btn-azul{background:var(--azul);color:#fff}
+.btn-azul:hover{background:var(--azul-2);transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa-osc);transform:translateY(-2px)}
+.btn-linea{background:transparent;color:var(--azul);box-shadow:inset 0 0 0 1.5px rgb(12 35 64/.3)}
+.btn-linea:hover{box-shadow:inset 0 0 0 1.5px var(--azul)}
+.link-flecha{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--azul);text-decoration:none;min-height:44px}
+.link-flecha span{transition:transform .25s var(--ease)}
+.link-flecha:hover span{transform:translateX(4px)}
+
+/* Aviso demo */
+.demo-aviso{background:var(--azul);color:#dfe6f0;font-size:.8rem;text-align:center;padding:7px 14px;font-weight:600;letter-spacing:.02em}
+.demo-aviso b{color:var(--oro-claro)}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:60;background:rgb(251 250 247/.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.top.scrolled{border-color:var(--linea);box-shadow:0 10px 30px -24px rgb(12 35 64/.5)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:72px}
+.marca{display:block;flex:none}
+.marca img{width:190px;height:auto}
+.nav{display:none;gap:28px;font-weight:600;font-size:.95rem}
+.nav a{text-decoration:none;position:relative;padding:8px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after{transform:scaleX(1)}
+.top-acc{display:flex;align-items:center;gap:10px}
+.top-tel{display:none;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--azul);min-height:44px;align-items:center;gap:8px}
+.top-tel svg{width:18px;height:18px;color:var(--oro-osc)}
+.top .btn{min-height:44px;padding:.6em 1.15em;font-size:.9rem}
+@media(min-width:1000px){.nav{display:flex}.top-tel{display:inline-flex}.marca img{width:220px}}
+@media(max-width:380px){.marca img{width:160px}.top .btn{padding:.6em .9em}}
+
+/* Portada */
+.hero{position:relative;background:#eef0f1;overflow:hidden;isolation:isolate}
+.hero-foto{position:relative;aspect-ratio:4/3;overflow:hidden}
+.hero-foto img{width:100%;height:100%;object-fit:cover;object-position:18% 30%;animation:heroZoom 2.4s var(--ease) both}
+.hero-foto::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(to top,var(--papel),transparent)}
+.hero-cuerpo{position:relative;padding:6px 0 56px;background:var(--papel)}
+.hero-cuerpo .wrap>*{animation:subir .9s var(--ease) both}
+.hero-cuerpo .wrap>*:nth-child(2){animation-delay:.08s}
+.hero-cuerpo .wrap>*:nth-child(3){animation-delay:.16s}
+.hero-cuerpo .wrap>*:nth-child(4){animation-delay:.24s}
+.hero-cuerpo .wrap>*:nth-child(5){animation-delay:.32s}
+.hero h1{font-size:clamp(2.55rem,8.6vw,4.6rem);margin:16px 0 18px;color:var(--azul)}
+.hero h1 em{font-style:italic;color:var(--oro-osc);font-weight:500}
+.hero .lead{margin-bottom:26px}
+.hero-acc{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.hero-datos{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.chip{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:9px 16px 9px 10px;font-size:.88rem;font-weight:600;color:var(--tinta);text-decoration:none;box-shadow:0 8px 22px -18px rgb(12 35 64/.5)}
+.chip .g{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px var(--linea)}
+.chip .g svg{width:16px;height:16px}
+.estrellas{color:var(--oro);letter-spacing:1px;font-size:.95rem}
+.chip b{font-size:1rem}
+.chip svg.ic{width:18px;height:18px;color:var(--oro-osc)}
+@media(min-width:960px){
+  .hero{min-height:min(760px,calc(100svh - 104px));display:grid;align-items:center}
+  .hero-foto{position:absolute;inset:0;aspect-ratio:auto}
+  .hero-foto img{object-position:left 30%}
+  .hero-foto::after{inset:0;height:auto;background:linear-gradient(90deg,rgb(251 250 247/0) 30%,rgb(251 250 247/.82) 52%,rgb(251 250 247/.97) 68%)}
+  .hero-cuerpo{background:none;padding:80px 0}
+  .hero-cuerpo .wrap{display:grid;grid-template-columns:1fr 1fr}
+  .hero-cuerpo .wrap>*{grid-column:2}
+}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes subir{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Cifras */
+.cifras{background:var(--azul);color:#fff;position:relative;overflow:hidden}
+.cifras::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 85% 0%,rgb(184 146 74/.22),transparent 60%),radial-gradient(50% 100% at 0% 100%,rgb(29 70 119/.8),transparent 70%)}
+.cifras .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:34px 18px;padding:54px 0}
+.cifra{border-left:1px solid rgb(220 192 138/.35);padding-left:16px}
+.cifra .n{font-family:var(--serif);font-size:clamp(2.5rem,7vw,3.6rem);line-height:1;color:var(--oro-claro);font-weight:600;font-variant-numeric:tabular-nums}
+.cifra .t{font-size:.92rem;color:#c9d3e1;margin-top:8px;max-width:22ch}
+@media(min-width:860px){.cifras .wrap{grid-template-columns:repeat(4,1fr);padding:64px 0}}
+
+/* Secciones */
+.sec{padding:clamp(72px,10vw,120px) 0}
+.sec-hueso{background:var(--hueso)}
+.sec-azul{background:var(--azul);color:#fff}
+.cabeza{display:grid;gap:16px;margin-bottom:44px;max-width:760px}
+.cabeza h2{color:var(--azul)}
+.sec-azul .cabeza h2{color:#fff}
+.sec-azul .lead{color:#c9d3e1}
+
+/* Implantes destacados */
+.implantes{display:grid;gap:44px;align-items:center}
+.implantes-foto{position:relative;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);background:#fff}
+.implantes-foto img{width:100%;height:auto}
+.marco-oro{position:absolute;inset:14px;border:1px solid rgb(184 146 74/.5);border-radius:12px;pointer-events:none}
+.ventajas{display:grid;gap:16px;margin:28px 0 30px;padding:0;list-style:none}
+.ventajas li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.ventajas .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--linea);color:var(--oro-osc)}
+.ventajas .ic svg{width:22px;height:22px}
+.ventajas b{display:block;color:var(--azul)}
+.ventajas span{color:var(--suave);font-size:.95rem}
+.nota{font-size:.82rem;color:var(--suave);margin-top:14px}
+@media(min-width:960px){.implantes{grid-template-columns:1.1fr 1fr;gap:72px}}
+
+/* Tratamientos */
+.trat-grid{display:grid;gap:18px}
+@media(min-width:700px){.trat-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.trat-grid{grid-template-columns:repeat(3,1fr)}}
+.trat{position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:30px 26px 24px;display:flex;flex-direction:column;gap:14px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.trat::before{content:"";position:absolute;left:26px;right:26px;top:-1px;height:2px;background:linear-gradient(90deg,var(--oro),transparent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.trat:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:#d9cfbc}
+.trat:hover::before{transform:scaleX(1)}
+.trat .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:var(--oro-claro)}
+.trat .ic svg{width:26px;height:26px}
+.trat h3{color:var(--azul)}
+.trat p{color:var(--suave);font-size:.96rem;flex:1}
+.trat .link-flecha{font-size:.92rem}
+.trat.dest{background:var(--azul);border-color:var(--azul);color:#fff}
+.trat.dest .ic{background:var(--oro);color:#fff}
+.trat.dest h3{color:#fff}
+.trat.dest p{color:#c9d3e1}
+.trat.dest .link-flecha{color:var(--oro-claro)}
+.trat .tag{position:absolute;top:22px;right:22px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--azul);background:var(--oro-claro);padding:5px 10px;border-radius:999px}
+.orto-fotos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.orto-fotos figure{margin:0;position:relative;border-radius:var(--radio);overflow:hidden}
+.orto-fotos img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .8s var(--ease)}
+.orto-fotos figure:hover img{transform:scale(1.04)}
+.orto-fotos figcaption{position:absolute;left:12px;bottom:12px;background:rgb(12 35 64/.82);color:#fff;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* Por qué */
+.porque{display:grid;gap:44px;align-items:center}
+.porque-fotos{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:end}
+.porque-fotos img{border-radius:var(--radio);width:100%;height:auto;object-fit:cover}
+.porque-fotos .f1{aspect-ratio:4/5}
+.porque-fotos .f2{aspect-ratio:1;margin-bottom:-28px}
+.sello{position:absolute;left:50%;top:-22px;transform:translateX(-50%);background:var(--azul);color:#fff;border-radius:999px;padding:10px 18px;font-size:.82rem;font-weight:700;display:flex;gap:8px;align-items:center;white-space:nowrap;box-shadow:var(--sombra)}
+.sello svg{width:18px;height:18px;color:var(--oro-claro)}
+.lista-oro{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px}
+.lista-oro li{display:grid;grid-template-columns:28px 1fr;gap:14px;color:var(--suave)}
+.lista-oro li::before{content:"";width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,var(--oro) 0 4px,transparent 5px),rgb(184 146 74/.14)}
+.lista-oro b{color:var(--azul)}
+@media(min-width:960px){.porque{grid-template-columns:1fr 1.05fr;gap:80px}}
+
+/* Equipo */
+.director{display:grid;gap:30px;align-items:center;background:rgb(255 255 255/.04);border:1px solid rgb(220 192 138/.25);border-radius:24px;padding:26px;margin-bottom:28px}
+.director img{width:150px;height:150px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--azul),0 0 0 5px var(--oro)}
+.director h3{font-size:2rem;color:#fff}
+.director .rol{color:var(--oro-claro);font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 14px}
+.director p{color:#c9d3e1}
+@media(min-width:820px){.director{grid-template-columns:auto 1fr;padding:38px 44px;gap:44px}.director img{width:190px;height:190px}}
+.equipo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(min-width:960px){.equipo{grid-template-columns:repeat(4,1fr);gap:22px}}
+.prof{margin:0;text-align:left}
+.prof .foto{border-radius:16px;overflow:hidden;background:#cfe9e5;aspect-ratio:1}
+.prof img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform .7s var(--ease)}
+.prof:hover img{transform:scale(1.05)}
+.prof figcaption{padding:14px 2px 0}
+.prof b{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:#fff;line-height:1.15}
+.prof span{display:block;font-size:.88rem;color:var(--oro-claro);margin-top:4px}
+
+/* Opiniones */
+.opi-top{display:grid;gap:30px;margin-bottom:40px;align-items:end}
+.nota-google{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid var(--linea);border-radius:22px;padding:22px 26px;box-shadow:var(--sombra)}
+.nota-google .num{font-family:var(--serif);font-size:4.2rem;line-height:.9;color:var(--azul);font-weight:600}
+.nota-google .estrellas{font-size:1.15rem}
+.nota-google small{display:block;color:var(--suave);font-size:.86rem}
+.barras{display:grid;gap:6px;margin-top:10px;min-width:160px}
+.barra{display:grid;grid-template-columns:12px 1fr 24px;gap:8px;align-items:center;font-size:.76rem;color:var(--suave)}
+.barra i{display:block;height:6px;border-radius:6px;background:var(--hueso);overflow:hidden}
+.barra i::after{content:"";display:block;height:100%;width:var(--v);background:var(--oro);border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) .2s}
+.visible .barra i::after{transform:scaleX(1)}
+@media(min-width:960px){.opi-top{grid-template-columns:1.2fr auto}}
+.opis{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;scrollbar-width:thin}
+.opi{scroll-snap-align:start;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:28px 26px;display:flex;flex-direction:column;gap:16px;margin:0}
+.opi blockquote{margin:0;font-family:var(--serif);font-size:1.32rem;line-height:1.35;color:var(--tinta);font-weight:500}
+.opi blockquote::before{content:"“";display:block;font-size:3.4rem;line-height:.6;color:var(--oro);margin-bottom:6px}
+.opi figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:.9rem}
+.opi .ini{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--azul);color:var(--oro-claro);font-weight:800}
+.opi figcaption small{display:block;color:var(--suave)}
+@media(min-width:960px){.opis{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);overflow:visible;padding:0;margin:0}}
+.opi-pie{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+
+/* Urgencias */
+.urgencia{position:relative;overflow:hidden;background:linear-gradient(120deg,var(--azul) 0%,var(--azul-3) 100%);border-radius:26px;color:#fff;padding:40px 28px;display:grid;gap:22px;align-items:center}
+.urgencia::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:1px solid rgb(220 192 138/.35);box-shadow:0 0 0 40px rgb(220 192 138/.05),0 0 0 80px rgb(220 192 138/.04)}
+.urgencia h2{font-size:clamp(1.9rem,4.5vw,2.8rem);position:relative}
+.urgencia p{color:#c9d3e1;position:relative;max-width:52ch}
+.urgencia .btn{position:relative;justify-self:start}
+@media(min-width:860px){.urgencia{grid-template-columns:1fr auto;padding:54px 60px}}
+
+/* Preguntas */
+.faq{display:grid;gap:12px;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:0 22px;transition:border-color .3s}
+.faq details[open]{border-color:#d6c6a4}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;color:var(--azul);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--oro-osc);border-bottom:2px solid var(--oro-osc);transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.faq details p{padding:0 0 22px;color:var(--suave)}
+.aviso-confirmar{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:700;color:#7a5b16;background:#fbf1d9;border:1px dashed #d8b965;border-radius:999px;padding:6px 14px}
+
+/* Contacto */
+.contacto{display:grid;gap:30px}
+@media(min-width:960px){.contacto{grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}}
+.datos{display:grid;gap:14px}
+.dato{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--linea);text-decoration:none}
+a.dato:hover{border-color:#d6c6a4}
+.dato .ic{width:46px;height:46px;border-radius:12px;background:var(--azul);color:var(--oro-claro);display:grid;place-items:center}
+.dato .ic svg{width:22px;height:22px}
+.dato b{display:block;color:var(--azul)}
+.dato span{color:var(--suave);font-size:.94rem}
+.redes{display:flex;gap:10px;margin-top:4px}
+.redes a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linea);background:#fff;color:var(--azul);transition:background .25s,color .25s}
+.redes a:hover{background:var(--azul);color:var(--oro-claro)}
+.redes svg{width:20px;height:20px}
+.mapa{border-radius:18px;overflow:hidden;border:1px solid var(--linea);aspect-ratio:16/10;background:var(--hueso)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+.form{background:#fff;border:1px solid var(--linea);border-radius:24px;padding:28px 22px;box-shadow:var(--sombra)}
+.form h3{color:var(--azul);font-size:2rem}
+.form > p{color:var(--suave);margin:8px 0 20px;font-size:.95rem}
+.campos{display:grid;gap:16px}
+@media(min-width:560px){.campos{grid-template-columns:1fr 1fr}.campos .full{grid-column:1/-1}}
+.campo label,.campo legend{display:block;font-weight:700;font-size:.88rem;margin-bottom:7px;color:var(--azul)}
+.campo input,.campo select,.campo textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--linea);background:var(--papel);font:500 1rem var(--sans);color:var(--tinta);transition:border-color .2s,box-shadow .2s}
+.campo textarea{min-height:96px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 4px rgb(184 146 74/.18)}
+fieldset.campo{border:0;padding:0;margin:0;min-width:0}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opciones label{margin:0;font-weight:600;font-size:.92rem;color:var(--tinta)}
+.opciones input{position:absolute;opacity:0;width:1px;height:1px}
+.opciones span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linea);background:var(--papel);cursor:pointer;transition:all .2s}
+.opciones input:checked + span{background:var(--azul);border-color:var(--azul);color:#fff}
+.opciones input:focus-visible + span{outline:3px solid var(--oro);outline-offset:2px}
+.form .btn{width:100%;margin-top:20px}
+.form-nota{font-size:.8rem;color:var(--suave);margin-top:12px;text-align:center}
+.respaldo{display:none;margin-top:12px;text-align:center;font-weight:700}
+.respaldo.ver{display:block}
+
+/* Pie */
+.pie{background:#081a31;color:#b8c4d6;padding:64px 0 120px;font-size:.93rem}
+.pie .wrap{display:grid;gap:34px}
+@media(min-width:860px){.pie .wrap{grid-template-columns:1.4fr 1fr 1fr}.pie{padding-bottom:56px}}
+.pie img{width:230px;height:auto}
+.pie h4{margin:0 0 12px;color:#fff;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase}
+.pie a{text-decoration:none}
+.pie a:hover{color:#fff}
+.pie ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.pie-fin{grid-column:1/-1;border-top:1px solid rgb(255 255 255/.1);padding-top:22px;font-size:.82rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* WhatsApp */
+.wa-flot{position:fixed;right:22px;bottom:22px;z-index:70;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:none;place-items:center;box-shadow:0 14px 30px -10px rgb(22 138 69/.7);transition:transform .25s var(--ease)}
+.wa-flot:hover{transform:scale(1.07)}
+.wa-flot svg{width:32px;height:32px}
+.wa-flot::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:pulso 2.6s ease-out infinite}
+@keyframes pulso{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.barra-movil{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1.35fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgb(255 255 255/.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .4s var(--ease)}
+.barra-movil.ver{transform:none}
+.barra-movil .btn{min-height:48px;padding:.6em .8em;font-size:.95rem}
+@media(min-width:960px){.barra-movil{display:none}.wa-flot{display:grid}}
+
+/* Aparición al bajar */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rev.visible{opacity:1;transform:none}
+.rev-d1{transition-delay:.1s}.rev-d2{transition-delay:.2s}.rev-d3{transition-delay:.3s}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rev{opacity:1;transform:none}
+  .barra i::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="demo-aviso" role="note"><b>Demo de muestra</b> · no es el sitio oficial del Dr. Fortunato Salomón</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="marca" href="#contenido" aria-label="Dr. Fortunato Salomón, Odontología de Alta Complejidad, inicio">
+      <img src="img/logo.png" alt="Dr. Fortunato Salomón · Odontología de Alta Complejidad" width="900" height="181">
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#implantes">Implantes</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="top-acc">
+      <a class="top-tel" href="tel:+541148660444">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        011 4866-0444
+      </a>
+      <a class="btn btn-oro" href="#turno">Pedí tu consulta</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- PORTADA -->
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-foto">
+    <img src="img/portada.webp" srcset="img/portada-sm.webp 760w, img/portada.webp 1338w" sizes="100vw" width="1338" height="891" fetchpriority="high" alt="El Dr. Fortunato Salomón en su consultorio, con su equipo atendiendo a un paciente de fondo">
+  </div>
+  <div class="hero-cuerpo">
+    <div class="wrap">
+      <span class="eyebrow">Centro Odontológico de Alta Complejidad · Almagro</span>
+      <h1 id="h1">Implantes y rehabilitación oral de <em>alta complejidad</em></h1>
+      <p class="lead">Más de 36 años devolviendo la salud bucal y la confianza. Tratamientos a medida con planificación digital y la precisión de la odontología 3D.</p>
+      <div class="hero-acc">
+        <a class="btn btn-oro" href="#turno">Pedí tu consulta
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="link-flecha" href="#implantes">Conocé el tratamiento All-on-4 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-datos">
+        <a class="chip" href="#opiniones">
+          <span class="g" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.2-2.7l-3.5-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.2v2.8A11 11 0 0 0 12 23"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.2a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.2 7.1l3.6 2.8C6.7 7.3 9.1 5.4 12 5.4"/></svg></span>
+          <b>4,9</b> <span class="estrellas" aria-hidden="true">★★★★★</span> 90 reseñas en Google
+        </a>
+        <span class="chip">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Lun a vie 9 a 21 h · Sáb 10 a 18 h
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CIFRAS -->
+<section class="cifras" aria-label="Trayectoria en números">
+  <div class="wrap">
+    <div class="cifra rev"><div class="n">+<span data-num="36">36</span></div><p class="t">años en odontología de alta complejidad</p></div>
+    <div class="cifra rev rev-d1"><div class="n">+<span data-num="3500">3.500</span></div><p class="t">odontólogos capacitados en todo el mundo</p></div>
+    <div class="cifra rev rev-d2"><div class="n">+<span data-num="20000">20.000</span></div><p class="t">casos de éxito en implantes y rehabilitación</p></div>
+    <div class="cifra rev rev-d3"><div class="n"><span data-num="4.9" data-dec="1">4,9</span><small style="font-size:.45em;color:#fff"> ★</small></div><p class="t">de puntaje en Google, con 90 opiniones</p></div>
+  </div>
+</section>
+
+<!-- IMPLANTES -->
+<section class="sec" id="implantes" aria-labelledby="h-impl">
+  <div class="wrap implantes">
+    <div class="implantes-foto rev">
+      <img src="img/all-on-4.webp" srcset="img/all-on-4-sm.webp 640w, img/all-on-4.webp 1347w" sizes="(min-width:960px) 55vw, 100vw" width="1347" height="888" loading="lazy" alt="Esquema del tratamiento All-on-4: una arcada completa de dientes fijos sobre 4 implantes">
+      <span class="marco-oro" aria-hidden="true"></span>
+    </div>
+    <div class="rev rev-d1">
+      <span class="eyebrow">Implantología oral</span>
+      <h2 id="h-impl" style="color:var(--azul);margin:14px 0 18px">Volvé a sonreír con dientes fijos</h2>
+      <p class="lead">Restauramos sonrisas con implantes dentales de alta calidad, con soluciones funcionales y estéticas que se adaptan a cada paciente. Trabajamos con planificación digital y rehabilitación inmediata.</p>
+      <ul class="ventajas">
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 6-.7 2-1.5 3-2 6-.3 2-1 5-2 5s-1.5-3-2-5c-.3-1-.6-1.5-1-1.5s-.7.5-1 1.5c-.5 2-1 5-2 5s-1.7-3-2-5c-.5-3-1.3-4-2-6-1-3 0-6 3-6Z"/></svg></span><div><b>All-on-4: una arcada completa con solo 4 implantes</b><span>Solución fija, estética y funcional para quienes perdieron todos los dientes o usan prótesis removible.</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Carga inmediata</b><span>Dientes fijos el mismo día, según la evaluación de cada caso.*</span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4Z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg></span><div><b>Planificación digital y 3D</b><span>Aprovechamos el hueso disponible y evitamos injertos en muchos casos.</span></div></li>
+      </ul>
+      <a class="btn btn-azul" href="#turno" data-trat="Implantes / All-on-4">Consultá si sos candidato</a>
+      <p class="nota">*Según evaluación clínica. No todos los casos son candidatos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTOS -->
+<section class="sec sec-hueso" id="tratamientos" aria-labelledby="h-trat">
+  <div class="wrap">
+    <div class="cabeza rev">
+      <span class="eyebrow">Tratamientos</span>
+      <h2 id="h-trat">Todas las especialidades, en un mismo lugar</h2>
+      <p class="lead">Diagnósticos rápidos y tratamientos eficaces, con un equipo que trabaja en conjunto sobre cada caso.</p>
+    </div>
+    <div class="trat-grid">
+      <article class="trat dest rev">
+        <span class="tag">Especialidad</span>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3h8c1.5 0 2.5 1.3 2 3l-1 3H7L6 6c-.5-1.7.5-3 2-3Z"/><path d="M9 9v3h6V9M10 12v2h4v-2M10.5 14v2h3v-2M11 16v3a1 1 0 0 0 2 0v-3"/></svg></span>
+        <h3>Implantología oral</h3>
+        <p>Implantes dentales, implantes inmediatos y All-on-4, con planificación digital y rehabilitación inmediata.</p>
+        <a class="link-flecha" href="#turno" data-trat="Implantología">Consultar <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="trat rev rev-d1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10c3-2 6-3 9-3s6 1 9 3"/><path d="M5 10v3a2 2 0 0 0 2 2M9 9v5a2 2 0 0 0 2 2M13 9v5a2 2 0 0 0 2 2M17 10v3a2 2 0 0 1-2 2"/><path d="M3 10c0 6 4 9 9 9s9-3 9-9"/></svg></span>
+        <h3>Prótesis</h3>
+        <p>Prótesis fijas y removibles hechas con materiales avanzados, pensadas para darte confort, durabilidad y una apariencia natural.</p>
+        <a class="link-flecha" href="#turno" data-trat="Prótesis">Consultar <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="trat rev rev-d2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3c2 0 3 1 5 1s3-1 5-1c3 0 4 3 3 6-.7 2-1.5 3-2 6-.3 2-1 5-2 5s-1.5-3-2-5c-.3-1-.6-1.5-1-1.5s-.7.5-1 1.5c-.5 2-1 5-2 5s-1.7-3-2-5c-.5-3-1.3-4-2-6-1-3 0-6 3-6Z"/><path d="M10 8l1.5 1.5L15 6"/></svg></span>
+        <h3>Restauraciones</h3>
+        <p>Recuperá la función y la estética de tus dientes con restauraciones precisas y duraderas, con materiales de última generación.</p>
+        <a class="link-flecha" href="#turno" data-trat="Restauraciones">Consultar <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="trat rev">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12h20"/><rect x="4" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="4" height="6" rx="1"/></svg></span>
+        <h3>Ortodoncia</h3>
+        <p>Desde brackets estéticos y ortodoncia lingual hasta alineadores invisibles, para corregir la mordida y lograr una sonrisa armónica.</p>
+        <a class="link-flecha" href="#turno" data-trat="Ortodoncia">Consultar <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="trat rev rev-d1">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></span>
+        <h3>Carillas y diseño de sonrisa</h3>
+        <p>Carillas de alta calidad y diseño digital de sonrisa para corregir color, forma o tamaño, con resultados que acompañan tu rostro.</p>
+        <a class="link-flecha" href="#turno" data-trat="Carillas y diseño de sonrisa">Consultar <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="trat rev rev-d2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 13c2.5-3 5.5-4 9-1 3.5-3 6.5-2 9 1-3 4-6 6-9 6s-6-2-9-6Z"/><path d="M3 13c3 1 6 1.5 9 1.5s6-.5 9-1.5"/></svg></span>
+        <h3>Estética orofacial y blanqueamiento</h3>
+        <p>Tratamientos de estética orofacial y blanqueamiento dental para resultados naturales, duraderos y armoniosos.</p>
+        <a class="link-flecha" href="#turno" data-trat="Estética orofacial y blanqueamiento">Consultar <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+    <div class="orto-fotos">
+      <figure class="rev"><img src="img/brackets.webp" srcset="img/brackets-sm.webp 640w, img/brackets.webp 766w" sizes="(min-width:960px) 50vw, 50vw" width="766" height="551" loading="lazy" alt="Brackets estéticos de cerámica transparente"><figcaption>Brackets estéticos</figcaption></figure>
+      <figure class="rev rev-d1"><img src="img/alineadores.webp" srcset="img/alineadores-sm.webp 640w, img/alineadores.webp 766w" sizes="(min-width:960px) 50vw, 50vw" width="766" height="510" loading="lazy" alt="Paciente colocándose un alineador dental invisible"><figcaption>Alineadores invisibles</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section class="sec" aria-labelledby="h-porque">
+  <div class="wrap porque">
+    <div class="porque-fotos rev">
+      <img class="f1" src="img/dr-salomon-amin.webp" srcset="img/dr-salomon-amin-sm.webp 640w, img/dr-salomon-amin.webp 1105w" sizes="(min-width:960px) 28vw, 55vw" width="1105" height="1083" loading="lazy" alt="El Dr. Fortunato Salomón revisa un caso junto al Dr. Amín Salomón">
+      <img class="f2" src="img/equipo-atendiendo.webp" width="598" height="599" loading="lazy" alt="Dos odontólogas del equipo atendiendo a un paciente">
+      <span class="sello"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7l8-4 8 4-8 4-8-4Z"/><path d="M4 12l8 4 8-4M4 17l8 4 8-4"/></svg> Odontología 3D y planificación digital</span>
+    </div>
+    <div class="rev rev-d1">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2 style="color:var(--azul);margin:14px 0 16px">Precisión para los casos que otros no resuelven</h2>
+      <p class="lead">Atención basada en evidencia y un enfoque multidisciplinario: cada especialista suma su mirada a tu tratamiento.</p>
+      <ul class="lista-oro">
+        <li><div><b>Uno de los centros más avanzados de Buenos Aires.</b> Tecnología de diagnóstico y planificación de última generación.</div></li>
+        <li><div><b>Tratamientos a medida</b> en implantes, ortodoncia y estética facial, con la precisión de la odontología 3D.</div></li>
+        <li><div><b>Diagnósticos rápidos</b> y tratamientos eficaces en todas las especialidades.</div></li>
+        <li><div><b>Te explicamos todo antes de empezar,</b> para que tomes cada decisión con tranquilidad.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="sec sec-azul" id="equipo" aria-labelledby="h-equipo">
+  <div class="wrap">
+    <div class="cabeza rev">
+      <span class="eyebrow">Equipo</span>
+      <h2 id="h-equipo">Nuestro staff odontológico</h2>
+    </div>
+    <div class="director rev">
+      <img src="img/dr-fortunato.webp" width="520" height="520" loading="lazy" alt="Retrato del Dr. Fortunato E. Salomón">
+      <div>
+        <h3>Dr. Fortunato E. Salomón</h3>
+        <p class="rol">Director · Implantología y rehabilitación oral</p>
+        <p>Más de 36 años de experiencia en odontología de alta complejidad y referente en implantología y rehabilitación oral. Capacitó a más de 3.500 odontólogos en todo el mundo y participó en múltiples congresos internacionales. Su formación constante respalda más de 20.000 casos que devolvieron a sus pacientes la salud bucal y la confianza.</p>
+      </div>
+    </div>
+    <div class="equipo">
+      <figure class="prof rev"><div class="foto"><img src="img/dr-lalama.webp" width="480" height="480" loading="lazy" alt="Dr. Julio Lalama"></div><figcaption><b>Dr. Julio Lalama</b><span>Especialista en ortodoncia</span></figcaption></figure>
+      <figure class="prof rev rev-d1"><div class="foto"><img src="img/dra-goicoechea.webp" width="480" height="480" loading="lazy" alt="Dra. Ivana Goicoechea"></div><figcaption><b>Dra. Ivana Goicoechea</b><span>Estética orofacial</span></figcaption></figure>
+      <figure class="prof rev rev-d2"><div class="foto"><img src="img/dra-frontale.webp" width="480" height="480" loading="lazy" alt="Dra. Yamila Frontale"></div><figcaption><b>Dra. Yamila Frontale</b><span>Odontología general · Prótesis</span></figcaption></figure>
+      <figure class="prof rev rev-d3"><div class="foto"><img src="img/dr-amin.webp" width="480" height="480" loading="lazy" alt="Dr. Amín Salomón"></div><figcaption><b>Dr. Amín Salomón</b><span>Odontología general · Diseño digital de sonrisa</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="sec sec-hueso" id="opiniones" aria-labelledby="h-opi">
+  <div class="wrap">
+    <div class="opi-top">
+      <div class="cabeza rev" style="margin:0">
+        <span class="eyebrow">Opiniones</span>
+        <h2 id="h-opi">Pacientes que perdieron el miedo al dentista</h2>
+      </div>
+      <div class="nota-google rev rev-d1" id="barras">
+        <div>
+          <div class="num">4,9</div>
+          <div class="estrellas" aria-hidden="true">★★★★★</div>
+          <small>90 reseñas en Google</small>
+        </div>
+        <div class="barras" aria-label="88 reseñas de 5 estrellas, 1 de 4, ninguna de 3 ni de 2, y 1 de 1 estrella">
+          <div class="barra" aria-hidden="true">5<i style="--v:98%"></i>88</div>
+          <div class="barra" aria-hidden="true">4<i style="--v:2%"></i>1</div>
+          <div class="barra" aria-hidden="true">3<i style="--v:0%"></i>0</div>
+          <div class="barra" aria-hidden="true">2<i style="--v:0%"></i>0</div>
+          <div class="barra" aria-hidden="true">1<i style="--v:2%"></i>1</div>
+        </div>
+      </div>
+    </div>
+    <div class="opis">
+      <figure class="opi rev">
+        <blockquote>Le tengo miedo a los dentistas y si vos también les tenés miedo, podés ir con total tranquilidad. La Dra. Ivana me atendió un sábado, me explicó todo y a los 2 días de la operación ya no tenía dolor.</blockquote>
+        <figcaption><span class="ini" aria-hidden="true">M</span><span>María Fernanda<small>Reseña en Google · extracción compleja</small></span></figcaption>
+      </figure>
+      <figure class="opi rev rev-d1">
+        <blockquote>Dada la urgencia y complejidad de mi caso, recurrí a su clínica. Me da mucha tranquilidad y confianza la ética, vocación, certeza y experiencia de todo el equipo.</blockquote>
+        <figcaption><span class="ini" aria-hidden="true">I</span><span>Ismael<small>Reseña en Google · tratamiento complejo</small></span></figcaption>
+      </figure>
+      <figure class="opi rev">
+        <blockquote>Mi madre se hizo toda la boca completa con implantes. Fue una cirugía grande con injerto de hueso y salió todo perfecto. Excelente profesional, muy buena mano.</blockquote>
+        <figcaption><span class="ini" aria-hidden="true">R</span><span>Ricardo<small>Reseña en Google · implantes</small></span></figcaption>
+      </figure>
+      <figure class="opi rev rev-d1">
+        <blockquote>Su consultorio es hermoso, impecable todo. Me escuchó y enseguida me operó como corresponde. Me resolvió una infección de años.</blockquote>
+        <figcaption><span class="ini" aria-hidden="true">V</span><span>Viviana<small>Reseña en Google · cirugía</small></span></figcaption>
+      </figure>
+    </div>
+    <div class="opi-pie">
+      <a class="btn btn-azul" href="#turno">Pedí tu consulta</a>
+      <a class="link-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Dr.+Fortunato+Salom%C3%B3n+Centro+Odontol%C3%B3gico+de+Alta+Complejidad" target="_blank" rel="noopener">Ver todas las reseñas en Google <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCIAS -->
+<section class="sec" style="padding-bottom:0" aria-labelledby="h-urg">
+  <div class="wrap">
+    <div class="urgencia rev">
+      <div>
+        <span class="eyebrow" style="color:var(--oro-claro)">Urgencias</span>
+        <h2 id="h-urg" style="margin:12px 0 12px">¿Tenés dolor o una urgencia?</h2>
+        <p>Escribinos por WhatsApp, contanos qué te pasa y te damos el primer turno disponible. Atendemos de lunes a viernes de 9 a 21 h y los sábados de 10 a 18 h.</p>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/5491130706271?text=Hola%2C%20tengo%20una%20urgencia%20odontol%C3%B3gica%20y%20quisiera%20un%20turno." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
+        Tengo una urgencia
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="sec" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="cabeza rev">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 id="h-faq">Lo que más nos preguntan sobre implantes</h2>
+      <span class="aviso-confirmar">Respuestas de ejemplo, a confirmar con el consultorio</span>
+    </div>
+    <div class="faq">
+      <details class="rev"><summary>¿Duele colocarse un implante?</summary><p>La colocación se hace con anestesia local, así que durante el procedimiento no deberías sentir dolor. Los días siguientes puede haber molestias leves que se controlan con la medicación indicada.</p></details>
+      <details class="rev"><summary>¿Puedo salir con dientes fijos el mismo día?</summary><p>En muchos casos sí, con implantes de carga inmediata o con All-on-4. Depende de la cantidad y la calidad del hueso, y lo definimos en la consulta con estudios 3D.</p></details>
+      <details class="rev"><summary>¿Soy candidato para All-on-4?</summary><p>Suele estar indicado para quienes perdieron todos los dientes de una arcada o usan prótesis removible. Con la evaluación clínica y la planificación digital te decimos si es la mejor opción para vos.</p></details>
+      <details class="rev"><summary>¿Necesito un injerto de hueso?</summary><p>No siempre. La planificación digital permite aprovechar el hueso disponible y en muchos casos evitar injertos. Si hace falta, te lo explicamos antes de empezar.</p></details>
+      <details class="rev"><summary>¿Cuánto dura un implante?</summary><p>Con buena higiene y controles periódicos, un implante puede durar muchos años. En cada control revisamos el implante y la prótesis.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec sec-hueso" id="contacto" aria-labelledby="h-cont">
+  <div class="wrap">
+    <div class="cabeza rev">
+      <span class="eyebrow">Contacto</span>
+      <h2 id="h-cont">Pedí tu consulta</h2>
+      <p class="lead">Completá tus datos y te abrimos WhatsApp con el mensaje listo para enviar.</p>
+    </div>
+    <div class="contacto">
+      <div class="datos rev">
+        <a class="dato" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+C%C3%B3rdoba+3266%2C+CABA" target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <div><b>Av. Córdoba 3266, 2° piso</b><span>Almagro, CABA (C1187) · Cómo llegar →</span></div>
+        </a>
+        <a class="dato" href="https://wa.me/5491130706271?text=Hola%2C%20quisiera%20pedir%20una%20consulta." target="_blank" rel="noopener">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span>
+          <div><b>WhatsApp +54 9 11 3070-6271</b><span>Escribinos y te respondemos</span></div>
+        </a>
+        <a class="dato" href="tel:+541148660444">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <div><b>011 4866-0444</b><span>Teléfono fijo</span></div>
+        </a>
+        <a class="dato" href="mailto:info@fortunatosalomon.com">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <div><b>info@fortunatosalomon.com</b><span>Consultas por mail</span></div>
+        </a>
+        <div class="dato">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><b>Horarios</b><span>Lunes a viernes de 9 a 21 h<br>Sábados de 10 a 18 h</span></div>
+        </div>
+        <div class="redes" aria-label="Redes sociales">
+          <a href="https://www.instagram.com/drfortunatosalomon/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/drfortunatosalomon" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/fortunato-ernesto-salom%C3%B3n-05830578/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4v11H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM10 9h4v1.6A4 4 0 0 1 17.5 9c3 0 3.5 2 3.5 4.6V20h-4v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20h-4z"/></svg></a>
+        </div>
+        <div class="mapa" id="mapa">
+          <iframe title="Mapa: Av. Córdoba 3266, Almagro" src="https://www.google.com/maps?q=-34.5980757,-58.4128242&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <form class="form rev rev-d1" id="turno" novalidate>
+        <h3>Contanos qué necesitás</h3>
+        <p>Sin compromiso. Te respondemos por WhatsApp en el horario de atención.</p>
+        <div class="campos">
+          <div class="campo">
+            <label for="f-nombre">Nombre y apellido</label>
+            <input id="f-nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="f-trat">Tratamiento</label>
+            <select id="f-trat" name="tratamiento">
+              <option>Implantología</option>
+              <option>Implantes / All-on-4</option>
+              <option>Prótesis</option>
+              <option>Restauraciones</option>
+              <option>Ortodoncia</option>
+              <option>Carillas y diseño de sonrisa</option>
+              <option>Estética orofacial y blanqueamiento</option>
+              <option>No sé, quiero una evaluación</option>
+            </select>
+          </div>
+          <fieldset class="campo full">
+            <legend>Motivo</legend>
+            <div class="opciones">
+              <label><input type="radio" name="motivo" value="Primera consulta" checked><span>Primera consulta</span></label>
+              <label><input type="radio" name="motivo" value="Urgencia"><span>Urgencia</span></label>
+              <label><input type="radio" name="motivo" value="Ya soy paciente"><span>Ya soy paciente</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="campo full">
+            <legend>¿Cuándo te queda mejor?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="horario" value="mañana (9 a 13 h)" checked><span>Mañana</span></label>
+              <label><input type="radio" name="horario" value="tarde (13 a 18 h)"><span>Tarde</span></label>
+              <label><input type="radio" name="horario" value="después de las 18 h"><span>Después de las 18</span></label>
+              <label><input type="radio" name="horario" value="sábado"><span>Sábado</span></label>
+            </div>
+          </fieldset>
+          <div class="campo full">
+            <label for="f-msg">Mensaje (opcional)</label>
+            <textarea id="f-msg" name="mensaje" placeholder="Por ejemplo: uso prótesis removible y quiero saber si puedo tener dientes fijos."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-wa" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Enviar por WhatsApp
+        </button>
+        <p class="form-nota">Se abre WhatsApp con tu mensaje armado. Vos decidís cuándo enviarlo.</p>
+        <a class="respaldo" id="respaldo" href="#" target="_blank" rel="noopener">¿No se abrió? Tocá acá para ir a WhatsApp</a>
+        <p class="sr" aria-live="polite" id="f-estado"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div>
+      <img src="img/logo-blanco.png" alt="Dr. Fortunato Salomón · Odontología de Alta Complejidad" width="900" height="181" loading="lazy">
+      <p style="margin-top:16px;max-width:38ch">Implantología, rehabilitación oral, ortodoncia y estética con más de 36 años de experiencia.</p>
+    </div>
+    <div>
+      <h4>Visitanos</h4>
+      <ul>
+        <li>Av. Córdoba 3266, 2° piso</li>
+        <li>Almagro, CABA (C1187)</li>
+        <li>Lun a vie 9 a 21 h · Sáb 10 a 18 h</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/5491130706271" target="_blank" rel="noopener">WhatsApp +54 9 11 3070-6271</a></li>
+        <li><a href="tel:+541148660444">011 4866-0444</a></li>
+        <li><a href="mailto:info@fortunatosalomon.com">info@fortunatosalomon.com</a></li>
+        <li><a href="https://www.instagram.com/drfortunatosalomon/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/drfortunatosalomon" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </div>
+    <div class="pie-fin">
+      <span>© Dr. Fortunato Salomón · Centro Odontológico de Alta Complejidad</span>
+      <span>Demo de muestra, no es el sitio oficial</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flot" href="https://wa.me/5491130706271?text=Hola%2C%20quisiera%20pedir%20una%20consulta." target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<div class="barra-movil" id="barra-movil">
+  <a class="btn btn-linea" href="tel:+541148660444" aria-label="Llamar al 011 4866-0444">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+    Llamar
+  </a>
+  <a class="btn btn-wa" href="https://wa.me/5491130706271?text=Hola%2C%20quisiera%20pedir%20una%20consulta." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  var WA = '5491130706271';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Sombra del encabezado al bajar
+  var top = document.getElementById('top');
+  var barra = document.getElementById('barra-movil');
+  var hero = document.querySelector('.hero');
+  function onScroll(){
+    var y = window.scrollY;
+    top.classList.toggle('scrolled', y > 8);
+    var limite = hero ? hero.offsetHeight * 0.6 : 400;
+    barra.classList.toggle('ver', y > limite);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Aparición de secciones y cifras que cuentan
+  function contar(el){
+    var fin = parseFloat(el.dataset.num), dec = parseInt(el.dataset.dec || '0', 10);
+    var fmt = function(v){ return v.toLocaleString('es-AR', {minimumFractionDigits:dec, maximumFractionDigits:dec}); };
+    if (reduce){ el.textContent = fmt(fin); return; }
+    var t0 = null, dur = 1600;
+    function paso(t){
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(dec ? Math.round(fin * e * 10) / 10 : Math.round(fin * e));
+      if (p < 1) requestAnimationFrame(paso);
+    }
+    el.textContent = fmt(0);
+    requestAnimationFrame(paso);
+  }
+  var nums = document.querySelectorAll('[data-num]');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('visible');
+        en.target.querySelectorAll('[data-num]').forEach(contar);
+        io.unobserve(en.target);
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.rev, #barras').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rev, #barras').forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  // Botones "Consultar" eligen el tratamiento en el formulario
+  var sel = document.getElementById('f-trat');
+  document.querySelectorAll('[data-trat]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var v = a.dataset.trat;
+      for (var i = 0; i < sel.options.length; i++){
+        if (sel.options[i].text === v){ sel.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  // Formulario: arma el mensaje y abre WhatsApp
+  var form = document.getElementById('turno');
+  var respaldo = document.getElementById('respaldo');
+  var estado = document.getElementById('f-estado');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nombre = form.nombre.value.trim();
+    if (!nombre){
+      form.nombre.focus();
+      form.nombre.setAttribute('aria-invalid','true');
+      estado.textContent = 'Completá tu nombre para seguir.';
+      return;
+    }
+    form.nombre.removeAttribute('aria-invalid');
+    var motivo = form.querySelector('[name=motivo]:checked').value;
+    var horario = form.querySelector('[name=horario]:checked').value;
+    var msj = 'Hola, soy ' + nombre + '. ' +
+      (motivo === 'Urgencia' ? 'Tengo una urgencia. ' : motivo === 'Ya soy paciente' ? 'Ya soy paciente. ' : 'Quisiera pedir una primera consulta. ') +
+      'Tratamiento: ' + sel.value + '. ' +
+      'Me queda mejor: ' + horario + '.' +
+      (form.mensaje.value.trim() ? ' ' + form.mensaje.value.trim() : '');
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msj);
+    respaldo.href = url;
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w){ respaldo.classList.add('ver'); }
+    estado.textContent = 'Abrimos WhatsApp con tu mensaje.';
+  });
+})();
+</script>
+</body>
+</html>
