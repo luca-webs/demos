@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odontología Caballito · Implantes, ortodoncia y odontopediatría en Caballito (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo de muestra para Odontología Caballito, Av. Rivadavia 4704. Especialistas en implantes, ortodoncia, endodoncia, periodoncia, blanqueamiento y odontopediatría. Pedí tu turno por WhatsApp.">
+<meta name="theme-color" content="#0A7A90">
+<link rel="icon" href="img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/consultorio-portada.webp" imagesrcset="img/consultorio-portada-sm.webp 640w, img/consultorio-portada.webp 1349w" imagesizes="(min-width: 960px) 50vw, 100vw" fetchpriority="high">
+<style>
+  /* ============ Sistema visual ============ */
+  :root {
+    --tinta: #0C2E38;
+    --tinta-suave: #49646D;
+    --agua-50: #F2FAFC;
+    --agua-100: #DDF3F8;
+    --agua-200: #B9E7F1;
+    --marca: #22BFDD;          /* celeste del logo, solo decorativo */
+    --marca-fuerte: #0A7A90;   /* turquesa para botones y textos (contraste AA con blanco) */
+    --marca-oscura: #075E6F;
+    --arena: #FFF5EA;
+    --durazno: #F4B27A;
+    --estrella: #E79A2B;
+    --wa: #128C4A;
+    --wa-oscuro: #0D6E3A;
+    --blanco: #FFFFFF;
+    --borde: rgba(12, 46, 56, .12);
+    --sombra: 0 1px 2px rgba(12,46,56,.06), 0 12px 32px -12px rgba(12,46,56,.22);
+    --radio: 20px;
+    --radio-chico: 12px;
+    --display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --texto: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.2, .7, .1, 1);
+    --header: 68px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 16px); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--texto); color: var(--tinta); background: var(--blanco); line-height: 1.6; font-size: 1.0625rem; -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.08; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--marca-fuerte); outline-offset: 3px; border-radius: 6px; }
+  .contenedor { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .visualmente-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .saltar { position: absolute; left: 12px; top: -60px; z-index: 200; background: var(--tinta); color: var(--blanco); padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+  .saltar:focus { top: 12px; }
+
+  .etiqueta { display: inline-flex; align-items: center; gap: 8px; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--marca-fuerte); }
+  .etiqueta::before { content: ""; width: 18px; height: 2px; border-radius: 2px; background: var(--marca); }
+  .titulo-seccion { font-size: clamp(2rem, 4.4vw, 3.1rem); margin-top: 12px; }
+  .bajada { color: var(--tinta-suave); max-width: 58ch; margin-top: 16px; font-size: 1.125rem; }
+  .seccion { padding: clamp(72px, 10vw, 128px) 0; position: relative; }
+  .marca-ejemplo { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--arena); color: #8A4B12; border: 1px dashed #D99A5E; }
+
+  /* Botones */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 26px; border-radius: 999px; font: 600 1rem/1.2 var(--texto); text-decoration: none; border: 0; cursor: pointer; transition: transform .18s var(--ease), box-shadow .18s var(--ease), background-color .18s; }
+  .btn--principal { background: var(--marca-fuerte); color: var(--blanco); box-shadow: 0 10px 24px -10px rgba(10,122,144,.7); }
+  .btn--principal:hover { background: var(--marca-oscura); transform: translateY(-2px); }
+  .btn--wa { background: var(--wa); color: var(--blanco); box-shadow: 0 10px 24px -10px rgba(18,140,74,.7); }
+  .btn--wa:hover { background: var(--wa-oscuro); transform: translateY(-2px); }
+  .btn--suave { background: var(--blanco); color: var(--marca-fuerte); border: 1.5px solid var(--agua-200); }
+  .btn--suave:hover { border-color: var(--marca-fuerte); transform: translateY(-2px); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .enlace-flecha { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--marca-fuerte); text-decoration: none; min-height: 44px; }
+  .enlace-flecha span { transition: transform .22s var(--ease); }
+  .enlace-flecha:hover span { transform: translateX(4px); }
+
+  /* ============ Aviso de demo ============ */
+  .aviso-demo { background: var(--tinta); color: #E6F6FA; font-size: .875rem; text-align: center; padding: 8px 16px; }
+  .aviso-demo strong { color: var(--blanco); }
+
+  /* ============ Encabezado ============ */
+  .encabezado { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.82); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .25s, box-shadow .25s; }
+  .encabezado.con-sombra { border-bottom-color: var(--borde); box-shadow: 0 8px 24px -20px rgba(12,46,56,.5); }
+  .encabezado__fila { height: var(--header); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta); }
+  .logo img { width: 30px; height: auto; }
+  .logo b { font-family: var(--display); font-size: 1.1875rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
+  .logo b span { color: var(--marca-fuerte); }
+  .menu { display: none; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .menu a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; text-decoration: none; font-weight: 500; font-size: .9375rem; color: var(--tinta-suave); border-radius: 999px; transition: color .2s, background-color .2s; }
+  .menu a:hover { color: var(--tinta); background: var(--agua-50); }
+  .encabezado .btn { min-height: 44px; padding: 10px 20px; font-size: .9375rem; }
+  .encabezado__cta { display: none; }
+  @media (min-width: 960px) { .menu, .encabezado__cta { display: flex; } }
+
+  /* ============ Portada ============ */
+  .portada { position: relative; overflow: clip; background: radial-gradient(1200px 600px at 85% -10%, var(--agua-100), transparent 60%), radial-gradient(800px 500px at -10% 110%, var(--arena), transparent 60%), var(--blanco); padding: clamp(40px, 7vw, 88px) 0 clamp(64px, 8vw, 104px); }
+  .portada__grilla { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 960px) { .portada__grilla { grid-template-columns: 1.05fr 1fr; gap: 64px; } }
+  .calificacion { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 999px; background: var(--blanco); border: 1px solid var(--borde); box-shadow: var(--sombra); text-decoration: none; color: var(--tinta); font-size: .9375rem; }
+  .calificacion__nota { font-family: var(--display); font-weight: 700; font-size: 1.125rem; background: var(--agua-100); color: var(--marca-oscura); padding: 2px 10px; border-radius: 999px; }
+  .estrellas { color: var(--estrella); letter-spacing: 1px; font-size: 1rem; }
+  .portada h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); margin-top: 24px; font-weight: 700; }
+  .portada h1 em { font-style: normal; position: relative; color: var(--marca-fuerte); white-space: nowrap; }
+  .portada h1 em svg { position: absolute; left: 0; right: 0; bottom: -.18em; width: 100%; height: .38em; overflow: visible; }
+  .portada h1 em path { stroke: var(--marca); stroke-width: 6; fill: none; stroke-linecap: round; stroke-dasharray: 320; stroke-dashoffset: 320; animation: trazo 1.1s .7s var(--ease) forwards; }
+  @keyframes trazo { to { stroke-dashoffset: 0; } }
+  .portada__bajada { font-size: clamp(1.125rem, 1.6vw, 1.3rem); color: var(--tinta-suave); max-width: 46ch; margin: 24px 0 36px; }
+  .portada__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .portada__datos { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 36px; padding: 0; list-style: none; font-size: .9375rem; color: var(--tinta-suave); }
+  .portada__datos li { display: inline-flex; align-items: center; gap: 8px; }
+  .portada__datos svg { width: 18px; height: 18px; color: var(--marca-fuerte); flex: none; }
+
+  .portada__media { position: relative; }
+  .portada__foto { margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3.4; box-shadow: 0 40px 80px -40px rgba(12,46,56,.55); clip-path: inset(0 0 0 0 round 28px); animation: revelar 1.2s var(--ease) both; }
+  .portada__foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.4s var(--ease); }
+  .portada.lista .portada__foto img { transform: scale(1); }
+  @keyframes revelar { from { clip-path: inset(12% 0 0 18% round 28px); opacity: .2; } to { clip-path: inset(0 0 0 0 round 28px); opacity: 1; } }
+  .ficha { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: var(--sombra); font-size: .875rem; line-height: 1.3; animation: flotar 6s ease-in-out infinite; }
+  .ficha b { display: block; font-family: var(--display); font-size: 1rem; }
+  .ficha__icono { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--agua-100); color: var(--marca-oscura); flex: none; }
+  .ficha__icono svg { width: 22px; height: 22px; }
+  .ficha--1 { left: -8px; bottom: 28px; }
+  .ficha--2 { right: -6px; top: 24px; animation-delay: -3s; }
+  @media (min-width: 960px) { .ficha--1 { left: -36px; } .ficha--2 { right: -28px; } }
+  @keyframes flotar { 50% { transform: translateY(-8px); } }
+  .burbuja { position: absolute; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, var(--agua-200)); opacity: .7; pointer-events: none; }
+
+  /* Franja de números */
+  .numeros { margin-top: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--borde); border-radius: var(--radio); overflow: hidden; border: 1px solid var(--borde); }
+  @media (min-width: 760px) { .numeros { grid-template-columns: repeat(4, 1fr); } }
+  .numero { background: var(--blanco); padding: 22px 20px; }
+  .numero b { display: block; font-family: var(--display); font-size: clamp(1.8rem, 3.4vw, 2.4rem); line-height: 1.1; color: var(--tinta); }
+  .numero span { font-size: .9375rem; color: var(--tinta-suave); }
+
+  /* ============ Especialidades ============ */
+  .especialidades { background: var(--agua-50); }
+  .especialidades__cabecera { display: grid; gap: 20px; align-items: end; margin-bottom: 48px; }
+  @media (min-width: 900px) { .especialidades__cabecera { grid-template-columns: 1.2fr 1fr; } }
+  .destacada { display: grid; gap: 0; background: var(--blanco); border-radius: 28px; overflow: hidden; box-shadow: var(--sombra); margin-bottom: 24px; }
+  @media (min-width: 900px) { .destacada { grid-template-columns: 1fr 1.1fr; } }
+  .destacada__foto { position: relative; min-height: 280px; }
+  .destacada__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .destacada__foto .sello { position: absolute; left: 20px; top: 20px; background: var(--marca-fuerte); color: var(--blanco); font-weight: 600; font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; }
+  .destacada__texto { padding: clamp(28px, 4vw, 48px); }
+  .destacada__texto h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .destacada__texto > p { color: var(--tinta-suave); margin-top: 14px; }
+  .etapas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; padding: 0; list-style: none; counter-reset: etapa; }
+  .etapas li { background: var(--agua-50); border-radius: var(--radio-chico); padding: 14px 16px; font-size: .9375rem; line-height: 1.4; counter-increment: etapa; }
+  .etapas li::before { content: "Etapa " counter(etapa); display: block; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--marca-fuerte); margin-bottom: 4px; }
+  .ventajas { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 10px; }
+  @media (min-width: 600px) { .ventajas { grid-template-columns: 1fr 1fr; } }
+  .ventajas li { display: flex; gap: 10px; font-size: .9375rem; line-height: 1.45; }
+  .ventajas svg { width: 20px; height: 20px; color: var(--marca-fuerte); flex: none; margin-top: 2px; }
+
+  .tarjetas { display: grid; gap: 20px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .tarjetas { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .tarjetas { grid-template-columns: repeat(3, 1fr); } }
+  .tarjeta { display: flex; flex-direction: column; gap: 12px; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 28px; transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+  .tarjeta:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: transparent; }
+  .tarjeta__icono { width: 52px; height: 52px; border-radius: 16px; background: linear-gradient(135deg, var(--agua-100), var(--arena)); display: grid; place-items: center; color: var(--marca-oscura); }
+  .tarjeta__icono svg { width: 28px; height: 28px; }
+  .tarjeta h3 { font-size: 1.4rem; margin-top: 6px; }
+  .tarjeta p { color: var(--tinta-suave); font-size: .9875rem; flex: 1; }
+  .tarjeta .btn { align-self: flex-start; min-height: 44px; padding: 10px 18px; font-size: .9375rem; margin-top: 8px; }
+  .tarjeta--familia { background: linear-gradient(160deg, var(--marca-fuerte), var(--marca-oscura)); color: var(--blanco); border: 0; }
+  .tarjeta--familia p { color: #D9F3F8; }
+  .tarjeta--familia .tarjeta__icono { background: rgba(255,255,255,.15); color: var(--blanco); }
+  .tarjeta--familia .btn { background: #fff; color: var(--marca-oscura); }
+
+  /* ============ Opiniones ============ */
+  .opiniones__grilla { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .opiniones__grilla { grid-template-columns: .8fr 1.6fr; gap: 64px; align-items: start; } }
+  .puntaje { position: sticky; top: calc(var(--header) + 32px); }
+  .puntaje__nota { font-family: var(--display); font-size: clamp(5rem, 11vw, 7.5rem); font-weight: 700; line-height: .9; letter-spacing: -.05em; margin-top: 20px; }
+  .puntaje__nota small { font-size: .3em; color: var(--tinta-suave); letter-spacing: 0; font-weight: 500; }
+  .puntaje .estrellas { font-size: 1.5rem; margin: 10px 0 6px; display: block; }
+  .puntaje p { color: var(--tinta-suave); }
+  .puntaje .enlace-flecha { margin-top: 16px; }
+  .resenas { display: grid; gap: 20px; }
+  @media (min-width: 700px) { .resenas { grid-template-columns: 1fr 1fr; } .resena:first-child { grid-column: 1 / -1; } }
+  .resena { margin: 0; background: var(--blanco); border: 1px solid var(--borde); border-radius: var(--radio); padding: 28px; display: flex; flex-direction: column; gap: 16px; position: relative; }
+  .resena:first-child { background: var(--agua-50); border-color: transparent; }
+  .resena:first-child blockquote { font-size: clamp(1.2rem, 2vw, 1.45rem); font-family: var(--display); font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+  .resena blockquote { margin: 0; }
+  .resena__pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+  .resena__autor { display: flex; align-items: center; gap: 12px; font-size: .9375rem; }
+  .resena__inicial { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; background: var(--agua-200); color: var(--marca-oscura); }
+  .resena__fuente { display: inline-flex; align-items: center; gap: 6px; font-size: .8125rem; color: var(--tinta-suave); }
+  .resena__fuente svg { width: 16px; height: 16px; }
+  .resena__tema { font-size: .8125rem; font-weight: 600; color: var(--marca-fuerte); }
+
+  /* ============ Consultorios y tecnología ============ */
+  .consultorios { background: var(--tinta); color: #E9F5F8; overflow: clip; }
+  .consultorios .etiqueta { color: var(--agua-200); }
+  .consultorios .bajada { color: #B5CDD4; }
+  .galeria { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin: 48px 0 0; padding: 0; list-style: none; }
+  @media (min-width: 900px) { .galeria { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; } .galeria li:nth-child(1) { grid-column: span 2; grid-row: span 2; } .galeria li:nth-child(4) { grid-row: span 2; } }
+  .galeria li { aspect-ratio: 1; }
+  @media (min-width: 900px) { .galeria li { aspect-ratio: auto; } }
+  .galeria button { all: unset; display: block; width: 100%; height: 100%; border-radius: 16px; overflow: hidden; position: relative; cursor: zoom-in; }
+  .galeria button:focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+  .galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+  .galeria button span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; font-size: .875rem; color: var(--blanco); background: linear-gradient(transparent, rgba(6,26,32,.75)); }
+  @media (hover: hover) { .galeria button:hover img { transform: scale(1.06); } }
+
+  .tecnologia { display: grid; gap: 40px; margin-top: 72px; }
+  @media (min-width: 960px) { .tecnologia { grid-template-columns: 1fr 1fr; gap: 64px; } }
+  .tecnologia h3 { font-size: 1.6rem; color: var(--blanco); }
+  .lista-equipos { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 2px; }
+  .lista-equipos li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .lista-equipos svg { width: 22px; height: 22px; color: var(--marca); flex: none; margin-top: 2px; }
+  .lista-equipos b { color: var(--blanco); font-weight: 600; }
+  .lista-equipos small { display: block; color: #9DB8C0; font-size: .875rem; }
+  .comodidades { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; padding: 0; list-style: none; }
+  .comodidades li { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 18px; font-size: .9375rem; line-height: 1.4; }
+  .comodidades svg { width: 26px; height: 26px; color: var(--marca); display: block; margin-bottom: 10px; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(4,18,22,.94); display: grid; place-items: center; padding: 16px; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+  .lightbox.abierto { opacity: 1; visibility: visible; }
+  .lightbox figure { margin: 0; text-align: center; color: var(--blanco); }
+  .lightbox img { max-width: min(1100px, 92vw); max-height: 80vh; width: auto; border-radius: 12px; margin: 0 auto 12px; }
+  .lightbox__btn { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: var(--blanco); font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .lightbox__btn:focus-visible { outline: 3px solid #fff; }
+  .lightbox__cerrar { top: 16px; right: 16px; }
+  .lightbox__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+  .lightbox__next { right: 12px; top: 50%; transform: translateY(-50%); }
+
+  /* ============ Obras sociales ============ */
+  .coberturas { background: var(--arena); border-radius: 28px; padding: clamp(28px, 5vw, 56px); display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 900px) { .coberturas { grid-template-columns: 1.1fr 1fr; } }
+  .coberturas h2 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); margin-top: 14px; }
+  .coberturas p { color: var(--tinta-suave); margin-top: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0; }
+  .chips li { padding: 12px 18px; border-radius: 999px; background: var(--blanco); border: 1px dashed #D9A877; font-size: .9375rem; color: var(--tinta-suave); }
+
+  /* ============ Turno ============ */
+  .turno { background: linear-gradient(180deg, var(--blanco), var(--agua-50)); }
+  .turno__grilla { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .turno__grilla { grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; } }
+  .turno__pasos { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .turno__pasos li { display: flex; gap: 14px; align-items: flex-start; }
+  .turno__pasos b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--agua-100); color: var(--marca-oscura); font-family: var(--display); flex: none; }
+  .formulario { background: var(--blanco); border-radius: 28px; padding: clamp(24px, 4vw, 40px); box-shadow: 0 30px 70px -40px rgba(12,46,56,.45); border: 1px solid var(--borde); display: grid; gap: 22px; }
+  .campo { display: grid; gap: 8px; }
+  .campo > label, .campo legend { font-weight: 600; font-size: .9375rem; }
+  .campo input, .campo select { width: 100%; min-height: 52px; padding: 12px 16px; font: 1rem var(--texto); color: var(--tinta); background: var(--agua-50); border: 1.5px solid transparent; border-radius: 14px; transition: border-color .2s, background-color .2s; appearance: none; -webkit-appearance: none; }
+  .campo select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230A7A90' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 44px; }
+  .campo input:focus, .campo select:focus { outline: none; border-color: var(--marca-fuerte); background-color: var(--blanco); }
+  .campo input[aria-invalid="true"] { border-color: #C2410C; }
+  .campo__error { color: #B23A0A; font-size: .875rem; min-height: 0; }
+  fieldset.campo { border: 0; padding: 0; margin: 0; }
+  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opcion { position: relative; }
+  .opcion input { position: absolute; opacity: 0; inset: 0; }
+  .opcion span { display: flex; flex-direction: column; justify-content: center; min-height: 64px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--borde); cursor: pointer; font-weight: 600; font-size: .9375rem; transition: border-color .2s, background-color .2s; }
+  .opcion small { font-weight: 400; color: var(--tinta-suave); font-size: .8125rem; }
+  .opcion input:checked + span { border-color: var(--marca-fuerte); background: var(--agua-50); box-shadow: inset 0 0 0 1px var(--marca-fuerte); }
+  .opcion input:focus-visible + span { outline: 3px solid var(--marca-fuerte); outline-offset: 2px; }
+  .fila-2 { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+  .formulario .btn { width: 100%; }
+  .formulario__nota { font-size: .875rem; color: var(--tinta-suave); text-align: center; }
+
+  /* ============ Preguntas ============ */
+  .faq { display: grid; gap: 40px; }
+  @media (min-width: 960px) { .faq { grid-template-columns: 1fr 1.6fr; gap: 64px; } }
+  .faq__lista { border-top: 1px solid var(--borde); }
+  .faq details { border-bottom: 1px solid var(--borde); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; font-family: var(--display); font-weight: 600; font-size: 1.1875rem; letter-spacing: -.01em; min-height: 44px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary i { position: relative; width: 32px; height: 32px; border-radius: 50%; background: var(--agua-50); flex: none; transition: background-color .25s, transform .3s var(--ease); }
+  .faq summary i::before, .faq summary i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--marca-fuerte); border-radius: 2px; transform: translate(-50%, -50%); }
+  .faq summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s var(--ease); }
+  .faq details[open] summary i { background: var(--agua-100); }
+  .faq details[open] summary i::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .faq__respuesta { overflow: hidden; }
+  .faq__respuesta p { padding: 0 48px 24px 0; color: var(--tinta-suave); }
+
+  /* ============ Contacto ============ */
+  .contacto { background: var(--agua-50); }
+  .contacto__grilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 40px; }
+  .caja a, .caja dd, .caja li { overflow-wrap: anywhere; }
+  @media (min-width: 960px) { .contacto__grilla { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); } }
+  .caja { background: var(--blanco); border-radius: var(--radio); padding: 28px; border: 1px solid var(--borde); }
+  .caja h3 { font-size: 1.25rem; margin-bottom: 16px; }
+  .vias { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .vias a { display: flex; align-items: center; gap: 14px; padding: 10px 0; text-decoration: none; min-height: 44px; }
+  .vias a:hover b { color: var(--marca-fuerte); }
+  .vias .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--agua-50); color: var(--marca-oscura); flex: none; }
+  .vias .ico--wa { background: #E3F5EA; color: var(--wa); }
+  .vias svg { width: 20px; height: 20px; }
+  .vias small { display: block; color: var(--tinta-suave); font-size: .8125rem; line-height: 1.3; }
+  .vias b { font-weight: 600; transition: color .2s; }
+  .horarios { width: 100%; border-collapse: collapse; font-size: .9875rem; }
+  .horarios th { text-align: left; font-weight: 500; color: var(--tinta-suave); }
+  .horarios th, .horarios td { padding: 12px 0; border-bottom: 1px solid var(--borde); }
+  .horarios td { text-align: right; font-weight: 600; }
+  .horarios tr.hoy th, .horarios tr.hoy td { color: var(--marca-fuerte); }
+  .estado { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .875rem; font-weight: 600; }
+  .estado::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .estado--abierto { color: var(--wa); }
+  .estado--cerrado { color: #9A3412; }
+  .nota-confirmar { font-size: .8125rem; color: #8A4B12; margin-top: 12px; }
+  .llegar { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; font-size: .9375rem; }
+  .llegar li { display: flex; gap: 10px; }
+  .llegar b { flex: none; display: inline-grid; place-items: center; min-width: 28px; height: 24px; border-radius: 6px; font-size: .75rem; color: var(--blanco); }
+  .mapa { border-radius: var(--radio); overflow: hidden; min-height: 320px; border: 1px solid var(--borde); background: var(--agua-100); }
+  .mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
+
+  /* ============ Pie ============ */
+  .pie { background: var(--tinta); color: #B5CDD4; padding: 56px 0 120px; font-size: .9375rem; }
+  @media (min-width: 960px) { .pie { padding-bottom: 56px; } }
+  .pie__fila { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: center; }
+  .pie .logo { color: var(--blanco); }
+  .pie .logo b span { color: var(--marca); }
+  .pie__redes { display: flex; gap: 10px; }
+  .pie__redes a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--blanco); transition: background-color .2s; }
+  .pie__redes a:hover { background: var(--marca-fuerte); }
+  .pie__redes svg { width: 20px; height: 20px; }
+  .pie__legal { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); font-size: .8125rem; color: #87A3AB; }
+
+  /* ============ Barra fija celu + botón flotante ============ */
+  .barra-movil { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--borde); transform: translateY(110%); transition: transform .35s var(--ease); }
+  .barra-movil.visible { transform: none; }
+  .barra-movil .btn { min-height: 50px; padding: 10px 14px; font-size: .9375rem; }
+  @media (min-width: 960px) { .barra-movil { display: none; } }
+  .wa-flotante { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: var(--blanco); display: none; place-items: center; box-shadow: 0 16px 32px -12px rgba(18,140,74,.8); transition: transform .2s var(--ease); }
+  .wa-flotante svg { width: 30px; height: 30px; }
+  .wa-flotante:hover { transform: scale(1.06); }
+  @media (min-width: 960px) { .wa-flotante { display: grid; } }
+
+  /* ============ Aparición al bajar ============ */
+  .js .aparece { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .js .aparece.visto { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .js .aparece { opacity: 1; transform: none; }
+    .portada h1 em path { stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="aviso-demo" role="note"><strong>Demo de muestra, no es el sitio oficial.</strong> Propuesta de rediseño para Odontología Caballito.</div>
+
+<header class="encabezado" id="encabezado">
+  <div class="contenedor encabezado__fila">
+    <a class="logo" href="#inicio" aria-label="Odontología Caballito, ir al inicio">
+      <img src="img/isotipo.png" alt="" width="157" height="195">
+      <b>Odontología <span>Caballito</span></b>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#consultorios">Consultorios</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--principal encabezado__cta" href="#turno">Pedí tu turno</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ============ PORTADA ============ -->
+<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+  <span class="burbuja" style="width:120px;height:120px;left:46%;top:8%" aria-hidden="true"></span>
+  <span class="burbuja" style="width:48px;height:48px;left:6%;top:62%" aria-hidden="true"></span>
+  <div class="contenedor">
+    <div class="portada__grilla">
+      <div>
+        <a class="calificacion aparece" href="#opiniones">
+          <span class="calificacion__nota">4,6</span>
+          <span class="estrellas" aria-hidden="true">★★★★★</span>
+          <span>Más de 200 reseñas en Google</span>
+        </a>
+        <h1 id="titulo-portada" class="aparece" style="--d:.08s">Somos un equipo de odontólogos <em>especializados<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26 C 80 6, 200 6, 296 22"/></svg></em></h1>
+        <p class="portada__bajada aparece" style="--d:.16s">Con equipos de última tecnología te brindamos la mejor atención, para toda la familia. En Av. Rivadavia 4704, frente al Parque Rivadavia.</p>
+        <div class="portada__acciones aparece" style="--d:.24s">
+          <a class="btn btn--wa" href="#turno" data-wa-directo>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>
+            Pedí tu turno por WhatsApp
+          </a>
+          <a class="enlace-flecha" href="#especialidades">Ver especialidades <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="portada__datos aparece" style="--d:.32s">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Subte A, estación Río de Janeiro</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Lunes a sábado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg>Acceso con rampa y ascensor</li>
+        </ul>
+      </div>
+
+      <div class="portada__media">
+        <figure class="portada__foto">
+          <img src="img/consultorio-portada.webp" srcset="img/consultorio-portada-sm.webp 640w, img/consultorio-portada.webp 1349w" sizes="(min-width: 960px) 50vw, 100vw" width="1349" height="893" alt="Consultorio de Odontología Caballito con sillón turquesa y mueble de trabajo" fetchpriority="high">
+        </figure>
+        <div class="ficha ficha--1">
+          <span class="ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <span><b>Radiografía digital</b>Menos radiación que la tradicional</span>
+        </div>
+        <div class="ficha ficha--2">
+          <span class="ficha__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 8 .4 3 1 5.5 2.5 5.5 2 0 1.5-5 4.5-5s2.5 5 4.5 5c1.5 0 2.1-2.5 2.5-5.5.5-3.5 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/></svg></span>
+          <span><b>4 consultorios</b>Con tecnología de última generación</span>
+        </div>
+      </div>
+    </div>
+
+    <dl class="numeros aparece">
+      <div class="numero"><dt class="visualmente-oculto">Calificación en Google</dt><dd style="margin:0"><b><span data-contador="4.6" data-decimales="1">4,6</span> ★</b><span>Calificación en Google</span></dd></div>
+      <div class="numero"><dt class="visualmente-oculto">Reseñas</dt><dd style="margin:0"><b><span data-contador="217">217</span></b><span>Reseñas de pacientes</span></dd></div>
+      <div class="numero"><dt class="visualmente-oculto">Especialidades</dt><dd style="margin:0"><b><span data-contador="7">7</span></b><span>Áreas de atención</span></dd></div>
+      <div class="numero"><dt class="visualmente-oculto">Consultorios</dt><dd style="margin:0"><b><span data-contador="4">4</span></b><span>Consultorios equipados</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ ESPECIALIDADES ============ -->
+<section class="seccion especialidades" id="especialidades" aria-labelledby="titulo-esp">
+  <div class="contenedor">
+    <div class="especialidades__cabecera">
+      <div>
+        <span class="etiqueta aparece">Especialidades</span>
+        <h2 class="titulo-seccion aparece" id="titulo-esp">Un especialista para cada tratamiento</h2>
+      </div>
+      <p class="bajada aparece">Desde la primera consulta de los chicos hasta un implante. Elegí la especialidad y te ayudamos a pedir el turno.</p>
+    </div>
+
+    <article class="destacada aparece" aria-labelledby="titulo-implantes">
+      <div class="destacada__foto">
+        <img src="img/consulta-escaner.webp" srcset="img/consulta-escaner-sm.webp 640w, img/consulta-escaner.webp 1349w" sizes="(min-width: 900px) 45vw, 100vw" width="1349" height="893" alt="Odontólogo mostrando a un paciente el escaneo digital de su boca en una computadora" loading="lazy">
+        <span class="sello">Especialidad destacada</span>
+      </div>
+      <div class="destacada__texto">
+        <h3 id="titulo-implantes">Implantología</h3>
+        <p>Los implantes son piezas biocompatibles con forma de tornillo, de titanio, que se colocan en el hueso maxilar y reemplazan la raíz de los dientes perdidos por caries, golpes, enfermedad de las encías o bruxismo.</p>
+        <ol class="etapas">
+          <li>Colocamos el implante y esperamos a que se integre con el hueso.</li>
+          <li>Ubicamos la corona, el diente que se ve.</li>
+        </ol>
+        <ul class="ventajas">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mejoran la masticación, la estética y el habla</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ayudan a prevenir la pérdida de hueso</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No hace falta desgastar los dientes vecinos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Permiten pasar de una prótesis removible a una fija</li>
+        </ul>
+        <button class="btn btn--principal" type="button" data-pedir="Implantología">Pedir turno de implantes</button>
+      </div>
+    </article>
+
+    <div class="tarjetas">
+      <article class="tarjeta aparece">
+        <span class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+        <h3>Blanqueamiento</h3>
+        <p>Efectivo, seguro y rápido, con equipos de última generación. Se puede hacer en el consultorio o en tu casa, con productos importados.</p>
+        <button class="btn btn--suave" type="button" data-pedir="Blanqueamiento">Pedir turno</button>
+      </article>
+      <article class="tarjeta aparece" style="--d:.08s">
+        <span class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9c3 2 6 2 9 0s6-2 9 0"/><path d="M7 10.5V16c0 2 1 4 2 4s1.5-3 3-3 2 3 3 3 2-2 2-4v-5.5"/></svg></span>
+        <h3>Periodoncia</h3>
+        <p>Cuidamos las encías y el hueso que rodean al diente. Limpiamos con cavitadores ultrasónicos, sin dolor, y te acompañamos con controles.</p>
+        <button class="btn btn--suave" type="button" data-pedir="Periodoncia">Pedir turno</button>
+      </article>
+      <article class="tarjeta aparece" style="--d:.16s">
+        <span class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M10 9h.01M14 9h.01M10 11.5c1.2 1 2.8 1 4 0"/><path d="M6 21c.8-3 3.2-5 6-5s5.2 2 6 5"/></svg></span>
+        <h3>Odontopediatría</h3>
+        <p>Odontopediatras que atienden a chicos y padres con dedicación, con toda la tranquilidad y el confort que necesitan.</p>
+        <button class="btn btn--suave" type="button" data-pedir="Odontopediatría">Pedir turno</button>
+      </article>
+      <article class="tarjeta aparece">
+        <span class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12h20"/><rect x="4" y="9" width="4" height="6" rx="1"/><rect x="10" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="4" height="6" rx="1"/></svg></span>
+        <h3>Ortodoncia</h3>
+        <p>Corregimos dientes desalineados y la mordida, sin límite de edad. Brackets metálicos, estéticos y de zafiro.</p>
+        <button class="btn btn--suave" type="button" data-pedir="Ortodoncia">Pedir turno</button>
+      </article>
+      <article class="tarjeta aparece" style="--d:.08s">
+        <span class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 8 .4 3 1 5.5 2.5 5.5 2 0 1.5-5 4.5-5s2.5 5 4.5 5c1.5 0 2.1-2.5 2.5-5.5.5-3.5 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3Z"/><path d="M12 6v8"/></svg></span>
+        <h3>Endodoncia</h3>
+        <p>El tratamiento de conducto quita el nervio afectado para que puedas conservar tu propio diente.</p>
+        <button class="btn btn--suave" type="button" data-pedir="Endodoncia">Pedir turno</button>
+      </article>
+      <article class="tarjeta tarjeta--familia aparece" style="--d:.16s">
+        <span class="tarjeta__icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 20c.6-3.4 2.8-5.5 5.5-5.5s4.9 2.1 5.5 5.5M13.5 16.5c.8-1.3 2-2 3.5-2 2.2 0 3.9 1.7 4.5 4.5"/></svg></span>
+        <h3>Odontología general</h3>
+        <p>Controles, limpiezas y arreglos. ¡Estamos para toda la familia!</p>
+        <button class="btn" type="button" data-pedir="Odontología general">Pedir turno</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPINIONES ============ -->
+<section class="seccion" id="opiniones" aria-labelledby="titulo-op">
+  <div class="contenedor opiniones__grilla">
+    <div class="puntaje aparece">
+      <span class="etiqueta">Opiniones</span>
+      <h2 class="visualmente-oculto" id="titulo-op">Lo que dicen los pacientes</h2>
+      <p class="puntaje__nota" aria-label="4,6 de 5">4,6<small> / 5</small></p>
+      <span class="estrellas" aria-hidden="true">★★★★★</span>
+      <p>Más de 200 reseñas de pacientes en Google.</p>
+      <a class="enlace-flecha" href="https://www.google.com/maps/search/?api=1&amp;query=Odontologia%20Caballito%20Av.%20Rivadavia%204704" target="_blank" rel="noopener">Ver todas en Google <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="resenas">
+      <figure class="resena aparece">
+        <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+        <blockquote><p>“Son lo más. Siempre hacen que uno se sienta cómodo. Te explican cada cosa que van a hacer y eso es muy importante para sentirse seguro.”</p></blockquote>
+        <figcaption class="resena__pie">
+          <span class="resena__autor"><span class="resena__inicial" aria-hidden="true">N</span>Noelia F.</span>
+          <span class="resena__fuente"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-3.9V7.4H3.1a10 10 0 0 0 0 9.1L6.4 14Z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4l3.3 2.6C7.2 7.8 9.4 6 12 6Z"/></svg>Opinión de Google</span>
+        </figcaption>
+      </figure>
+      <figure class="resena aparece" style="--d:.08s">
+        <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+        <span class="resena__tema">Tratamiento de conducto</span>
+        <blockquote><p>“Atiende a horario, se toma el tiempo para explicar lo necesario y responder inquietudes. Además su empatía ayuda a regular la ansiedad durante la consulta.”</p></blockquote>
+        <figcaption class="resena__pie">
+          <span class="resena__autor"><span class="resena__inicial" aria-hidden="true">A</span>Ana Florencia C.</span>
+          <span class="resena__fuente">Opinión de Google</span>
+        </figcaption>
+      </figure>
+      <figure class="resena aparece" style="--d:.16s">
+        <span class="estrellas" aria-label="5 estrellas">★★★★★</span>
+        <span class="resena__tema">Implantes</span>
+        <blockquote><p>“Excelente atención, tanto de los odontólogos como de las asistentes. Me hice 5 implantes, limpiezas, endodoncias. Muy buen trato y consideración del paciente.”</p></blockquote>
+        <figcaption class="resena__pie">
+          <span class="resena__autor"><span class="resena__inicial" aria-hidden="true">A</span>Andrea M.</span>
+          <span class="resena__fuente">Opinión de Google</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONSULTORIOS Y TECNOLOGÍA ============ -->
+<section class="seccion consultorios" id="consultorios" aria-labelledby="titulo-cons">
+  <div class="contenedor">
+    <span class="etiqueta aparece">Consultorios</span>
+    <h2 class="titulo-seccion aparece" id="titulo-cons">Cuatro consultorios pensados para que estés cómodo</h2>
+    <p class="bajada aparece">Tecnología de última generación y protocolos de bioseguridad, a pasos del Parque Rivadavia.</p>
+
+    <ul class="galeria" aria-label="Fotos de los consultorios">
+      <li class="aparece"><button type="button" data-foto="0"><img src="img/sala-de-espera-sm.webp" srcset="img/sala-de-espera-sm.webp 640w, img/sala-de-espera.webp 1349w" sizes="(min-width: 900px) 50vw, 50vw" width="1349" height="893" alt="Recepción y sala de espera" loading="lazy"><span>Recepción y sala de espera</span></button></li>
+      <li class="aparece" style="--d:.06s"><button type="button" data-foto="1"><img src="img/consultorio-turquesa-sm.webp" width="423" height="640" alt="Consultorio con sillón turquesa" loading="lazy"><span>Consultorio 1</span></button></li>
+      <li class="aparece" style="--d:.12s"><button type="button" data-foto="2"><img src="img/consultorio-equipo-sm.webp" width="640" height="424" alt="Consultorio equipado" loading="lazy"><span>Consultorio equipado</span></button></li>
+      <li class="aparece" style="--d:.18s"><button type="button" data-foto="3"><img src="img/consultorio-luz-sm.webp" srcset="img/consultorio-luz-sm.webp 423w, img/consultorio-luz.webp 891w" sizes="(min-width: 900px) 25vw, 50vw" width="891" height="1348" alt="Consultorio con luz natural junto a la ventana" loading="lazy"><span>Con luz natural</span></button></li>
+      <li class="aparece" style="--d:.24s"><button type="button" data-foto="4"><img src="img/atencion-sm.webp" width="640" height="480" alt="Odontóloga atendiendo a un paciente" loading="lazy"><span>Atención personalizada</span></button></li>
+      <li class="aparece" style="--d:.3s"><button type="button" data-foto="5"><img src="img/consultorio-portada-sm.webp" width="640" height="424" alt="Consultorio con sillón turquesa y mueble de trabajo" loading="lazy"><span>Sillón y equipo</span></button></li>
+    </ul>
+
+    <div class="tecnologia">
+      <div class="aparece">
+        <h3>Tecnología que se nota</h3>
+        <ul class="lista-equipos">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><b>Radiovisiografía digital</b><small>Radiografías con alrededor del 30% de la radiación tradicional.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3Z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Cámara intraoral HD</b><small>Para que veas en pantalla lo mismo que ve tu odontólogo.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Autoclave de última generación</b><small>Esterilización de todo el instrumental.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg><span><b>Motor rotatorio y localizador de ápice digital</b><small>Tratamientos de conducto más precisos.</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4 20 10M4 20l7-7M11 7l6 6-4 4-6-6Z"/></svg><span><b>Fisiodispenser eléctrico</b><small>Equipo específico para colocar implantes.</small></span></li>
+        </ul>
+      </div>
+      <div class="aparece" style="--d:.1s">
+        <h3>Comodidades</h3>
+        <ul class="comodidades">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="4.5" r="1.8"/><path d="M10 7v6h5l2 5M10 10h4"/><path d="M7.5 11.5A5 5 0 1 0 14 19"/></svg>Rampa para personas con movilidad reducida</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 9 3-3 3 3M9 15l3 3 3-3"/></svg>Ascensor con acceso directo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>Sala de espera con TV</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>WiFi y dispenser de agua</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBRAS SOCIALES ============ -->
+<section class="seccion" aria-labelledby="titulo-cob" style="padding-bottom:0">
+  <div class="contenedor">
+    <div class="coberturas aparece">
+      <div>
+        <span class="marca-ejemplo">Ejemplo · a confirmar</span>
+        <h2 id="titulo-cob">Obras sociales y prepagas</h2>
+        <p>Acá va la lista de coberturas con las que trabaja el consultorio. Si no ves la tuya, escribinos y te contamos cómo podemos atenderte.</p>
+        <p style="margin-top:20px"><button class="btn btn--suave" type="button" data-pedir="Consulta por cobertura">Consultar por mi cobertura</button></p>
+      </div>
+      <ul class="chips" aria-label="Coberturas de ejemplo">
+        <li>Obra social 1</li><li>Prepaga 2</li><li>Obra social 3</li><li>Prepaga 4</li><li>Obra social 5</li><li>Atención particular</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TURNO ============ -->
+<section class="seccion turno" id="turno" aria-labelledby="titulo-turno">
+  <div class="contenedor turno__grilla">
+    <div class="aparece">
+      <span class="etiqueta">Turnos</span>
+      <h2 class="titulo-seccion" id="titulo-turno">Pedí tu turno en un minuto</h2>
+      <p class="bajada">Completá estos datos y se abre WhatsApp con tu mensaje listo para enviar. Te respondemos para confirmar el día y el horario.</p>
+      <ol class="turno__pasos">
+        <li><b>1</b><span>Elegí la especialidad y si es primera consulta o una urgencia.</span></li>
+        <li><b>2</b><span>Contanos qué día y en qué horario te queda mejor.</span></li>
+        <li><b>3</b><span>Enviá el mensaje por WhatsApp al 11 3617-1213.</span></li>
+      </ol>
+    </div>
+
+    <form class="formulario aparece" id="form-turno" novalidate style="--d:.1s">
+      <div class="campo">
+        <label for="f-nombre">Nombre y apellido</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error">
+        <span class="campo__error" id="f-nombre-error" aria-live="polite"></span>
+      </div>
+      <div class="campo">
+        <label for="f-esp">Especialidad</label>
+        <select id="f-esp" name="especialidad">
+          <option>Odontología general</option>
+          <option>Implantología</option>
+          <option>Blanqueamiento</option>
+          <option>Periodoncia</option>
+          <option>Odontopediatría</option>
+          <option>Ortodoncia</option>
+          <option>Endodoncia</option>
+          <option>Consulta por cobertura</option>
+          <option>No sé, quiero que me orienten</option>
+        </select>
+      </div>
+      <fieldset class="campo">
+        <legend>¿Qué necesitás?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="motivo" value="primera consulta" checked><span>Primera consulta<small>Control o tratamiento</small></span></label>
+          <label class="opcion"><input type="radio" name="motivo" value="urgencia"><span>Urgencia<small>Dolor o algo roto</small></span></label>
+        </div>
+      </fieldset>
+      <div class="fila-2">
+        <div class="campo">
+          <label for="f-dia">Día</label>
+          <select id="f-dia" name="dia">
+            <option>Cualquier día</option><option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option><option>Sábado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="f-horario">Horario</label>
+          <select id="f-horario" name="horario">
+            <option>Cualquier horario</option><option>Mañana</option><option>Tarde</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn--wa" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+        Enviar por WhatsApp
+      </button>
+      <p class="formulario__nota">Se abre WhatsApp con tu mensaje. Nada se envía hasta que lo mandes vos.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="seccion" aria-labelledby="titulo-faq" style="padding-top:0">
+  <div class="contenedor faq">
+    <div class="aparece">
+      <span class="marca-ejemplo">Textos de ejemplo</span>
+      <h2 class="titulo-seccion" id="titulo-faq">Preguntas sobre implantes</h2>
+      <p class="bajada">¿No encontrás lo que buscás? Escribinos por WhatsApp y te respondemos.</p>
+    </div>
+    <div class="faq__lista aparece" style="--d:.08s">
+      <details open>
+        <summary>¿Qué es un implante dental?<i aria-hidden="true"></i></summary>
+        <div class="faq__respuesta"><p>Es una pieza de titanio con forma de tornillo que se coloca en el hueso del maxilar y reemplaza la raíz del diente perdido. Sobre ella se ubica la corona, que es el diente que se ve.</p></div>
+      </details>
+      <details>
+        <summary>¿En cuántas etapas se hace?<i aria-hidden="true"></i></summary>
+        <div class="faq__respuesta"><p>En dos. Primero se coloca el implante y se espera a que se integre con el hueso. Después se coloca la corona. Tu odontólogo te dice los tiempos para tu caso.</p></div>
+      </details>
+      <details>
+        <summary>¿Qué es la oseointegración?<i aria-hidden="true"></i></summary>
+        <div class="faq__respuesta"><p>Es el proceso por el que el hueso se une firmemente al implante. Por eso entre la primera y la segunda etapa hay un tiempo de espera.</p></div>
+      </details>
+      <details>
+        <summary>¿Por qué un implante y no un puente?<i aria-hidden="true"></i></summary>
+        <div class="faq__respuesta"><p>Porque no hace falta desgastar los dientes de al lado, ayuda a conservar el hueso y te deja usar hilo dental como con un diente propio.</p></div>
+      </details>
+      <details>
+        <summary>Uso prótesis removible, ¿puedo pasar a una fija?<i aria-hidden="true"></i></summary>
+        <div class="faq__respuesta"><p>En muchos casos sí. Con implantes la prótesis queda fija, sin pastas ni polvos adhesivos y sin el paladar de acrílico, así recuperás el gusto de las comidas.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="contenedor">
+    <span class="etiqueta aparece">Contacto</span>
+    <h2 class="titulo-seccion aparece" id="titulo-contacto">Estamos en Av. Rivadavia 4704, Caballito</h2>
+    <p class="bajada aparece">Piso 1° C y 11 A. A pasos del Parque Rivadavia.</p>
+
+    <div class="contacto__grilla">
+      <div class="caja aparece">
+        <h3>Escribinos o llamanos</h3>
+        <ul class="vias">
+          <li><a href="https://wa.me/541136171213?text=Hola%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener"><span class="ico ico--wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></span><span><small>WhatsApp, turnos</small><b>11 3617-1213</b></span></a></li>
+          <li><a href="tel:+541149038798"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Consultorio</small><b>011 4903-8798</b></span></a></li>
+          <li><a href="tel:+541147809379"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Teléfono fijo</small><b>011 4780-9379</b></span></a></li>
+          <li><a href="mailto:info@odontologiacaballito.com"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><small>Email</small><b>info@odontologiacaballito.com</b></span></a></li>
+          <li><a href="https://www.instagram.com/odontologia_caballito/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span><span><small>Instagram</small><b>@odontologia_caballito</b></span></a></li>
+        </ul>
+      </div>
+
+      <div class="caja aparece" style="--d:.08s">
+        <h3>Horarios</h3>
+        <table class="horarios">
+          <caption class="visualmente-oculto">Horarios de atención</caption>
+          <tbody>
+            <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>9:00 a 19:30</td></tr>
+            <tr data-dias="6"><th scope="row">Sábados</th><td>9:00 a 13:00</td></tr>
+            <tr data-dias="0"><th scope="row">Domingos</th><td>Cerrado</td></tr>
+          </tbody>
+        </table>
+        <span class="estado" id="estado" hidden></span>
+        <p class="nota-confirmar">Sábado a confirmar: su web dice hasta las 13 y Google dice hasta las 14.</p>
+
+        <h3 style="margin-top:28px">Cómo llegar</h3>
+        <ul class="llegar">
+          <li><b style="background:#18A6DB">A</b>Subte A, estación Río de Janeiro, a unos 200 m.</li>
+          <li><b style="background:#0E7A3B">S</b>Tren Sarmiento, estación Caballito, a unos 700 m.</li>
+        </ul>
+      </div>
+
+      <div class="mapa aparece" style="--d:.16s">
+        <iframe title="Mapa: Av. Rivadavia 4704, Caballito" src="https://www.google.com/maps?q=Av.%20Rivadavia%204704%2C%20Caballito%2C%20CABA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__fila">
+      <a class="logo" href="#inicio" aria-label="Odontología Caballito, ir al inicio"><img src="img/isotipo.png" alt="" width="157" height="195" loading="lazy"><b>Odontología <span>Caballito</span></b></a>
+      <div class="pie__redes">
+        <a href="https://www.instagram.com/odontologia_caballito/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+        <a href="https://www.facebook.com/odontologiacaballito" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a>
+        <a href="https://wa.me/541136171213" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a>
+      </div>
+    </div>
+    <p class="pie__legal">Av. Rivadavia 4704, piso 1° C y 11 A, Caballito, CABA. · Demo de muestra, no es el sitio oficial de Odontología Caballito.</p>
+  </div>
+</footer>
+
+<!-- Barra fija en el celu -->
+<div class="barra-movil" id="barra-movil">
+  <a class="btn btn--wa" href="#turno"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Pedir turno</a>
+  <a class="btn btn--suave" href="tel:+541149038798"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
+</div>
+<a class="wa-flotante" href="https://wa.me/541136171213?text=Hola%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+<!-- Lightbox de la galería -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="lightbox__btn lightbox__cerrar" type="button" aria-label="Cerrar">×</button>
+  <button class="lightbox__btn lightbox__prev" type="button" aria-label="Foto anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__btn lightbox__next" type="button" aria-label="Foto siguiente">›</button>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var WA = "541136171213";
+  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
+
+  // Portada: la foto se acomoda al cargar
+  requestAnimationFrame(function () { document.querySelector(".portada").classList.add("lista"); });
+
+  // Encabezado con sombra y barra fija en el celu
+  var encabezado = document.getElementById("encabezado");
+  var barra = document.getElementById("barra-movil");
+  var turno = document.getElementById("turno");
+  var turnoVisible = false;
+  function alBajar() {
+    var y = window.scrollY;
+    encabezado.classList.toggle("con-sombra", y > 8);
+    barra.classList.toggle("visible", y > 480 && !turnoVisible);
+  }
+  window.addEventListener("scroll", alBajar, { passive: true });
+  alBajar();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { turnoVisible = e[0].isIntersecting; alBajar(); }, { threshold: .15 }).observe(turno);
+  }
+
+  // Aparición al bajar
+  var aparecen = document.querySelectorAll(".aparece");
+  if (reducido || !("IntersectionObserver" in window)) {
+    aparecen.forEach(function (el) { el.classList.add("visto"); });
+  } else {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("visto"); obs.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    aparecen.forEach(function (el) { obs.observe(el); });
+  }
+
+  // Contadores
+  function formatear(n, dec) { return n.toFixed(dec).replace(".", ","); }
+  var contadores = document.querySelectorAll("[data-contador]");
+  function contar(el) {
+    var fin = parseFloat(el.dataset.contador), dec = parseInt(el.dataset.decimales || "0", 10), t0 = null, dur = 1400;
+    function paso(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatear(fin * e, dec);
+      if (p < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+  if (!reducido && "IntersectionObserver" in window) {
+    var obsC = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) { if (en.isIntersecting) { contar(en.target); obsC.unobserve(en.target); } });
+    }, { threshold: .6 });
+    contadores.forEach(function (el) { obsC.observe(el); });
+  }
+
+  // Formulario de turno → WhatsApp
+  var form = document.getElementById("form-turno");
+  var selEsp = document.getElementById("f-esp");
+  var selDia = document.getElementById("f-dia");
+  var selHorario = document.getElementById("f-horario");
+  var nombre = document.getElementById("f-nombre");
+  var errorNombre = document.getElementById("f-nombre-error");
+
+  function irAlTurno(especialidad) {
+    if (especialidad) {
+      for (var i = 0; i < selEsp.options.length; i++) {
+        if (selEsp.options[i].text === especialidad) { selEsp.selectedIndex = i; break; }
+      }
+    }
+    turno.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { nombre.focus({ preventScroll: true }); }, reducido ? 0 : 600);
+  }
+  document.querySelectorAll("[data-pedir]").forEach(function (b) {
+    b.addEventListener("click", function () { irAlTurno(b.dataset.pedir); });
+  });
+
+  // Los sábados se atiende solo a la mañana
+  selDia.addEventListener("change", function () {
+    var tarde = selHorario.querySelector("option:nth-child(3)");
+    var esSabado = selDia.value === "Sábado";
+    tarde.disabled = esSabado;
+    if (esSabado && selHorario.value === "Tarde") selHorario.value = "Mañana";
+  });
+
+  nombre.addEventListener("input", function () {
+    if (nombre.value.trim()) { nombre.removeAttribute("aria-invalid"); errorNombre.textContent = ""; }
+  });
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var n = nombre.value.trim();
+    if (!n) {
+      nombre.setAttribute("aria-invalid", "true");
+      errorNombre.textContent = "Escribí tu nombre para que sepamos a quién responder.";
+      nombre.focus();
+      return;
+    }
+    var motivo = form.querySelector("input[name=motivo]:checked").value;
+    var partes = ["Hola, soy " + n + "."];
+    if (motivo === "urgencia") {
+      partes.push("Necesito un turno de urgencia de " + selEsp.value.toLowerCase() + ".");
+    } else {
+      partes.push("Quiero pedir un turno de " + selEsp.value.toLowerCase() + " (primera consulta).");
+    }
+    var cuando = [];
+    if (selDia.value !== "Cualquier día") cuando.push("el " + selDia.value.toLowerCase());
+    if (selHorario.value !== "Cualquier horario") cuando.push("a la " + selHorario.value.toLowerCase());
+    partes.push(cuando.length ? "Me queda mejor " + cuando.join(" ") + "." : "Puedo cualquier día y horario.");
+    partes.push("¡Gracias!");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(partes.join(" ")), "_blank", "noopener");
+  });
+
+  // Botón de portada: va al formulario
+  document.querySelectorAll("[data-wa-directo]").forEach(function (a) {
+    a.addEventListener("click", function (ev) { ev.preventDefault(); irAlTurno(); });
+  });
+
+  // Horario: marcar hoy y si está abierto (hora de Buenos Aires)
+  try {
+    var ahora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Buenos_Aires" }));
+    var dia = ahora.getDay(), min = ahora.getHours() * 60 + ahora.getMinutes();
+    document.querySelectorAll(".horarios tr").forEach(function (tr) {
+      if (tr.dataset.dias.split(",").indexOf(String(dia)) > -1) tr.classList.add("hoy");
+    });
+    var abierto = (dia >= 1 && dia <= 5 && min >= 540 && min < 1170) || (dia === 6 && min >= 540 && min < 780);
+    var estado = document.getElementById("estado");
+    estado.textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
+    estado.classList.add(abierto ? "estado--abierto" : "estado--cerrado");
+    estado.hidden = false;
+  } catch (e) { /* sin estado si el navegador no reconoce la zona horaria */ }
+
+  // Galería con lightbox
+  var FOTOS = [
+    { src: "img/sala-de-espera.webp", titulo: "Recepción y sala de espera" },
+    { src: "img/consultorio-turquesa.webp", titulo: "Consultorio 1" },
+    { src: "img/consultorio-equipo.webp", titulo: "Consultorio equipado" },
+    { src: "img/consultorio-luz.webp", titulo: "Consultorio con luz natural" },
+    { src: "img/atencion.webp", titulo: "Atención personalizada" },
+    { src: "img/consultorio-portada.webp", titulo: "Sillón y equipo" }
+  ];
+  var lb = document.getElementById("lightbox");
+  var lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+  var actual = 0, ultimoFoco = null;
+  function mostrar(i) { actual = (i + FOTOS.length) % FOTOS.length; lbImg.src = FOTOS[actual].src; lbImg.alt = FOTOS[actual].titulo; lbCap.textContent = FOTOS[actual].titulo; }
+  function abrir(i) { ultimoFoco = document.activeElement; mostrar(i); lb.hidden = false; requestAnimationFrame(function () { lb.classList.add("abierto"); }); document.body.style.overflow = "hidden"; lb.querySelector(".lightbox__cerrar").focus(); }
+  function cerrar() { lb.classList.remove("abierto"); document.body.style.overflow = ""; setTimeout(function () { lb.hidden = true; }, reducido ? 0 : 250); if (ultimoFoco) ultimoFoco.focus(); }
+  document.querySelectorAll("[data-foto]").forEach(function (b) { b.addEventListener("click", function () { abrir(parseInt(b.dataset.foto, 10)); }); });
+  lb.querySelector(".lightbox__cerrar").addEventListener("click", cerrar);
+  lb.querySelector(".lightbox__prev").addEventListener("click", function (e) { e.stopPropagation(); mostrar(actual - 1); });
+  lb.querySelector(".lightbox__next").addEventListener("click", function (e) { e.stopPropagation(); mostrar(actual + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) cerrar(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") cerrar();
+    if (e.key === "ArrowRight") mostrar(actual + 1);
+    if (e.key === "ArrowLeft") mostrar(actual - 1);
+    if (e.key === "Tab") { // mantener el foco dentro del lightbox
+      var focos = lb.querySelectorAll("button"), primero = focos[0], ultimo = focos[focos.length - 1];
+      if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+    }
+  });
+  var x0 = null;
+  lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
+</script>
+</body>
+</html>

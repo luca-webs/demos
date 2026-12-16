@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estética Palermo · Centro de estética no invasiva para mujeres (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo de diseño para Estética Palermo, centro de estética no invasiva en Arenales 3426, Palermo (CABA). No es el sitio oficial.">
+<meta name="theme-color" content="#fbf4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/facial-aparatologia.webp" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --cream:#fbf4ee;--cream2:#f5e8df;--blush:#f7d9cf;--card:#fffaf6;
+  --ink:#33201c;--ink2:#5f4741;--muted:#7a625b;--line:#ead8cd;
+  --coral:#ff8c79;--coralt:#b4442f;--coral2:#e9705b;--cocoa:#2b1a17;--cocoa2:#3b2622;
+  --wa:#25d366;--wa-ink:#06331a;
+  --serif:"Bodoni Moda",Didot,"Times New Roman",serif;--sans:Jost,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:26px;--max:1200px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(36px,5vw,60px)}
+h3{font-size:clamp(22px,2.2vw,27px)}
+h1 em,h2 em{font-style:italic;color:var(--coralt)}
+p{margin:0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4vw,36px)}
+section{padding:clamp(76px,10vw,128px) 0;position:relative}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--coralt);margin-bottom:16px}
+.kick::before{content:"";width:26px;height:1px;background:currentColor}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:58ch;margin-top:18px}
+.ico{width:20px;height:20px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:600 16px var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background-color .3s}
+.btn-wa{background:var(--wa);color:var(--wa-ink);box-shadow:0 14px 30px -14px rgba(37,211,102,.9)}
+.btn-dark{background:var(--cocoa);color:#fff;box-shadow:0 14px 30px -16px rgba(43,26,23,.8)}
+.btn-coral{background:var(--coral);color:var(--cocoa)}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;min-height:44px}
+.link-arrow span{transition:transform .3s var(--ease)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}.link-arrow:hover span{transform:translateX(5px)}}
+:focus-visible{outline:3px solid var(--coral2);outline-offset:3px;border-radius:6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--blush);color:var(--coralt)}
+.confirm{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:#7a4a00;background:#fff1cc;border:1px dashed #e3b54d;border-radius:999px;padding:3px 10px}
+
+/* aviso demo */
+.demo{background:var(--cocoa);color:#f8e6dd;font-size:13.5px;text-align:center;padding:9px 16px;position:relative;z-index:60}
+.demo b{color:#fff;font-weight:600}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;transition:background-color .35s,box-shadow .35s}
+header.top.solid{background:rgba(251,244,238,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:44px;height:auto}
+.brand b{font:500 22px/1 var(--serif);letter-spacing:.02em}
+.brand small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-weight:500;font-size:15.5px;position:relative;padding:8px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--coralt);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{min-height:46px;padding:0 22px;font-size:15px}
+@media(max-width:1000px){.links{display:none}}
+@media(max-width:560px){.nav .btn{display:none}.brand b{font-size:20px}}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(70px,9vw,110px);overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;z-index:0}
+.blob.b1{width:520px;height:520px;background:#ffc7b8;top:-140px;right:-120px;animation:drift 18s ease-in-out infinite alternate}
+.blob.b2{width:380px;height:380px;background:#f4dccd;bottom:-120px;left:-120px;animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-40px,30px) scale(1.08)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,92px);font-weight:400}
+.hero .lead{margin-top:24px}
+.gchip{display:inline-flex;align-items:center;gap:12px;margin-bottom:28px;padding:8px 18px 8px 8px;border-radius:999px;background:#fff;box-shadow:0 10px 30px -18px rgba(51,32,28,.45),inset 0 0 0 1px var(--line);text-decoration:none;font-size:15px}
+.gchip .g{width:32px;height:32px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.gchip strong{font:600 19px var(--sans)}
+.stars{color:#f2a93b;letter-spacing:1px}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:36px}
+.hero-media{position:relative;aspect-ratio:4/4.6}
+.hero-main{position:absolute;inset:0 0 0 12%;border-radius:220px 220px var(--r) var(--r);overflow:hidden;box-shadow:0 40px 80px -40px rgba(51,32,28,.55)}
+.hero-main img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 1.6s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero-small{position:absolute;left:0;bottom:8%;width:40%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--cream);box-shadow:0 30px 60px -30px rgba(51,32,28,.6)}
+.hero-small img{width:100%;height:100%;object-fit:cover}
+.float-card{position:absolute;right:-4%;bottom:-3%;max-width:270px;background:rgba(255,250,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:20px;padding:16px 18px;box-shadow:0 24px 50px -24px rgba(51,32,28,.5);font-size:14.5px;line-height:1.45;animation:bob 6s ease-in-out infinite}
+.float-card small{display:block;margin-top:8px;color:var(--muted);font-size:12.5px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-media{max-width:520px;width:100%;margin:0 auto;aspect-ratio:1/1.05}
+  .float-card{right:0;bottom:-6%;max-width:230px}
+}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:18px 0}
+.track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.track span{font:italic 400 clamp(20px,2.4vw,28px) var(--serif);padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* reseñas */
+.rev-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(30px,5vw,64px);align-items:start;margin-top:48px}
+.score{background:var(--cocoa);color:#fbeee6;border-radius:var(--r);padding:34px;position:sticky;top:110px}
+.score .big{font:400 clamp(72px,9vw,104px)/1 var(--serif)}
+.score .stars{font-size:22px;margin:6px 0 4px}
+.score p{color:#d9c3b9;font-size:15px}
+.bars{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:9px}
+.bars li{display:grid;grid-template-columns:14px 1fr 34px;gap:12px;align-items:center;font-size:14px}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--coral);transition:width 1.4s var(--ease)}
+.score.in .bar i{width:var(--w)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.topics span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.quotes{display:grid;gap:20px}
+.quote{background:var(--card);border-radius:var(--r);padding:30px 32px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
+.quote:nth-child(2){margin-left:clamp(0px,6vw,64px)}
+.quote blockquote{margin:14px 0 18px;font:400 clamp(19px,1.9vw,23px)/1.45 var(--serif)}
+.quote footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:14px;color:var(--muted)}
+.quote footer b{color:var(--ink);font-weight:600}
+.gsrc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink2);background:var(--cream2);padding:4px 10px;border-radius:999px}
+@media(max-width:860px){.rev-grid{grid-template-columns:1fr}.score{position:static}.quote:nth-child(2){margin-left:0}}
+
+/* tratamientos */
+.tr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tabs{display:inline-flex;padding:6px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);gap:4px}
+.tabs button{font:600 15px var(--sans);border:0;background:transparent;color:var(--ink2);min-height:46px;padding:0 24px;border-radius:999px;cursor:pointer;transition:background-color .3s,color .3s}
+.tabs button[aria-selected=true]{background:var(--cocoa);color:#fff}
+.panel{margin-top:44px}
+.panel[hidden]{display:none}
+.fac{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:start}
+.fac-img{position:sticky;top:110px;border-radius:200px 200px var(--r) var(--r);overflow:hidden;aspect-ratio:4/5}
+.fac-img img{width:100%;height:100%;object-fit:cover}
+.fac-list{list-style:none;margin:0;padding:0;counter-reset:n}
+.fac-list li{counter-increment:n;border-top:1px solid var(--line);position:relative;display:grid;grid-template-columns:56px 1fr 44px;gap:6px 14px;align-items:center;padding:24px 4px}
+.fac-list li:last-child{border-bottom:1px solid var(--line)}
+.fac-list li::before{content:"0" counter(n);font:italic 400 22px var(--serif);color:var(--coralt);grid-row:1}
+.fac-list h3{grid-column:2;transition:transform .35s var(--ease)}
+.fac-list p{grid-column:2;color:var(--ink2);font-size:16px}
+.fac-list .go{grid-column:3;grid-row:1/3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:0;background:transparent;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .3s,transform .35s var(--ease)}
+.fac-list .go::after{content:"";position:absolute;inset:0}
+@media(hover:hover){.fac-list li:hover h3{transform:translateX(6px)}.fac-list li:hover .go{background:var(--coral);transform:rotate(-45deg)}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line);transition:transform .45s var(--ease),box-shadow .45s}
+.card figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--cream2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card .body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card p{color:var(--ink2);font-size:15.5px}
+.card .more{margin-top:auto;align-self:flex-start;min-height:44px;padding:10px 0 0;border:0;background:none;font:600 15px var(--sans);color:var(--coralt);cursor:pointer}
+.card .more::after{content:"";position:absolute;inset:0}
+@media(hover:hover){.card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(51,32,28,.5),inset 0 0 0 1px var(--line)}.card:hover img{transform:scale(1.06)}}
+.card:has(.more:focus-visible){outline:3px solid var(--coral2);outline-offset:3px}
+.card .more:focus-visible{outline:none}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.fac{grid-template-columns:1fr}.fac-img{position:static;aspect-ratio:16/11;border-radius:var(--r)}}
+@media(max-width:600px){
+  .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-inline:calc(-1*clamp(18px,4vw,36px));padding-inline:clamp(18px,4vw,36px);scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start}
+  .fac-list li{grid-template-columns:40px 1fr 44px;padding:20px 0}
+}
+.swipe{display:none;font-size:13.5px;color:var(--muted);margin-top:6px}
+@media(max-width:600px){.swipe{display:block}}
+
+/* hifu */
+.hifu{background:var(--cocoa);color:#f7e7de;overflow:hidden}
+.hifu::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,121,.35),transparent);top:-260px;right:-200px}
+.hifu .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,80px);align-items:center}
+.hifu .kick{color:var(--coral)}
+.hifu h2 em{color:var(--coral)}
+.hifu .lead{color:#dcc6bc}
+.hifu-img{border-radius:var(--r);overflow:hidden;position:relative}
+.hifu-img img{width:100%;aspect-ratio:1000/619;object-fit:cover}
+.hifu-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.hifu-facts div{border-radius:18px;padding:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.hifu-facts b{display:block;font:400 26px/1.1 var(--serif);color:#fff}
+.hifu-facts span{font-size:13.5px;color:#d3bcb2}
+.zones{margin-top:26px}
+.zones h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#d3bcb2;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;padding:7px 14px;border-radius:999px;background:rgba(255,140,121,.12);color:#ffd9cf;box-shadow:inset 0 0 0 1px rgba(255,140,121,.3)}
+.hifu .confirm{margin-top:24px;color:#ffe2a8;background:rgba(255,200,90,.1);border-color:rgba(255,200,90,.5)}
+@media(max-width:900px){.hifu .wrap{grid-template-columns:1fr}.hifu-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.hifu-facts b{font-size:21px}}
+
+/* nosotros */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,84px);align-items:center}
+.about-media{position:relative}
+.about-media .a1{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;width:78%}
+.about-media .a2{position:absolute;right:0;bottom:-8%;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--cream)}
+.about-media img{width:100%;height:100%;object-fit:cover}
+.sign{margin-top:28px;display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.sign .ini{width:52px;height:52px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:italic 500 22px var(--serif);color:var(--coralt);flex:none}
+.sign b{display:block;font-weight:600}
+.sign span{font-size:14.5px;color:var(--muted)}
+.vals{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.vals li{display:flex;gap:14px;align-items:flex-start}
+.vals svg{flex:none;margin-top:3px;color:var(--coralt)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.about-media{max-width:480px}}
+
+/* turnos */
+.book{background:linear-gradient(180deg,var(--cream2),var(--cream))}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.hours{margin-top:28px;background:var(--card);border-radius:var(--r);padding:24px 26px;box-shadow:inset 0 0 0 1px var(--line)}
+.hours h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hours dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 24px;font-size:15.5px}
+.hours dt{font-weight:500}
+.hours dd{margin:0;color:var(--ink2);text-align:right}
+.hours .today{color:var(--coralt);font-weight:600}
+form.f{background:#fff;border-radius:var(--r);padding:clamp(24px,4vw,40px);box-shadow:0 40px 80px -50px rgba(51,32,28,.55),inset 0 0 0 1px var(--line)}
+.f h3{margin-bottom:6px}
+.f .note{font-size:14.5px;color:var(--muted);margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.field label{font-size:14px;font-weight:600}
+.field input,.field select{font:400 17px var(--sans);color:var(--ink);background:var(--cream);border:1px solid var(--line);border-radius:14px;min-height:54px;padding:0 16px;width:100%;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235f4741' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:40px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--coral2);box-shadow:0 0 0 4px rgba(255,140,121,.22)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots label{position:relative}
+.slots input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.slots span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--cream);font-size:15px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
+.slots input:checked+span{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.slots input:focus-visible+span{outline:3px solid var(--coral2);outline-offset:2px}
+.slots input:disabled+span{opacity:.4;text-decoration:line-through}
+.f .btn{width:100%;margin-top:8px}
+.f .err{color:#b3261e;font-size:14px;min-height:20px;margin-top:6px}
+.f .fine{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+@media(max-width:900px){.book .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:0}}
+
+/* ubicación */
+.loc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:22px;margin-top:44px}
+.map{border-radius:var(--r);overflow:hidden;min-height:380px;background:var(--cream2);box-shadow:inset 0 0 0 1px var(--line)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block;filter:saturate(.75) sepia(.12)}
+.info{background:var(--card);border-radius:var(--r);padding:28px;box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:18px}
+.info a{text-decoration:none}
+.info .it{display:flex;gap:14px;align-items:flex-start}
+.info .it svg{color:var(--coralt);margin-top:3px}
+.info small{display:block;color:var(--muted);font-size:13.5px}
+.social{display:flex;gap:10px;margin-top:auto}
+.social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .3s}
+@media(hover:hover){.social a:hover{background:var(--blush)}}
+@media(max-width:860px){.loc{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{background:var(--cocoa);color:#d9c3b9;padding:56px 0 calc(40px + env(safe-area-inset-bottom));font-size:15px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+footer.site b{color:#fff;font:500 22px var(--serif)}
+footer.site a{color:#fff}
+footer.site .demo-note{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13.5px}
+
+/* whatsapp flotante + barra móvil */
+.wa-fab{position:fixed;right:22px;bottom:22px;z-index:70;width:60px;height:60px;border-radius:50%;background:var(--wa);color:var(--wa-ink);display:grid;place-items:center;box-shadow:0 16px 36px -12px rgba(37,211,102,.9);transform:scale(.6);opacity:0;pointer-events:none;transition:transform .4s var(--ease),opacity .4s}
+.wa-fab.show{transform:none;opacity:1;pointer-events:auto}
+.wa-fab svg{width:30px;height:30px}
+.mbar{display:none}
+@media(max-width:760px){
+  .wa-fab{display:none}
+  .mbar{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(251,244,238,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .4s var(--ease)}
+  .mbar.show{transform:none}
+  .mbar a{min-height:52px;font-size:15.5px;padding:0 14px}
+  .mbar .call{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  body{padding-bottom:0}
+  footer.site{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+
+/* revelado al hacer scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.12s}.js .rv.d2{transition-delay:.24s}.js .rv.d3{transition-delay:.36s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .hero-main img{transform:none}
+  .score .bar i{width:var(--w)}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note"><b>Demo de muestra, no es el sitio oficial.</b> Propuesta de diseño para Estética Palermo con la información y las fotos de su web actual.</div>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="Estética Palermo, inicio">
+      <img src="img/logo-marca.png" alt="" width="105" height="78">
+      <span><b>Estética Palermo</b><small>Estética no invasiva</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="links">
+        <li><a href="#tratamientos">Tratamientos</a></li>
+        <li><a href="#hifu">HIFU</a></li>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-dark" href="#turnos">Reservá tu turno</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" aria-labelledby="h1">
+  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
+  <div class="wrap">
+    <div>
+      <a class="gchip rv" href="#opiniones">
+        <span class="g" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.4-4.6 7l7.4 5.8c4.3-4 6.9-10 6.9-17.3z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+        <span><strong data-count="4.8">4,8</strong> <span class="stars" aria-hidden="true">★★★★★</span> <span>394 reseñas en Google</span></span>
+      </a>
+      <p class="kick rv">Centro de estética no invasiva para mujeres · Palermo</p>
+      <h1 id="h1" class="rv d1">Realzá tu belleza, <em>sin perder naturalidad</em></h1>
+      <p class="lead rv d2">Tratamientos faciales y corporales con equipamiento de última generación y una atención personalizada, pensada para tu seguridad y tu confort.</p>
+      <div class="cta rv d3">
+        <a class="btn btn-wa" href="#turnos">
+          <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg>
+          Reservá tu turno
+        </a>
+        <a class="link-arrow" href="#tratamientos">Ver tratamientos <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="hero-media rv d2">
+      <div class="hero-main"><img src="img/facial-aparatologia.webp" srcset="img/facial-aparatologia-sm.webp 520w, img/facial-aparatologia.webp 731w" sizes="(max-width:900px) 90vw, 45vw" width="731" height="731" alt="Clienta recostada en el gabinete durante un tratamiento facial con aparatología" fetchpriority="high"></div>
+      <div class="hero-small"><img src="img/limpieza-facial-sm.webp" width="520" height="520" alt="Tratamiento facial con máscara en Estética Palermo" loading="lazy"></div>
+      <div class="float-card" aria-hidden="true">“Por un lado el trato humano es insuperable en cuanto a la cordialidad y calidez…”<small>Opinión de Google · Silvina M.</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Limpieza facial ultraprofunda</span><span>HIFU</span><span>Dermapen</span><span>Criolipólisis</span><span>Soprano Ice</span><span>Presoterapia</span><span>Peeling</span><span>Tri-Cell</span>
+    <span>Limpieza facial ultraprofunda</span><span>HIFU</span><span>Dermapen</span><span>Criolipólisis</span><span>Soprano Ice</span><span>Presoterapia</span><span>Peeling</span><span>Tri-Cell</span>
+  </div>
+</div>
+
+<section id="opiniones" aria-labelledby="t-op">
+  <div class="wrap">
+    <p class="kick rv">Opiniones</p>
+    <h2 id="t-op" class="rv d1">Casi 400 clientas <em>nos recomiendan</em></h2>
+    <div class="rev-grid">
+      <div class="score rv" id="score">
+        <div class="big"><span data-count="4.8">4,8</span></div>
+        <div class="stars" aria-hidden="true">★★★★★</div>
+        <p>394 reseñas en Google</p>
+        <ul class="bars" aria-label="Distribución de estrellas">
+          <li><span>5</span><span class="bar"><i style="--w:92.4%"></i></span><span>364</span></li>
+          <li><span>4</span><span class="bar"><i style="--w:3.6%"></i></span><span>14</span></li>
+          <li><span>3</span><span class="bar"><i style="--w:1.3%"></i></span><span>5</span></li>
+          <li><span>2</span><span class="bar"><i style="--w:.8%"></i></span><span>3</span></li>
+          <li><span>1</span><span class="bar"><i style="--w:2%"></i></span><span>8</span></li>
+        </ul>
+        <p style="margin-top:22px">Lo que más mencionan:</p>
+        <div class="topics"><span>HIFU · 47</span><span>limpieza · 23</span><span>facial · 23</span><span>cómoda · 15</span></div>
+      </div>
+      <div class="quotes">
+        <figure class="quote rv">
+          <span class="stars" aria-label="5 estrellas">★★★★★</span>
+          <blockquote>“Mi experiencia en Estética Palermo fue excelente. Por un lado el trato humano es insuperable en cuanto a la cordialidad y calidez, lo cual valoro muchísimo.”</blockquote>
+          <footer><b>Silvina M.</b><span>hace 6 días</span><span class="gsrc">Opinión de Google</span></footer>
+        </figure>
+        <figure class="quote rv d1">
+          <span class="stars" aria-label="5 estrellas">★★★★★</span>
+          <blockquote>“Mi experiencia fue excelente. La técnica muy buena y me fue explicando todas mis dudas. Excelente profesional.”</blockquote>
+          <footer><b>Marcela P.</b><span>hace 2 meses</span><span class="gsrc">Opinión de Google</span></footer>
+        </figure>
+        <figure class="quote rv d2">
+          <span class="stars" aria-label="5 estrellas">★★★★★</span>
+          <blockquote>“Súper recomendables por su profesionalismo, seriedad y buena predisposición para todo.”</blockquote>
+          <footer><b>Odalhy G.</b><span>hace 3 semanas</span><span class="gsrc">Opinión de Google</span></footer>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tratamientos" aria-labelledby="t-tr" style="padding-top:0">
+  <div class="wrap">
+    <div class="tr-head">
+      <div>
+        <p class="kick rv">Tratamientos</p>
+        <h2 id="t-tr" class="rv d1">Para tu rostro <em>y tu cuerpo</em></h2>
+      </div>
+      <div class="tabs rv" role="tablist" aria-label="Tipo de tratamiento">
+        <button role="tab" id="tab-fac" aria-controls="p-fac" aria-selected="true">Faciales</button>
+        <button role="tab" id="tab-cor" aria-controls="p-cor" aria-selected="false" tabindex="-1">Corporales</button>
+      </div>
+    </div>
+
+    <div class="panel" id="p-fac" role="tabpanel" aria-labelledby="tab-fac">
+      <div class="fac">
+        <div class="fac-img rv"><img src="img/limpieza-facial.webp" srcset="img/limpieza-facial-sm.webp 520w, img/limpieza-facial.webp 676w" sizes="(max-width:820px) 92vw, 40vw" width="676" height="676" alt="Clienta con máscara facial en el gabinete" loading="lazy"></div>
+        <ul class="fac-list">
+          <li class="rv"><h3>Limpieza facial ultraprofunda</h3><p>Higiene profunda que limpia los poros y retira impurezas para una piel luminosa.</p><button type="button" class="go" data-t="Limpieza facial ultraprofunda" aria-label="Pedir turno de Limpieza facial ultraprofunda"><span aria-hidden="true">→</span></button></li>
+          <li class="rv"><h3>Tratamiento hidratante</h3><p>Devuelve agua y suavidad a la piel apagada o deshidratada.</p><button type="button" class="go" data-t="Tratamiento hidratante" aria-label="Pedir turno de Tratamiento hidratante"><span aria-hidden="true">→</span></button></li>
+          <li class="rv"><h3>Peeling químico</h3><p>Renueva la capa superficial de la piel para mejorar textura, manchas y marcas.</p><button type="button" class="go" data-t="Peeling químico" aria-label="Pedir turno de Peeling químico"><span aria-hidden="true">→</span></button></li>
+          <li class="rv"><h3>Peeling enzimático</h3><p>Exfoliación suave con enzimas, ideal para pieles sensibles.</p><button type="button" class="go" data-t="Peeling enzimático" aria-label="Pedir turno de Peeling enzimático"><span aria-hidden="true">→</span></button></li>
+          <li class="rv"><h3>Microneedling con Dermapen</h3><p>Microagujas que estimulan el colágeno y mejoran la textura y los poros.</p><button type="button" class="go" data-t="Microneedling con Dermapen" aria-label="Pedir turno de Microneedling con Dermapen"><span aria-hidden="true">→</span></button></li>
+          <li class="rv"><h3>Radiofrecuencia Innovater</h3><p>Calor controlado que estimula el colágeno para reafirmar el rostro.</p><button type="button" class="go" data-t="Radiofrecuencia Innovater" aria-label="Pedir turno de Radiofrecuencia Innovater"><span aria-hidden="true">→</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" id="p-cor" role="tabpanel" aria-labelledby="tab-cor" hidden>
+      <div class="cards">
+        <article class="card"><figure><img src="img/electroestimulacion-sm.webp" width="520" height="520" alt="Sesión de electroestimulación en camilla" loading="lazy"></figure><div class="body"><h3>Electroestimulación</h3><p>Trabaja músculo, tejido adiposo y sistema linfático: tonifica y ayuda con la flacidez y la celulitis.</p><button type="button" class="more" data-t="Electroestimulación">Pedir turno <span aria-hidden="true">→</span></button></div></article>
+        <article class="card"><figure><img src="img/presoterapia-sm.webp" width="520" height="520" alt="Clientas con botas de presoterapia" loading="lazy"></figure><div class="body"><h3>Presoterapia</h3><p>Drenaje linfático con botas neumáticas, de los pies al abdomen. Para la retención de líquidos.</p><button type="button" class="more" data-t="Presoterapia">Pedir turno <span aria-hidden="true">→</span></button></div></article>
+        <article class="card"><figure><img src="img/mesoterapia.webp" width="317" height="324" alt="Aplicación de mesoterapia en la pierna" loading="lazy"></figure><div class="body"><h3>Mesoterapia</h3><p>Principios activos aplicados en la piel para celulitis, adiposidad localizada y flacidez.</p><button type="button" class="more" data-t="Mesoterapia">Pedir turno <span aria-hidden="true">→</span></button></div></article>
+        <article class="card"><figure><img src="img/tri-cell.webp" width="317" height="324" alt="Tratamiento Tri-Cell en el abdomen" loading="lazy"></figure><div class="body"><h3>Tri-Cell®</h3><p>Calor que estimula el colágeno y reduce el tejido adiposo. Para celulitis, flacidez y estrías.</p><button type="button" class="more" data-t="Tri-Cell">Pedir turno <span aria-hidden="true">→</span></button></div></article>
+        <article class="card"><figure><img src="img/criolipolisis-sm.webp" width="520" height="520" alt="Clientas durante una sesión de criolipólisis" loading="lazy"></figure><div class="body"><h3>Criolipólisis</h3><p>Reduce la grasa localizada con frío controlado, con tecnología Sveltia Nizza®.</p><button type="button" class="more" data-t="Criolipólisis">Pedir turno <span aria-hidden="true">→</span></button></div></article>
+        <article class="card"><figure><img src="img/depilacion-laser-sm.webp" width="520" height="520" alt="Profesional realizando depilación láser en la pierna" loading="lazy"></figure><div class="body"><h3>Depilación láser Soprano Ice</h3><p>Para todo tipo de piel y de vello. Suelen indicarse entre 6 y 8 sesiones según la zona.</p><button type="button" class="more" data-t="Depilación láser Soprano Ice">Pedir turno <span aria-hidden="true">→</span></button></div></article>
+      </div>
+      <p class="swipe">Deslizá para ver más →</p>
+    </div>
+  </div>
+</section>
+
+<section class="hifu" id="hifu" aria-labelledby="t-hifu">
+  <div class="wrap">
+    <div class="hifu-img rv"><img src="img/hifu.webp" srcset="img/hifu-sm.webp 520w, img/hifu.webp 1000w" sizes="(max-width:900px) 92vw, 46vw" width="1000" height="619" alt="Equipo de HIFU junto a una modelo" loading="lazy"></div>
+    <div>
+      <p class="kick rv">Tratamiento destacado</p>
+      <h2 id="t-hifu" class="rv d1">HIFU, <em>rejuvenecimiento sin cirugía</em></h2>
+      <p class="lead rv d2">Ultrasonido focalizado de alta intensidad que remodela el tejido en profundidad. No es invasivo, no requiere tiempo de recuperación y podés maquillarte a los pocos minutos.</p>
+      <div class="hifu-facts rv d2">
+        <div><b>15–30</b><span>minutos por sesión, según la zona</span></div>
+        <div><b>0</b><span>días de recuperación</span></div>
+        <div><b>47</b><span>reseñas de Google lo mencionan</span></div>
+      </div>
+      <div class="zones rv d3">
+        <h3>Zonas del rostro</h3>
+        <div class="chips"><span>Cejas</span><span>Pómulos</span><span>Contorno de ojos</span><span>Frente</span><span>Boca</span><span>Líneas de marioneta</span><span>Óvalo facial</span><span>Papada</span></div>
+        <h3>Cuerpo</h3>
+        <div class="chips"><span>Celulitis</span><span>Piel de naranja</span><span>Grasa localizada</span></div>
+      </div>
+      <div class="cta rv d3" style="margin-top:30px"><button type="button" class="btn btn-coral" data-t="HIFU">Quiero mi sesión de HIFU</button></div>
+      <p class="confirm">Dato a confirmar: versión del equipo</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="nosotros" aria-labelledby="t-ab">
+  <div class="wrap">
+    <div class="about-media rv">
+      <div class="a1"><img src="img/gabinete-sm.webp" width="520" height="520" alt="Clienta relajada en la camilla del gabinete" loading="lazy"></div>
+      <div class="a2"><img src="img/electroestimulacion-sm.webp" width="520" height="520" alt="Gabinete con equipo de electroestimulación" loading="lazy"></div>
+    </div>
+    <div>
+      <p class="kick rv">Quiénes somos</p>
+      <h2 id="t-ab" class="rv d1">Un espacio pensado <em>solo para vos</em></h2>
+      <p class="lead rv d2">Estética Palermo es un centro de estética no invasiva dedicado exclusivamente a la mujer. Es un espacio pensado para quienes buscan lucir su mejor versión y realzar la belleza sin perder naturalidad.</p>
+      <div class="sign rv d2"><span class="ini" aria-hidden="true">RL</span><span><b>Dirigido por la Lic. Romina Longo</b><span>Licenciada en Nutrición y dermatocosmiatra</span></span></div>
+      <ul class="vals rv d3">
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Atención personalizada</b>, con la seguridad y el confort de cada paciente primero.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Equipamiento de última generación</b> para faciales, corporales y depilación.</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Profesionales altamente capacitadas</b> que te explican cada paso.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="turnos" aria-labelledby="t-bk">
+  <div class="wrap">
+    <div>
+      <p class="kick rv">Turnos</p>
+      <h2 id="t-bk" class="rv d1">Reservá tu turno <em>en un minuto</em></h2>
+      <p class="lead rv d2">Elegí el tratamiento, el día y la franja que te queden cómodos. Te armamos el mensaje y lo mandás por WhatsApp; el equipo te confirma el horario exacto.</p>
+      <div class="hours rv d2">
+        <h3>Horarios <span class="confirm">Según Google, a confirmar</span></h3>
+        <dl id="hours">
+          <dt data-d="1">Lunes</dt><dd data-d="1">14 a 20 h</dd>
+          <dt data-d="2">Martes</dt><dd data-d="2">10 a 20 h</dd>
+          <dt data-d="3">Miércoles</dt><dd data-d="3">14 a 20 h</dd>
+          <dt data-d="4">Jueves</dt><dd data-d="4">14 a 20 h</dd>
+          <dt data-d="5">Viernes</dt><dd data-d="5">10 a 20 h</dd>
+          <dt data-d="6">Sábados y domingos</dt><dd data-d="6">Cerrado</dd>
+        </dl>
+      </div>
+    </div>
+    <form class="f rv d1" id="form" novalidate>
+      <h3>Pedí tu turno</h3>
+      <p class="note">No se envía nada desde la web: se abre WhatsApp con tu mensaje listo.</p>
+      <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="given-name" placeholder="Tu nombre" required></div>
+      <div class="field"><label for="trat">Tratamiento</label>
+        <select id="trat" name="trat" required>
+          <option value="">Elegí un tratamiento</option>
+          <optgroup label="Faciales"><option>Limpieza facial ultraprofunda</option><option>Tratamiento hidratante</option><option>Peeling químico</option><option>Peeling enzimático</option><option>Microneedling con Dermapen</option><option>Radiofrecuencia Innovater</option></optgroup>
+          <optgroup label="Destacado"><option>HIFU</option></optgroup>
+          <optgroup label="Corporales"><option>Electroestimulación</option><option>Presoterapia</option><option>Mesoterapia</option><option>Tri-Cell</option><option>Criolipólisis</option><option>Depilación láser Soprano Ice</option></optgroup>
+          <option>No sé, quiero asesoramiento</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="field"><label for="dia">Día</label>
+          <select id="dia" name="dia" required>
+            <option value="">Elegí un día</option>
+            <option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option>
+          </select>
+        </div>
+        <fieldset class="field" style="border:0;padding:0;margin:0 0 16px">
+          <legend style="font-size:14px;font-weight:600;margin-bottom:7px;padding:0">Horario</legend>
+          <div class="slots">
+            <label><input type="radio" name="franja" value="mañana (10 a 14 h)" id="f-am"><span>Mañana</span></label>
+            <label><input type="radio" name="franja" value="tarde (14 a 20 h)"><span>Tarde</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn-wa" type="submit">
+        <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg>
+        Pedir turno por WhatsApp
+      </button>
+      <p class="fine">Te respondemos al 11 4427-6819.</p>
+    </form>
+  </div>
+</section>
+
+<section id="ubicacion" aria-labelledby="t-ub">
+  <div class="wrap">
+    <p class="kick rv">Ubicación</p>
+    <h2 id="t-ub" class="rv d1">En el corazón <em>de Palermo</em></h2>
+    <div class="loc">
+      <div class="map rv"><iframe title="Mapa de Estética Palermo, Arenales 3426" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Arenales%203426%2C%20Palermo%2C%20Buenos%20Aires&z=16&output=embed"></iframe></div>
+      <div class="info rv d1">
+        <div class="it"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Arenales 3426, PB A</b><small>Palermo, CABA · cerca del Alto Palermo y del subte D (estación Bulnes)</small></span></div>
+        <a class="it" href="https://wa.me/5491144276819"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg><span><b>11 4427-6819</b><small>WhatsApp</small></span></a>
+        <a class="it" href="tel:+541148251107"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>011 4825-1107</b><small>Teléfono</small></span></a>
+        <div class="social">
+          <a href="https://www.instagram.com/estetica.palermo/" aria-label="Instagram de Estética Palermo" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.facebook.com/esteticapalermo/" aria-label="Facebook de Estética Palermo" rel="noopener" target="_blank"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><b>Estética Palermo</b><br>Arenales 3426 PB A, Palermo · 011 4825-1107</div>
+    <div><a href="https://www.instagram.com/estetica.palermo/" rel="noopener" target="_blank">@estetica.palermo</a> · <a href="https://www.facebook.com/esteticapalermo/" rel="noopener" target="_blank">Facebook</a></div>
+    <p class="demo-note">Demo de muestra, no es el sitio oficial de Estética Palermo. Fotos e información tomadas de su web actual y de su ficha de Google.</p>
+  </div>
+</footer>
+
+<a class="wa-fab" id="fab" href="https://wa.me/5491144276819?text=Hola%2C%20vi%20su%20web%20y%20quiero%20consultar%20por%20un%20turno" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4.1-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7a11.8 11.8 0 0 0 5.6 1.4A11.8 11.8 0 0 0 20.4 3.6z"/></svg></a>
+<nav class="mbar" id="mbar" aria-label="Contacto rápido">
+  <a class="btn btn-wa" href="https://wa.me/5491144276819?text=Hola%2C%20vi%20su%20web%20y%20quiero%20consultar%20por%20un%20turno">WhatsApp</a>
+  <a class="btn call" href="tel:+541148251107">Llamar</a>
+</nav>
+
+<script>
+(function(){
+  var WA='5491144276819';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // header sólido al bajar + botones flotantes
+  var top=document.getElementById('top'),fab=document.getElementById('fab'),mbar=document.getElementById('mbar');
+  function onScroll(){var y=scrollY;top.classList.toggle('solid',y>10);var s=y>520;fab.classList.toggle('show',s);mbar.classList.toggle('show',s)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // revelado al hacer scroll
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv,#score').forEach(function(el){io.observe(el)});
+
+  // contador 4,8
+  if(!reduce){document.querySelectorAll('[data-count]').forEach(function(el){
+    var end=parseFloat(el.dataset.count),started=false;
+    var o=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;var t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/1200);p=1-Math.pow(1-p,3);el.textContent=(end*p).toFixed(1).replace('.',',');if(p<1)requestAnimationFrame(step)})(t0);o.disconnect()}});
+    o.observe(el)})}
+
+  // pestañas de tratamientos
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function sel(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;var p=document.getElementById(b.getAttribute('aria-controls'));p.hidden=!on;if(on)p.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})})}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){sel(b)});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=tabs[(i+d+tabs.length)%tabs.length];sel(n);n.focus()}})});
+
+  // elegir tratamiento -> completa el formulario
+  var trat=document.getElementById('trat');
+  document.querySelectorAll('[data-t]').forEach(function(b){b.addEventListener('click',function(){
+    trat.value=b.dataset.t;if(trat.value!==b.dataset.t){[].some.call(trat.options,function(o){if(o.text.indexOf(b.dataset.t)===0){trat.value=o.value||o.text;return true}})}
+    document.getElementById('turnos').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(function(){document.getElementById('nombre').focus({preventScroll:true})},reduce?0:700)})});
+
+  // hoy en la tabla de horarios
+  var d=new Date().getDay();var k=d===0?6:d;document.querySelectorAll('#hours [data-d="'+k+'"]').forEach(function(el){el.classList.add('today')});
+
+  // lunes, miércoles y jueves abren a las 14: sin turno de mañana
+  var dia=document.getElementById('dia'),am=document.getElementById('f-am');
+  dia.addEventListener('change',function(){var noAm=['1','3','4'].indexOf(dia.value)>-1;am.disabled=noAm;if(noAm&&am.checked)am.checked=false});
+
+  // formulario -> WhatsApp
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,err=document.getElementById('err');
+    var nombre=f.nombre.value.trim(),t=f.trat.value,di=f.dia.options[f.dia.selectedIndex].text,fr=(f.querySelector('[name=franja]:checked')||{}).value;
+    if(!nombre){err.textContent='Contanos tu nombre.';f.nombre.focus();return}
+    if(!t){err.textContent='Elegí un tratamiento.';f.trat.focus();return}
+    if(!f.dia.value){err.textContent='Elegí un día.';f.dia.focus();return}
+    if(!fr){err.textContent='Elegí mañana o tarde.';return}
+    err.textContent='';
+    var msg='Hola, soy '+nombre+'. Vi su web y quiero pedir un turno para '+t+' el '+di.toLowerCase()+' a la '+fr+'. ¡Gracias!';
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
