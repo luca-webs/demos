@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dental Soho · Odontología integral en Palermo Soho (demo)</title>
+<meta name="description" content="Dental Soho, odontología integral en Gorriti 5399, Palermo Soho. Odontología general, ortodoncia, endodoncia, cirugía e implantes, prótesis, periodoncia, odontopediatría y armonización orofacial. Turnos por WhatsApp, de lunes a sábado.">
+<meta name="theme-color" content="#23b3cc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M6.6 2.5C4.2 2.5 2.5 4.4 2.5 6.9c0 2 .8 3.4 1.3 5.3.5 2 .7 4.6 1.4 6.7.3.9 1.6.9 1.9 0l1.1-3.6c.3-1 1.3-1 1.6 0l1.1 3.6c.3.9 1.6.9 1.9 0 .7-2.1.9-4.7 1.4-6.7.5-1.9 1.3-3.3 1.3-5.3 0-2.5-1.7-4.4-4.1-4.4-1.3 0-2.1.7-3.4.7s-2.1-.7-3.4-.7z' fill='%23fff' stroke='%239b7fd4' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/consulta-sonrisa.webp" imagesrcset="img/consulta-sonrisa-sm.webp 720w, img/consulta-sonrisa.webp 1338w" imagesizes="(min-width: 960px) 48vw, 100vw" fetchpriority="high">
+<style>
+:root{
+  --turquesa:#23b3cc; --turquesa-2:#1497ae; --turquesa-osc:#0b6f82;
+  --cielo:#e9f8fb; --cielo-2:#d3f1f6; --lila:#9b7fd4; --lila-suave:#efe9fb; --lila-osc:#6d52ab;
+  --tinta:#0b3a45; --suave:#4f6a72; --papel:#ffffff; --niebla:#f6fbfc; --linea:#dcecef;
+  --wa:#1fa855; --wa-osc:#168a45; --estrella:#f5b301;
+  --radio:22px; --sombra:0 26px 60px -34px rgb(11 58 69/.45);
+  --disp:"Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--tinta);background:var(--papel);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--disp);font-weight:700;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.3rem)}
+h3{font-size:1.3rem;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;z-index:300;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:10px}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--lila);outline-offset:3px;border-radius:8px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--turquesa-osc)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--turquesa),var(--lila))}
+.lead{color:var(--suave);font-size:1.08rem;max-width:60ch}
+.sec{padding:clamp(72px,10vw,120px) 0}
+.sec-head{display:grid;gap:14px;margin-bottom:clamp(34px,5vw,56px)}
+.sec-head.centro{text-align:center;justify-items:center}
+.sec-head.centro .lead{margin-inline:auto}
+
+/* Botones */
+.btn{--bg:var(--turquesa-2);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--bg);color:#fff;font:700 1rem/1 var(--sans);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s;box-shadow:0 14px 30px -14px rgb(20 151 174/.8)}
+.btn:hover{transform:translateY(-2px);background:var(--turquesa-osc)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wa{--bg:var(--wa);box-shadow:0 14px 30px -14px rgb(31 168 85/.8)}
+.btn.wa:hover{background:var(--wa-osc)}
+.btn.claro{--bg:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}
+.btn.claro:hover{background:var(--cielo)}
+.link{font-weight:700;color:var(--turquesa-osc);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.link:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Franja demo */
+.demo-bar{background:var(--tinta);color:#cfeef4;font-size:.82rem;text-align:center;padding:7px 14px}
+.demo-bar b{color:#fff}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:100;background:rgb(255 255 255/.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.top.scrolled{border-color:var(--linea);box-shadow:0 10px 30px -24px rgb(11 58 69/.5)}
+.top-in{display:flex;align-items:center;gap:22px;height:74px}
+.logo{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--tinta);font-family:"Figtree",sans-serif;font-size:1.28rem;letter-spacing:.04em;white-space:nowrap}
+.logo b{font-weight:800}.logo span{font-weight:400}
+.logo svg{width:26px;height:31px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{text-decoration:none;font-weight:600;font-size:.96rem;padding:10px 14px;border-radius:999px;color:var(--suave);transition:color .2s,background .2s}
+.nav a:hover{color:var(--tinta);background:var(--cielo)}
+.top .btn{min-height:46px;padding:0 20px;font-size:.95rem}
+.menu-btn{display:none;margin-left:auto;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--linea);background:#fff;cursor:pointer;place-items:center}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--tinta);border-radius:2px;position:relative;transition:transform .3s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--tinta);border-radius:2px;transition:transform .3s}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+@media (max-width:959px){
+  .menu-btn{display:grid}
+  .top .btn-top{display:none}
+  .nav{position:fixed;inset:74px 0 auto 0;flex-direction:column;align-items:stretch;gap:2px;padding:12px 20px 22px;background:#fff;border-bottom:1px solid var(--linea);box-shadow:0 30px 40px -30px rgb(11 58 69/.4);transform:translateY(-12px);opacity:0;visibility:hidden;transition:.3s var(--ease)}
+  .nav.open{transform:none;opacity:1;visibility:visible}
+  .nav a{padding:14px 12px;font-size:1.05rem}
+  .nav .btn{margin-top:10px}
+}
+@media (min-width:960px){.nav .btn{display:none}}
+
+/* Portada */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 88% -10%,var(--cielo-2),transparent 60%),radial-gradient(700px 420px at -10% 110%,var(--lila-suave),transparent 60%),var(--niebla)}
+.hero-in{display:grid;gap:44px;align-items:center;padding:clamp(36px,6vw,80px) 0 clamp(64px,8vw,96px)}
+@media (min-width:960px){.hero-in{grid-template-columns:1.02fr .98fr;gap:56px}}
+.hero h1{font-size:clamp(2.7rem,7.6vw,5.4rem);font-weight:800;letter-spacing:-.035em}
+.hero h1 .sonrisa{position:relative;display:inline-block;color:var(--turquesa-2)}
+.hero h1 .sonrisa svg{position:absolute;left:-2%;bottom:-.24em;width:104%;height:.42em;overflow:visible}
+.hero h1 .sonrisa path{fill:none;stroke:url(#gr-sonrisa);stroke-width:7;stroke-linecap:round;stroke-dasharray:300;stroke-dashoffset:300;animation:dibujar 1.2s .5s var(--ease) forwards}
+@keyframes dibujar{to{stroke-dashoffset:0}}
+.hero .sub{font-size:clamp(1.1rem,2.2vw,1.3rem);color:var(--suave);margin-top:22px;max-width:34ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:30px;font-weight:600;color:var(--suave);font-size:.95rem}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:18px;height:18px;color:var(--turquesa-2)}
+.g-badge{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;padding:8px 16px 8px 10px;border-radius:999px;background:#fff;box-shadow:0 10px 30px -18px rgb(11 58 69/.45);text-decoration:none;font-weight:600;font-size:.93rem}
+.g-badge .num{font-family:var(--disp);font-weight:800;font-size:1.25rem;color:var(--tinta)}
+.estrellas{display:inline-flex;gap:2px;color:var(--estrella)}
+.estrellas svg{width:16px;height:16px}
+.g-badge small{color:var(--suave);font-weight:500;font-size:.88rem}
+.g-logo{width:26px;height:26px;border-radius:50%;background:var(--cielo);display:grid;place-items:center;font:800 .9rem var(--sans);color:var(--turquesa-osc)}
+
+.hero-foto{position:relative}
+.hero-foto .marco{position:relative;border-radius:44% 56% 52% 48% / 40% 42% 58% 60%;overflow:hidden;aspect-ratio:1.08;box-shadow:var(--sombra);animation:respira 12s ease-in-out infinite alternate}
+.hero-foto .marco img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+@keyframes respira{to{border-radius:52% 48% 44% 56% / 52% 46% 54% 48%}}
+.hero-foto .anillo{position:absolute;inset:-18px;border-radius:50%;border:2px dashed rgb(155 127 212/.35);animation:gira 60s linear infinite;pointer-events:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.flota{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -22px rgb(11 58 69/.5);font-weight:600;font-size:.9rem;line-height:1.25;animation:flotar 6s ease-in-out infinite}
+.flota .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.flota .ic svg{width:20px;height:20px}
+.flota small{display:block;color:var(--suave);font-weight:500}
+.flota.f1{left:-4%;bottom:10%}
+.flota.f1 .ic{background:#e6f7ec;color:var(--wa)}
+.flota.f2{right:-2%;top:8%;animation-delay:-3s}
+.flota.f2 .ic{background:var(--lila-suave);color:var(--lila-osc)}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+@media (max-width:600px){.flota{font-size:.82rem;padding:10px 12px}.flota.f1{left:0}.flota.f2{right:0}}
+
+/* Cinta de tratamientos */
+.cinta{background:var(--tinta);color:#fff;overflow:hidden;padding:18px 0}
+.cinta-track{display:flex;gap:0;width:max-content;animation:cinta 38s linear infinite}
+.cinta-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,2.2vw,1.4rem);white-space:nowrap}
+.cinta-track span::after{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--turquesa),var(--lila))}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* Pilares */
+.pilares{display:grid;gap:16px;margin-top:-1px}
+@media (min-width:760px){.pilares{grid-template-columns:repeat(3,1fr)}}
+.pilar{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:26px;display:grid;gap:10px;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.pilar:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.pilar .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--cielo);color:var(--turquesa-2)}
+.pilar:nth-child(2) .ic{background:var(--lila-suave);color:var(--lila-osc)}
+.pilar .ic svg{width:26px;height:26px}
+.pilar p{color:var(--suave)}
+
+/* Somos */
+.somos{display:grid;gap:40px;align-items:center}
+@media (min-width:960px){.somos{grid-template-columns:.95fr 1.05fr;gap:64px}}
+.somos-fotos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.somos-fotos img{border-radius:var(--radio);width:100%;height:100%;object-fit:cover}
+.somos-fotos .alta{grid-row:span 2;aspect-ratio:3/4}
+.somos-fotos .baja{aspect-ratio:1}
+.somos-fotos .sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--disp);font-weight:700;font-size:.82rem;line-height:1.1;box-shadow:0 0 0 8px #fff}
+.somos-fotos .sello svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 24s linear infinite}
+.somos-fotos .sello text{fill:#cfeef4;font:600 9.2px var(--sans);letter-spacing:2.6px;text-transform:uppercase}
+.somos-txt{display:grid;gap:18px}
+.somos-txt .lead{font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--niebla);border:1px solid var(--linea);font-weight:600;font-size:.93rem}
+.chip svg{width:17px;height:17px;color:var(--turquesa-2)}
+.equipo-foto{margin-top:8px;border-radius:var(--radio);overflow:hidden;position:relative}
+.equipo-foto img{width:100%;aspect-ratio:3/1;object-fit:cover}
+.equipo-foto figcaption{position:absolute;left:12px;bottom:12px;background:rgb(255 255 255/.92);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600}
+
+/* Tratamientos */
+.trat-sec{background:linear-gradient(180deg,var(--niebla),#fff)}
+.trat-grid{display:grid;gap:16px}
+@media (min-width:700px){.trat-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1060px){.trat-grid{grid-template-columns:repeat(4,1fr)}}
+.trat{position:relative;background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:24px 22px 20px;display:flex;flex-direction:column;gap:12px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.trat:hover{transform:translateY(-5px);box-shadow:var(--sombra);border-color:transparent}
+.trat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,var(--turquesa),var(--lila));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.trat:hover::before{opacity:1}
+.trat .ic{width:58px;height:58px;border-radius:18px;background:var(--cielo);color:var(--turquesa-2);display:grid;place-items:center;transition:transform .4s var(--ease),background .3s}
+.trat:hover .ic{transform:rotate(-6deg) scale(1.06);background:var(--cielo-2)}
+.trat .ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.trat p{color:var(--suave);font-size:.97rem}
+.trat details{border-top:1px dashed var(--linea);padding-top:8px;margin-top:auto}
+.trat summary{cursor:pointer;list-style:none;font-weight:700;color:var(--turquesa-osc);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.95rem}
+.trat summary::-webkit-details-marker{display:none}
+.trat summary::after{content:"+";font-size:1.3rem;font-weight:500;transition:transform .3s}
+.trat details[open] summary::after{transform:rotate(45deg)}
+.trat ul{margin:4px 0 10px;padding:0;list-style:none;display:grid;gap:10px}
+.trat li{font-size:.92rem;color:var(--suave);padding-left:16px;position:relative}
+.trat li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--lila)}
+.trat li b{color:var(--tinta);display:block}
+.trat .consultar{align-self:flex-start;border:0;background:none;padding:0;font:700 .95rem var(--sans);color:var(--tinta);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.trat .consultar:hover{color:var(--turquesa-osc)}
+.trat .consultar svg{width:16px;height:16px;transition:transform .25s}
+.trat .consultar:hover svg{transform:translateX(4px)}
+
+/* Galería */
+.gal-grid{display:grid;gap:14px}
+@media (min-width:860px){.gal-grid{grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:260px 260px}}
+.gal-item{all:unset;box-sizing:border-box;cursor:zoom-in;display:block;border-radius:var(--radio);overflow:hidden;position:relative;background:var(--cielo)}
+.gal-item:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
+.gal-item img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .7s var(--ease)}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-item span{position:absolute;left:12px;bottom:12px;background:rgb(255 255 255/.92);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;opacity:0;transform:translateY(6px);transition:.3s var(--ease)}
+.gal-item:hover span,.gal-item:focus-visible span{opacity:1;transform:none}
+@media (min-width:860px){
+  .gal-item.g1{grid-row:span 2}
+  .gal-item img{aspect-ratio:auto}
+  .gal-item.g1 img{object-position:50% 30%}
+}
+@media (hover:none){.gal-item span{opacity:1;transform:none}}
+#lb{border:0;padding:0;background:none;max-width:94vw;max-height:90vh;overflow:visible}
+#lb img{max-width:94vw;max-height:84vh;border-radius:14px;display:block}
+#lb p{color:#fff;text-align:center;margin-top:10px;font-weight:600}
+#lb::backdrop{background:rgb(6 30 36/.86)}
+#lb-cerrar{position:absolute;top:-14px;right:-14px;width:46px;height:46px;border-radius:50%;border:0;font-size:1.6rem;line-height:1;background:#fff;color:var(--tinta);cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.3)}
+#lb[open]{animation:lbIn .28s var(--ease)}
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}}
+
+/* Opiniones */
+.op-sec{background:var(--tinta);color:#fff;position:relative;overflow:hidden}
+.op-sec::before{content:"";position:absolute;width:620px;height:620px;right:-200px;top:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(35 179 204/.35),transparent)}
+.op-sec::after{content:"";position:absolute;width:520px;height:520px;left:-220px;bottom:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(155 127 212/.3),transparent)}
+.op-sec .eyebrow{color:#8fdcea}
+.op-sec .lead{color:#b9d7de}
+.op-in{position:relative;z-index:1;display:grid;gap:40px}
+@media (min-width:960px){.op-in{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}}
+.nota{display:grid;gap:18px}
+.nota .grande{font-family:var(--disp);font-weight:800;font-size:clamp(4.4rem,10vw,6.4rem);line-height:.9;letter-spacing:-.04em}
+.nota .estrellas svg{width:22px;height:22px}
+.barras{display:grid;gap:8px;margin-top:6px;max-width:340px}
+.barra{display:grid;grid-template-columns:18px 1fr 34px;align-items:center;gap:10px;font-size:.88rem;color:#b9d7de}
+.barra i{height:8px;border-radius:8px;background:rgb(255 255 255/.12);overflow:hidden;display:block}
+.barra i::after{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--turquesa),var(--lila));border-radius:8px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.barras.visto .barra i::after{transform:scaleX(1)}
+.resenas{display:grid;gap:16px}
+@media (min-width:640px){.resenas{grid-template-columns:1fr 1fr}}
+.resena{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.12);border-radius:var(--radio);padding:22px;display:flex;flex-direction:column;gap:14px;transition:background .3s,transform .35s var(--ease)}
+.resena:hover{background:rgb(255 255 255/.1);transform:translateY(-3px)}
+.resena blockquote{margin:0;font-size:1.02rem;line-height:1.55;color:#eaf6f8}
+.resena footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.88rem;color:#b9d7de}
+.resena footer b{color:#fff}
+.tag-g{display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8fdcea;white-space:nowrap}
+.op-link{color:#fff}
+
+/* Urgencias */
+.urg{background:linear-gradient(120deg,var(--turquesa-2),var(--turquesa) 55%,#7fd3e2);color:#fff;border-radius:32px;padding:clamp(28px,5vw,52px);display:grid;gap:22px;align-items:center;box-shadow:var(--sombra);position:relative;overflow:hidden}
+@media (min-width:860px){.urg{grid-template-columns:1fr auto}}
+.urg::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:30px solid rgb(255 255 255/.12)}
+.urg h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.urg p{color:#effbfd;margin-top:10px;max-width:52ch}
+.urg .btn{position:relative;z-index:1}
+.urg .btn.claro{box-shadow:none}
+
+/* Contacto */
+.contacto{display:grid;gap:28px}
+@media (min-width:960px){.contacto{grid-template-columns:.9fr 1.1fr;gap:40px}}
+.datos{display:grid;gap:14px;align-content:start}
+.dato{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--niebla);border:1px solid var(--linea);text-decoration:none}
+a.dato:hover{border-color:var(--turquesa)}
+.dato .ic{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--turquesa-2);flex:none}
+.dato .ic svg{width:21px;height:21px}
+.dato small{display:block;color:var(--suave);font-size:.84rem;font-weight:600;letter-spacing:.02em}
+.dato strong{font-size:1.05rem}
+.horarios{width:100%;border-collapse:collapse;font-size:.94rem;margin-top:4px}
+.horarios td{padding:3px 0;color:var(--suave)}
+.horarios td:last-child{text-align:right;font-weight:600;color:var(--tinta)}
+.horarios tr.hoy td{color:var(--turquesa-osc);font-weight:700}
+.mapa{border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea);aspect-ratio:16/10;background:var(--cielo)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+.form{background:#fff;border:1px solid var(--linea);border-radius:28px;padding:clamp(22px,4vw,36px);box-shadow:var(--sombra);display:grid;gap:16px;align-content:start}
+.form h3{font-size:1.6rem}
+.form .nota-f{color:var(--suave);font-size:.95rem;margin-top:-6px}
+.fila{display:grid;gap:16px}
+@media (min-width:600px){.fila{grid-template-columns:1fr 1fr}}
+.campo{display:grid;gap:7px}
+.campo label{font-weight:700;font-size:.92rem}
+.campo label span{color:var(--suave);font-weight:500}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:1rem;color:var(--tinta);background:var(--niebla);border:1.5px solid var(--linea);border-radius:14px;padding:13px 14px;min-height:50px;width:100%;transition:border-color .2s,background .2s,box-shadow .2s}
+.campo textarea{min-height:110px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--turquesa);background:#fff;box-shadow:0 0 0 4px rgb(35 179 204/.18)}
+.campo input:user-invalid,.campo select:user-invalid{border-color:#c2410c}
+.form .btn{width:100%}
+.form .legal{font-size:.82rem;color:var(--suave);text-align:center}
+.respaldo{display:none;text-align:center;font-weight:600}
+.respaldo.ver{display:block}
+
+/* Pie */
+.pie{background:var(--tinta);color:#b9d7de;padding:64px 0 120px}
+@media (min-width:960px){.pie{padding-bottom:40px}}
+.pie-in{display:grid;gap:34px}
+@media (min-width:860px){.pie-in{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+.pie .logo{color:#fff}
+.pie h4{margin:0 0 12px;color:#fff;font-family:var(--disp);font-size:1.05rem}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.pie a{text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+.pie a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.pie .frase{font-family:var(--disp);font-size:1.4rem;color:#fff;margin-top:14px;max-width:18ch;line-height:1.15}
+.pie-base{border-top:1px solid rgb(255 255 255/.12);margin-top:40px;padding-top:22px;font-size:.85rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+/* WhatsApp flotante y barra móvil */
+.wa-flot{position:fixed;right:22px;bottom:22px;z-index:90;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 16px 34px -12px rgb(31 168 85/.8);transition:transform .25s var(--ease)}
+.wa-flot:hover{transform:scale(1.07)}
+.wa-flot svg{width:32px;height:32px}
+.wa-flot::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgb(31 168 85/.5);animation:pulso 2.6s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 16px rgb(31 168 85/0)}100%{box-shadow:0 0 0 0 rgb(31 168 85/0)}}
+.barra-movil{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;grid-template-columns:1fr 1.4fr;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgb(255 255 255/.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .35s var(--ease)}
+.barra-movil.ver{transform:none}
+.barra-movil a{min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none}
+.barra-movil svg{width:20px;height:20px}
+.barra-movil .tel{background:var(--cielo);color:var(--tinta)}
+.barra-movil .w{background:var(--wa);color:#fff}
+@media (max-width:959px){.barra-movil{display:grid}.wa-flot{display:none}}
+
+/* Aparición al bajar */
+.rev{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rev.visto{opacity:1;transform:none}
+.rev.d1{transition-delay:.08s}.rev.d2{transition-delay:.16s}.rev.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rev{opacity:1;transform:none}
+  .hero h1 .sonrisa path{stroke-dashoffset:0}
+  .barra i::after{transform:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gr-sonrisa" x1="0" x2="1"><stop offset="0" stop-color="#23b3cc"/><stop offset="1" stop-color="#9b7fd4"/></linearGradient>
+    <symbol id="i-diente" viewBox="0 0 20 24"><path d="M6.6 2.5C4.2 2.5 2.5 4.4 2.5 6.9c0 2 .8 3.4 1.3 5.3.5 2 .7 4.6 1.4 6.7.3.9 1.6.9 1.9 0l1.1-3.6c.3-1 1.3-1 1.6 0l1.1 3.6c.3.9 1.6.9 1.9 0 .7-2.1.9-4.7 1.4-6.7.5-1.9 1.3-3.3 1.3-5.3 0-2.5-1.7-4.4-4.1-4.4-1.3 0-2.1.7-3.4.7s-2.1-.7-3.4-.7z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 6.1 6.1l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-equipo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.7 4.5 4.3"/></g></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="i-corazon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="demo-bar"><b>Demo de muestra, no es el sitio oficial</b> · propuesta de rediseño para Dental Soho</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#inicio" aria-label="Dental Soho, inicio">
+      <b>DENTAL</b><span>SOHO</span>
+      <svg viewBox="0 0 20 24" aria-hidden="true"><use href="#i-diente" fill="none" stroke="#9b7fd4" stroke-width="1.5"/></svg>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#consultorio">Consultorio</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+      <a class="btn wa js-wa" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedí tu turno</a>
+    </nav>
+    <a class="btn btn-top" href="#contacto">Pedí tu turno</a>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <div>
+      <a class="g-badge" href="#opiniones">
+        <span class="g-logo" aria-hidden="true">G</span>
+        <span class="num">4,8</span>
+        <span class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></span>
+        <small>190 reseñas en Google</small>
+      </a>
+      <h1>Vos también, animate a <span class="sonrisa">sonreír!<svg viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 Q100 40 196 8"/></svg></span></h1>
+      <p class="sub">La sonrisa que soñás, más cerca de lo que imaginás. Odontología integral en Palermo Soho.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#contacto">Pedí tu turno<svg aria-hidden="true"><use href="#i-flecha"/></svg></a>
+        <a class="btn claro js-wa" href="#contacto"><svg aria-hidden="true" style="color:var(--wa)"><use href="#i-wa"/></svg>Escribinos por WhatsApp</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg aria-hidden="true"><use href="#i-cal"/></svg>Lunes a sábado, con turno previo</span>
+        <span><svg aria-hidden="true"><use href="#i-pin"/></svg>Gorriti 5399, Palermo Soho</span>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <div class="anillo" aria-hidden="true"></div>
+      <div class="marco">
+        <img src="img/consulta-sonrisa.webp" srcset="img/consulta-sonrisa-sm.webp 720w, img/consulta-sonrisa.webp 1338w" sizes="(min-width: 960px) 48vw, 100vw" width="1338" height="891" fetchpriority="high" alt="Paciente sonriendo frente al espejo mientras el odontólogo revisa su sonrisa en el consultorio de Dental Soho">
+      </div>
+      <div class="flota f1"><span class="ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span>Urgencias<small>Atención rápida</small></span></div>
+      <div class="flota f2"><span class="ic"><svg aria-hidden="true"><use href="#i-corazon"/></svg></span><span>Ambiente cómodo<small>y seguro</small></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true">
+  <div class="cinta-track">
+    <span>Odontología general</span><span>Ortodoncia</span><span>Endodoncia</span><span>Cirugía</span><span>Prótesis dental</span><span>Armonización orofacial</span><span>Periodoncia</span><span>Odontopediatría</span>
+    <span>Odontología general</span><span>Ortodoncia</span><span>Endodoncia</span><span>Cirugía</span><span>Prótesis dental</span><span>Armonización orofacial</span><span>Periodoncia</span><span>Odontopediatría</span>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<section class="sec" id="nosotros">
+  <div class="wrap">
+    <div class="pilares">
+      <article class="pilar rev"><span class="ic"><svg aria-hidden="true"><use href="#i-cal"/></svg></span><h3>Atención con turno previo</h3><p>Escribinos y coordinamos tu consulta en el horario que mejor te quede.</p></article>
+      <article class="pilar rev d1"><span class="ic"><svg aria-hidden="true"><use href="#i-reloj"/></svg></span><h3>De lunes a sábado</h3><p>Rápida atención ante urgencias. Atención especializada.</p></article>
+      <article class="pilar rev d2"><span class="ic"><svg aria-hidden="true"><use href="#i-equipo"/></svg></span><h3>Gran equipo profesional</h3><p>Contamos con un equipo capacitado y con experiencia.</p></article>
+    </div>
+
+    <div class="somos" style="margin-top:clamp(64px,9vw,110px)">
+      <div class="somos-fotos rev">
+        <img class="alta" src="img/odontologa-sonrisa.webp" srcset="img/odontologa-sonrisa-sm.webp 480w, img/odontologa-sonrisa.webp 588w" sizes="(min-width: 960px) 22vw, 48vw" width="588" height="785" loading="lazy" decoding="async" alt="Odontóloga de Dental Soho sonriendo con un modelo dental en las manos">
+        <img class="baja" src="img/sala-de-espera-sm.webp" width="480" height="319" loading="lazy" decoding="async" alt="Sala de espera luminosa con sillas blancas y vista al consultorio">
+        <img class="baja" src="img/explicacion-tratamiento-sm.webp" width="480" height="319" loading="lazy" decoding="async" alt="Odontólogo explicando un tratamiento a una paciente con un modelo dental">
+        <div class="sello" aria-hidden="true">
+          <svg viewBox="0 0 112 112"><defs><path id="circ" d="M56 56m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><text><textPath href="#circ">odontología integral · palermo soho · </textPath></text></svg>
+          <svg viewBox="0 0 20 24" style="position:static;width:30px;height:36px;animation:none"><use href="#i-diente" fill="none" stroke="#8fdcea" stroke-width="1.4"/></svg>
+        </div>
+      </div>
+      <div class="somos-txt rev d1">
+        <span class="eyebrow">Somos Dental Soho</span>
+        <h2>Cuidamos tu sonrisa en un lugar donde te sentís cómodo</h2>
+        <p class="lead">Nos dedicamos a cuidar tu sonrisa con tratamientos de alta calidad, en un ambiente cómodo y seguro. Una buena salud bucal no solo mejora tu apariencia: también es esencial para tu bienestar general. Confiá en nuestro equipo para mantener tu sonrisa sana y radiante. ¡Visitanos y descubrí el camino hacia una mejor salud dental!</p>
+        <div class="chips">
+          <span class="chip"><svg aria-hidden="true"><use href="#i-equipo"/></svg>Equipo profesional</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-corazon"/></svg>Ambiente cómodo y seguro</span>
+          <span class="chip"><svg aria-hidden="true"><use href="#i-cal"/></svg>Prevención</span>
+          <span class="chip"><svg viewBox="0 0 20 24" aria-hidden="true"><use href="#i-diente" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Tratamientos integrales</span>
+        </div>
+        <figure class="equipo-foto" style="margin-inline:0;margin-bottom:0">
+          <img src="img/equipo.webp" width="927" height="307" loading="lazy" decoding="async" alt="Integrantes del equipo de Dental Soho en el consultorio">
+          <figcaption>Nuestro equipo</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTOS -->
+<section class="sec trat-sec" id="tratamientos">
+  <div class="wrap">
+    <div class="sec-head centro rev">
+      <span class="eyebrow">Nuestros tratamientos</span>
+      <h2>Todo lo que tu sonrisa necesita, en un solo lugar</h2>
+      <p class="lead">Tocá cada tratamiento para ver qué incluye. Si tenés dudas, escribinos y te orientamos.</p>
+    </div>
+    <div class="trat-grid">
+
+      <article class="trat rev">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-diente" x="6" y="4" width="20" height="24"/><path d="M25 4.5v4M23 6.5h4M5.5 21v3M4 22.5h3"/></svg></span>
+        <h3>Odontología general</h3>
+        <p>Prevención, diagnóstico y tratamiento de los problemas dentales más comunes, para que cada visita sea cómoda y efectiva.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Limpieza con ultrasonido</b>Vibraciones que quitan placa y sarro de forma rápida y precisa.</li>
+          <li><b>Limpieza con Airflow</b>Aire, agua y microcristales de bicarbonato que remueven placa y manchas.</li>
+          <li><b>Restauraciones estéticas</b>Resinas del color del diente para dientes dañados por caries, fracturas o desgaste.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Odontología general">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev d1">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-diente" x="6" y="4" width="20" height="24"/><path d="M4 14h24"/><rect x="13.5" y="12" width="5" height="4" rx="1"/></svg></span>
+        <h3>Ortodoncia</h3>
+        <p>Corrige dientes desalineados y problemas de maloclusión con aparatos modernos y personalizados. Te acompañamos en cada paso.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Alineadores</b>Transparentes, removibles y hechos a medida.</li>
+          <li><b>Brackets de zafiro</b>Transparentes y prácticamente invisibles.</li>
+          <li><b>Brackets de porcelana</b>Menos visibles que los de metal.</li>
+          <li><b>Brackets metálicos</b>Una opción robusta y confiable para todas las edades.</li>
+          <li><b>Brackets autoligables</b>Sin ligaduras elásticas, con menos visitas.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Ortodoncia">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev d2">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-diente" x="6" y="4" width="20" height="24"/><path d="M14 13.5v7M18 13.5v7"/></svg></span>
+        <h3>Endodoncia</h3>
+        <p>El "tratamiento de conducto": se hace cuando el nervio o la pulpa del diente están dañados por caries profundas, fracturas o infecciones.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Tratamiento de conducto</b>Se retira la pulpa dañada para conservar el diente.</li>
+          <li><b>Retratamiento de conducto</b>Se vuelven a limpiar los conductos cuando aparece una infección.</li>
+          <li><b>Rehabilitación post endodoncia</b>Resina, incrustación o corona, según cómo quedó el diente.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Endodoncia">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev d3">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-diente" x="6" y="2" width="20" height="18"/><path d="M14 20v8M18 20v8M12 23h8M12 26h8"/></svg></span>
+        <h3>Cirugía e implantes</h3>
+        <p>Cirugías orales, implantes dentales, extracción de dientes retenidos y relleno óseo, con técnicas seguras.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Extracción de dientes retenidos</b>A cargo de profesionales en cirugía maxilofacial.</li>
+          <li><b>Implantes dentales</b>Para reponer piezas perdidas, con materiales de alta calidad.</li>
+          <li><b>Relleno óseo</b>Recupera hueso para poder colocar implantes.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Cirugía e implantes">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-diente" x="6" y="4" width="20" height="24"/><path d="M9 11.5c2.3 1.2 4.7 1.6 7 1.6s4.7-.4 7-1.6"/></svg></span>
+        <h3>Prótesis dental</h3>
+        <p>Soluciones a medida para reemplazar dientes perdidos y devolver función, estética y confianza al sonreír.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Incrustaciones</b>Reparan dientes dañados sin necesidad de una corona completa.</li>
+          <li><b>Coronas</b>Protegen dientes debilitados. En porcelana o zirconio.</li>
+          <li><b>Prótesis sobre implantes</b>Fijas y resistentes, sujetas a implantes.</li>
+          <li><b>Prótesis removibles</b>Completas o parciales, que se pueden retirar.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Prótesis dental">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev d1">
+        <span class="ic" style="background:var(--lila-suave);color:var(--lila-osc)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16c3-4.5 6.5-6 9-6 1.6 0 2.8 1 4 1s2.4-1 4-1c2.5 0 6 1.5 9 6-3 3.5-7 6.5-13 6.5S6 19.5 3 16Z"/><path d="M3 16c4 1 8.5 1.5 13 1.5s9-.5 13-1.5"/></svg></span>
+        <h3>Armonización orofacial</h3>
+        <p>Procedimientos estéticos y funcionales que buscan el equilibrio entre la boca, la piel, los músculos y el resto del rostro.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Ácido hialurónico</b>Rellena arrugas y da volumen a labios, pómulos o mentón.</li>
+          <li><b>Toxina botulínica</b>Relaja de forma temporal los músculos de las arrugas de expresión.</li>
+          <li><b>Bioestimulaciones</b>Estimulan la producción de colágeno y elastina de la piel.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Armonización orofacial">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev d2">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-diente" x="6" y="4" width="20" height="24"/><path d="M4 17c2-1.6 4-1.6 6 0s4 1.6 6 0 4-1.6 6 0 4 1.6 6 0"/></svg></span>
+        <h3>Periodoncia</h3>
+        <p>Previene, diagnostica y trata las enfermedades de las encías y de los tejidos que sostienen los dientes, como la gingivitis y la periodontitis.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Limpieza periodontal</b>Retira el sarro bajo la línea de la encía, por etapas.</li>
+          <li><b>Gingivectomía</b>Quita el exceso de encía por motivos estéticos o de salud.</li>
+          <li><b>Alargue de corona</b>Deja a la vista más superficie del diente.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Periodoncia">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+      <article class="trat rev d3">
+        <span class="ic"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 6.5 4.6 11.4 11 14 6.4-2.6 11-7.5 11-14V7z"/><use href="#i-diente" x="11" y="9" width="10" height="12"/></svg></span>
+        <h3>Odontopediatría</h3>
+        <p>Prevención y tratamiento para chicos y adolescentes, y educación para crear buenos hábitos desde temprano.</p>
+        <details><summary>Qué incluye</summary><ul>
+          <li><b>Restauraciones en dientes de leche</b>Con resinas o coronas pediátricas.</li>
+          <li><b>Mantenedores de espacio</b>Guardan el lugar de un diente de leche perdido antes de tiempo.</li>
+          <li><b>Pulpectomía</b>Conserva la pieza cuando la caries llega al nervio.</li>
+        </ul></details>
+        <button class="consultar" type="button" data-trat="Odontopediatría">Consultar <svg aria-hidden="true"><use href="#i-flecha"/></svg></button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTORIO -->
+<section class="sec" id="consultorio">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">El consultorio</span>
+      <h2>Un espacio luminoso, pensado para que estés tranquilo</h2>
+    </div>
+    <div class="gal-grid">
+      <button class="gal-item g1 rev" type="button" data-full="img/guante-dental-soho.webp"><img src="img/guante-dental-soho-sm.webp" width="480" height="640" loading="lazy" decoding="async" alt="Odontóloga mostrando la palma del guante con la frase #DentalSoho"><span>#DentalSoho</span></button>
+      <button class="gal-item rev d1" type="button" data-full="img/sala-de-espera.webp"><img src="img/sala-de-espera-sm.webp" width="480" height="319" loading="lazy" decoding="async" alt="Sala de espera con mesa redonda, sillas blancas y planta"><span>Sala de espera</span></button>
+      <button class="gal-item rev d2" type="button" data-full="img/consulta-sonrisa.webp"><img src="img/consulta-sonrisa-sm.webp" width="720" height="479" loading="lazy" decoding="async" alt="Paciente sonriendo durante la consulta"><span>Consulta</span></button>
+      <button class="gal-item rev d1" type="button" data-full="img/tarjetas-consultorio.webp"><img src="img/tarjetas-consultorio-sm.webp" width="600" height="400" loading="lazy" decoding="async" alt="Modelo dental, espejo lila y tarjetas de Dental Soho"><span>Nuestra marca</span></button>
+      <button class="gal-item rev d2" type="button" data-full="img/explicacion-tratamiento.webp"><img src="img/explicacion-tratamiento-sm.webp" width="480" height="319" loading="lazy" decoding="async" alt="Odontólogo explicando el tratamiento con un modelo dental"><span>Te explicamos todo</span></button>
+    </div>
+  </div>
+  <dialog id="lb" aria-label="Foto ampliada">
+    <button id="lb-cerrar" type="button" aria-label="Cerrar foto">×</button>
+    <img id="lb-img" alt="">
+    <p id="lb-txt"></p>
+  </dialog>
+</section>
+
+<!-- OPINIONES -->
+<section class="sec op-sec" id="opiniones">
+  <div class="wrap op-in">
+    <div class="nota rev">
+      <span class="eyebrow">Opiniones de pacientes</span>
+      <div class="grande">4,8</div>
+      <span class="estrellas" aria-label="4,8 de 5 estrellas"><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg><svg aria-hidden="true"><use href="#i-estrella"/></svg></span>
+      <p class="lead">190 reseñas en Google. Respondemos cada una.</p>
+      <div class="barras" aria-label="Reseñas por estrellas">
+        <div class="barra"><span>5</span><i style="--w:93.7%"></i><span>178</span></div>
+        <div class="barra"><span>4</span><i style="--w:2.1%"></i><span>4</span></div>
+        <div class="barra"><span>3</span><i style="--w:1.1%"></i><span>2</span></div>
+        <div class="barra"><span>2</span><i style="--w:.5%"></i><span>1</span></div>
+        <div class="barra"><span>1</span><i style="--w:2.6%"></i><span>5</span></div>
+      </div>
+      <a class="link op-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dental+Soho+Gorriti+5399" target="_blank" rel="noopener">Ver todas en Google <svg width="16" height="16" aria-hidden="true"><use href="#i-flecha"/></svg></a>
+    </div>
+    <div class="resenas">
+      <figure class="resena rev" style="margin:0">
+        <blockquote>“Pedí un turno para solucionar un tema urgente. Enseguida tuve respuesta por WhatsApp y me dieron un turno para el sábado (…) súper atenta, y en recepción también.”</blockquote>
+        <footer><b>Pablo L.</b><span class="tag-g">Opinión de Google</span></footer>
+      </figure>
+      <figure class="resena rev d1" style="margin:0">
+        <blockquote>“Realmente me hizo sentir muy cómoda, siendo que venía de una mala experiencia. Me supo entender y acompañar.”</blockquote>
+        <footer><b>Meli M.</b><span class="tag-g">Opinión de Google</span></footer>
+      </figure>
+      <figure class="resena rev d2" style="margin:0">
+        <blockquote>“Quiero destacar el profesionalismo de todo el equipo y la calidez humana con la que atienden. Acompañaron a mi madre con enorme paciencia, dedicación y respeto.”</blockquote>
+        <footer><b>Alejandra C.</b><span class="tag-g">Opinión de Google</span></footer>
+      </figure>
+      <figure class="resena rev d3" style="margin:0">
+        <blockquote>“Muy recomendado, excelente atención y muy buenos dentistas!”</blockquote>
+        <footer><b>Paciente</b><span class="tag-g">Opinión de Google</span></footer>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCIAS -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="urg rev">
+      <div>
+        <h2>¿Tenés una urgencia?</h2>
+        <p>Escribinos por WhatsApp y te respondemos para darte un turno lo antes posible. Atendemos de lunes a sábado.</p>
+      </div>
+      <a class="btn claro js-wa" href="#contacto" data-msg="Hola Dental Soho! Tengo una urgencia y quería saber si me pueden dar un turno."><svg aria-hidden="true" style="color:var(--wa)"><use href="#i-wa"/></svg>Escribinos ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="sec" id="contacto">
+  <div class="wrap">
+    <div class="sec-head rev">
+      <span class="eyebrow">Contacto</span>
+      <h2>Pedí tu turno</h2>
+      <p class="lead">Completá tus datos y te abrimos WhatsApp con el mensaje listo. También podés llamarnos o acercarte al consultorio.</p>
+    </div>
+    <div class="contacto">
+      <div class="datos rev">
+        <a class="dato" href="https://www.google.com/maps/search/?api=1&amp;query=Dental+Soho+Gorriti+5399" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Dirección</small><strong>Gorriti 5399, Palermo Soho, CABA</strong></span></a>
+        <a class="dato" href="tel:+541165748079"><span class="ic"><svg aria-hidden="true"><use href="#i-tel"/></svg></span><span><small>Teléfono</small><strong>11 6574-8079</strong></span></a>
+        <a class="dato js-wa" href="#contacto"><span class="ic" style="color:var(--wa)"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><strong class="js-wa-txt">11 2521-6805</strong></span></a>
+        <a class="dato" href="https://www.instagram.com/dentalsoho/" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-ig"/></svg></span><span><small>Instagram</small><strong>@dentalsoho</strong></span></a>
+        <div class="dato"><span class="ic"><svg aria-hidden="true"><use href="#i-reloj"/></svg></span><span style="flex:1"><small>Horarios · con turno previo</small>
+          <table class="horarios" aria-label="Horarios de atención">
+            <tr data-d="1"><td>Lunes</td><td>10 a 19 h</td></tr>
+            <tr data-d="2"><td>Martes</td><td>8 a 20 h</td></tr>
+            <tr data-d="3"><td>Miércoles</td><td>8 a 20 h</td></tr>
+            <tr data-d="4"><td>Jueves</td><td>8 a 20 h</td></tr>
+            <tr data-d="5"><td>Viernes</td><td>9 a 17 h</td></tr>
+            <tr data-d="6"><td>Sábado</td><td>8 a 17 h</td></tr>
+            <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+          </table>
+        </span></div>
+        <div class="mapa"><iframe title="Mapa: Dental Soho, Gorriti 5399, Palermo Soho" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Dental+Soho+Gorriti+5399+CABA&amp;output=embed"></iframe></div>
+      </div>
+
+      <form class="form rev d1" id="form-turno" novalidate>
+        <h3>Reservá tu turno</h3>
+        <p class="nota-f">Te respondemos por WhatsApp para coordinar día y horario.</p>
+        <div class="fila">
+          <div class="campo"><label for="f-nombre">Nombre y apellido</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+          <div class="campo"><label for="f-tel">Teléfono <span>(opcional)</span></label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel"></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="f-trat">Tratamiento</label>
+            <select id="f-trat" name="trat" required>
+              <option value="">Elegí una opción</option>
+              <option>Consulta / control</option>
+              <option>Odontología general</option>
+              <option>Ortodoncia</option>
+              <option>Endodoncia</option>
+              <option>Cirugía e implantes</option>
+              <option>Prótesis dental</option>
+              <option>Armonización orofacial</option>
+              <option>Periodoncia</option>
+              <option>Odontopediatría</option>
+              <option>Urgencia</option>
+            </select>
+          </div>
+          <div class="campo"><label for="f-hora">Horario que te queda mejor</label>
+            <select id="f-hora" name="hora" required>
+              <option value="">Elegí una opción</option>
+              <option>Mañana</option>
+              <option>Tarde</option>
+              <option>Sábado</option>
+              <option>Lo antes posible</option>
+            </select>
+          </div>
+        </div>
+        <div class="campo"><label for="f-msg">Contanos un poco más <span>(opcional)</span></label><textarea id="f-msg" name="msg" placeholder="Por ejemplo: me duele una muela desde ayer"></textarea></div>
+        <button class="btn wa" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+        <p class="respaldo" id="respaldo" role="status">Si no se abrió WhatsApp, <a id="respaldo-link" href="#contacto">tocá acá</a>.</p>
+        <p class="legal">Tus datos solo se usan para coordinar tu turno.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-in">
+      <div>
+        <a class="logo" href="#inicio" aria-label="Dental Soho, volver al inicio"><b>DENTAL</b><span>SOHO</span><svg viewBox="0 0 20 24" aria-hidden="true"><use href="#i-diente" fill="none" stroke="#b9a5ea" stroke-width="1.5"/></svg></a>
+        <p class="frase">Vos también, animate a sonreír!</p>
+      </div>
+      <div>
+        <h4>Tratamientos</h4>
+        <ul><li><a href="#tratamientos">Odontología general</a></li><li><a href="#tratamientos">Ortodoncia</a></li><li><a href="#tratamientos">Cirugía e implantes</a></li><li><a href="#tratamientos">Ver todos</a></li></ul>
+      </div>
+      <div>
+        <h4>Visitanos</h4>
+        <ul><li>Gorriti 5399, Palermo Soho</li><li>Lunes a sábado</li><li>Con turno previo</li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul><li><a href="tel:+541165748079">11 6574-8079</a></li><li><a class="js-wa" href="#contacto">WhatsApp</a></li><li><a href="https://www.instagram.com/dentalsoho/" target="_blank" rel="noopener">Instagram @dentalsoho</a></li></ul>
+      </div>
+    </div>
+    <div class="pie-base"><span>© <span id="anio">2026</span> Dental Soho · Odontología integral</span><span>Demo de muestra, no es el sitio oficial</span></div>
+  </div>
+</footer>
+
+<a class="wa-flot js-wa" href="#contacto" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
+<div class="barra-movil" id="barra-movil">
+  <a class="tel" href="tel:+541165748079"><svg aria-hidden="true"><use href="#i-tel"/></svg>Llamar</a>
+  <a class="w js-wa" href="#contacto"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedí tu turno</a>
+</div>
+
+<script>
+(() => {
+  // A CONFIRMAR: su web tiene el botón de WhatsApp en 11 2521-6805 y el teléfono 11 6574-8079.
+  // Cambiar solo esta línea si el WhatsApp es otro número.
+  const WA = '5491125216805';
+  const MSG = 'Hola Dental Soho! Quería pedir un turno.';
+  const waUrl = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
+
+  document.querySelectorAll('.js-wa').forEach((a) => {
+    a.href = waUrl(a.dataset.msg || MSG);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  // Encabezado con sombra al bajar + barra del celu
+  const top = document.getElementById('top');
+  const barra = document.getElementById('barra-movil');
+  const alBajar = () => {
+    const y = window.scrollY;
+    top.classList.toggle('scrolled', y > 10);
+    barra.classList.toggle('ver', y > 520);
+  };
+  window.addEventListener('scroll', alBajar, { passive: true });
+  alBajar();
+
+  // Menú del celu
+  const menuBtn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  const cerrarMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menú'); };
+  menuBtn.addEventListener('click', () => {
+    const abierto = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(abierto));
+    menuBtn.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  });
+  nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', cerrarMenu));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarMenu(); });
+
+  // Aparición al bajar
+  const io = new IntersectionObserver((entradas) => {
+    entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('visto'); io.unobserve(en.target); } });
+  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rev, .barras').forEach((el) => io.observe(el));
+
+  // "Consultar" en cada tratamiento: elige la opción en el formulario
+  const selTrat = document.getElementById('f-trat');
+  document.querySelectorAll('.consultar').forEach((b) => b.addEventListener('click', () => {
+    selTrat.value = b.dataset.trat;
+    document.getElementById('contacto').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => document.getElementById('f-nombre').focus({ preventScroll: true }), 600);
+  }));
+
+  // Galería con <dialog>
+  const lb = document.getElementById('lb');
+  const lbImg = document.getElementById('lb-img');
+  const lbTxt = document.getElementById('lb-txt');
+  document.querySelectorAll('.gal-item').forEach((b) => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    lbImg.src = b.dataset.full;
+    lbImg.alt = img.alt;
+    lbTxt.textContent = img.alt;
+    lb.showModal();
+  }));
+  document.getElementById('lb-cerrar').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+  // Día de hoy resaltado en los horarios
+  const hoy = new Date().getDay();
+  const filaHoy = document.querySelector('.horarios tr[data-d="' + hoy + '"]');
+  if (filaHoy) filaHoy.classList.add('hoy');
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  // Formulario -> WhatsApp
+  const form = document.getElementById('form-turno');
+  const respaldo = document.getElementById('respaldo');
+  const respaldoLink = document.getElementById('respaldo-link');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const d = new FormData(form);
+    let t = 'Hola Dental Soho! Soy ' + d.get('nombre').trim() + '.';
+    t += '\nQuiero pedir un turno para: ' + d.get('trat') + '.';
+    t += '\nMe queda mejor: ' + d.get('hora') + '.';
+    if (d.get('tel').trim()) t += '\nMi teléfono: ' + d.get('tel').trim();
+    if (d.get('msg').trim()) t += '\n' + d.get('msg').trim();
+    const url = waUrl(t);
+    respaldoLink.href = url;
+    const w = window.open(url, '_blank', 'noopener');
+    if (!w) respaldo.classList.add('ver');
+  });
+})();
+</script>
+</body>
+</html>
