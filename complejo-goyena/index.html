@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Complejo Goyena Eventos · Salón de fiestas en Caballito (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo de muestra: salón de eventos en Av. Pedro Goyena 478, Caballito. Fiestas de 15, bodas, bar y bat mitzvá, aniversarios, cumpleaños y eventos corporativos, de 40 a 200 personas.">
+<meta name="theme-color" content="#0c0814">
+<link rel="icon" href="img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/pista-luces.webp" imagesrcset="img/pista-luces-sm.webp 640w, img/pista-luces.webp 1172w" imagesizes="100vw" fetchpriority="high">
+<style>
+:root{
+  --noche:#0c0814;
+  --ciruela:#160e22;
+  --superficie:#1d1430;
+  --superficie-2:#261a3c;
+  --linea:rgba(255,217,230,.14);
+  --texto:#f7eff6;
+  --suave:#c4b6cf;
+  --tenue:#968aa3;
+  --rosa:#ff6fae;
+  --rosa-claro:#ffd9e6;
+  --violeta:#9a7bff;
+  --cian:#6fe3ff;
+  --verde-wa:#25d366;
+  --verde-wa-osc:#128c4a;
+  --sobre-rosa:#1a0a14;
+  --sobre-verde:#06210f;
+  --radio:18px;
+  --radio-chico:12px;
+  --sombra:0 24px 60px -24px rgba(0,0,0,.7);
+  --brillo-rosa:0 0 24px rgba(255,111,174,.55);
+  --f-titulo:"Instrument Serif", "Times New Roman", serif;
+  --f-texto:"Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ancho:1200px;
+  --alto-aviso:34px;
+  --dur:.7s;
+  --curva:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:var(--texto);font-family:var(--f-texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.contenedor{width:min(100% - 40px, var(--ancho));margin-inline:auto}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saltar{position:absolute;left:12px;top:-60px;z-index:200;background:var(--rosa);color:var(--noche);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.saltar:focus{top:44px}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+
+/* Grano sutil sobre toda la página */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Aviso demo ---------- */
+.aviso-demo{position:fixed;top:0;left:0;right:0;z-index:120;height:var(--alto-aviso);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;
+  background:repeating-linear-gradient(-45deg,#2a1b3d 0 14px,#23162f 14px 28px);color:var(--rosa-claro);font-size:12px;line-height:1.25;letter-spacing:.02em;text-align:center;border-bottom:1px solid var(--linea)}
+.aviso-demo strong{color:var(--rosa)}
+
+/* ---------- Encabezado ---------- */
+.cabecera{position:fixed;top:var(--alto-aviso);left:0;right:0;z-index:100;transition:background-color .35s, backdrop-filter .35s, border-color .35s;border-bottom:1px solid transparent}
+.cabecera.con-fondo{background:rgba(12,8,20,.78);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-color:var(--linea)}
+.cabecera__fila{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:46px;height:auto;filter:drop-shadow(0 0 10px rgba(255,111,174,.35))}
+.marca span{font-family:var(--f-titulo);font-size:22px;line-height:1;letter-spacing:.01em}
+.marca small{display:block;font-family:var(--f-texto);font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--suave);margin-top:3px}
+.menu{display:none}
+.menu ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:15px;color:var(--suave);transition:color .2s;padding:8px 0}
+.menu a:hover{color:var(--texto)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:16px;text-decoration:none;transition:transform .25s var(--curva), box-shadow .25s, background-color .25s, color .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn--rosa{background:var(--rosa);color:var(--sobre-rosa);box-shadow:var(--brillo-rosa)}
+.btn--rosa:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(255,111,174,.75)}
+.btn--borde{background:rgba(255,255,255,.04);color:var(--texto);border:1px solid rgba(255,217,230,.35)}
+.btn--borde:hover{background:rgba(255,217,230,.1)}
+.btn--wa{background:var(--verde-wa);color:var(--sobre-verde)}
+.btn--wa:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(37,211,102,.45)}
+.btn--chico{min-height:44px;padding:10px 18px;font-size:15px}
+.cabecera .btn--chico{display:none}
+.hamburguesa{width:44px;height:44px;border-radius:12px;border:1px solid var(--linea);background:rgba(255,255,255,.04);display:grid;place-items:center;cursor:pointer}
+.hamburguesa span,.hamburguesa span::before,.hamburguesa span::after{display:block;width:18px;height:2px;background:var(--texto);border-radius:2px;position:relative;transition:transform .3s, background-color .3s}
+.hamburguesa span::before,.hamburguesa span::after{content:"";position:absolute;left:0}
+.hamburguesa span::before{top:-6px}.hamburguesa span::after{top:6px}
+.hamburguesa[aria-expanded="true"] span{background:transparent}
+.hamburguesa[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.hamburguesa[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.menu-movil{position:fixed;inset:calc(var(--alto-aviso) + 68px) 0 auto 0;z-index:99;background:rgba(12,8,20,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--linea);padding:12px 20px 24px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .25s, transform .25s, visibility .25s}
+.menu-movil.abierto{opacity:1;transform:none;visibility:visible}
+.menu-movil ul{list-style:none;margin:0 0 16px;padding:0}
+.menu-movil a{display:block;padding:14px 4px;border-bottom:1px solid var(--linea);text-decoration:none;font-size:18px}
+.menu-movil .btn{width:100%}
+@media (min-width:960px){
+  .menu{display:block}
+  .cabecera .btn--chico{display:inline-flex}
+  .hamburguesa,.menu-movil{display:none}
+}
+
+/* ---------- Portada ---------- */
+.portada{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:calc(var(--alto-aviso) + 110px) 0 56px;isolation:isolate;overflow:hidden}
+.portada__foto{position:absolute;inset:0;z-index:-3}
+.portada__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.08);animation:acercar 14s ease-out forwards}
+@keyframes acercar{to{transform:scale(1)}}
+.portada::before{content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(12,8,20,.15) 0%, rgba(12,8,20,.55) 55%, var(--noche) 100%),
+    linear-gradient(180deg, rgba(12,8,20,.55) 0%, rgba(12,8,20,.2) 35%, rgba(12,8,20,.92) 82%, var(--noche) 100%)}
+/* Haces de luz que barren la portada */
+.haces{position:absolute;inset:-20% -10% auto -10%;height:120%;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.haz{position:absolute;top:0;width:34%;height:100%;transform-origin:50% 0;filter:blur(18px)}
+.haz--1{left:8%;background:conic-gradient(from 180deg at 50% 0, transparent 0 172deg, rgba(255,111,174,.55) 180deg, transparent 188deg 360deg);animation:barrer 9s ease-in-out infinite alternate}
+.haz--2{left:40%;background:conic-gradient(from 180deg at 50% 0, transparent 0 173deg, rgba(154,123,255,.6) 180deg, transparent 187deg 360deg);animation:barrer 11s ease-in-out -3s infinite alternate-reverse}
+.haz--3{left:66%;background:conic-gradient(from 180deg at 50% 0, transparent 0 174deg, rgba(111,227,255,.45) 180deg, transparent 186deg 360deg);animation:barrer 13s ease-in-out -6s infinite alternate}
+@keyframes barrer{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.destellos{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.destellos i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--rosa-claro);box-shadow:0 0 12px 3px rgba(255,217,230,.8);opacity:0;animation:titilar 4.5s ease-in-out infinite}
+@keyframes titilar{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+
+.portada__contenido{max-width:760px}
+.etiqueta{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--rosa-claro)}
+.etiqueta::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.portada h1{font-family:var(--f-titulo);font-weight:400;font-size:clamp(50px, 12.5vw, 118px);line-height:.92;letter-spacing:-.015em;margin:18px 0 18px;text-wrap:balance}
+.neon{font-style:italic;color:var(--rosa-claro);text-shadow:0 0 6px rgba(255,111,174,.9),0 0 22px rgba(255,111,174,.75),0 0 48px rgba(255,111,174,.5);animation:encender 2.2s steps(1,end) .4s both}
+@keyframes encender{0%{opacity:.15;text-shadow:none}8%{opacity:1}10%{opacity:.25}14%{opacity:1}18%{opacity:.4}22%,100%{opacity:1}}
+.portada__bajada{font-size:clamp(17px, 2.4vw, 20px);color:var(--suave);max-width:560px;margin:0 0 28px}
+.portada__acciones{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.sello-google{display:inline-flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--linea);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-decoration:none;font-size:15px}
+.sello-google b{font-size:18px}
+.estrellas{color:#ffc94d;letter-spacing:2px;font-size:15px}
+.sello-google .g{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.sello-google .g svg{width:16px;height:16px}
+.portada__datos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--tenue);font-size:14px}
+.portada__datos span{display:inline-flex;align-items:center;gap:8px}
+.portada__datos svg{width:16px;height:16px;color:var(--rosa)}
+.bajar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,217,230,.4);border-radius:14px;display:none}
+.bajar::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--rosa);animation:rueda 1.8s ease-in-out infinite}
+@keyframes rueda{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (min-width:900px){.bajar{display:block}.portada{align-items:center}}
+
+/* ---------- Cinta ---------- */
+.cinta{border-block:1px solid var(--linea);background:linear-gradient(90deg,var(--ciruela),#1c1030,var(--ciruela));overflow:hidden;padding:18px 0}
+.cinta__pista{display:flex;width:max-content;animation:deslizar 34s linear infinite}
+.cinta ul{display:flex;align-items:center;gap:36px;list-style:none;margin:0;padding:0 18px}
+.cinta li{font-family:var(--f-titulo);font-size:clamp(24px,4vw,34px);white-space:nowrap;display:flex;align-items:center;gap:36px}
+.cinta li:nth-child(odd){font-style:italic;color:var(--rosa-claro)}
+.cinta li::after{content:"✦";font-family:var(--f-texto);font-size:14px;color:var(--rosa);font-style:normal}
+@keyframes deslizar{to{transform:translateX(-50%)}}
+
+/* ---------- Secciones ---------- */
+.seccion{padding:88px 0;position:relative}
+.seccion__cabeza{max-width:680px;margin-bottom:44px}
+.seccion__cabeza--centro{margin-inline:auto;text-align:center}
+.seccion__cabeza--centro .etiqueta::after{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+h2{font-family:var(--f-titulo);font-weight:400;font-size:clamp(38px, 6.4vw, 64px);line-height:1;letter-spacing:-.01em;margin:14px 0 16px;text-wrap:balance}
+h2 em{color:var(--rosa-claro);font-style:italic}
+.seccion__cabeza p{color:var(--suave);margin:0;font-size:18px}
+.aparecer{opacity:0;transform:translateY(26px);transition:opacity var(--dur) var(--curva), transform var(--dur) var(--curva)}
+.aparecer.visible{opacity:1;transform:none}
+
+/* ---------- Opiniones ---------- */
+.opiniones{background:radial-gradient(60% 50% at 0% 0%, rgba(154,123,255,.14), transparent 70%),radial-gradient(50% 50% at 100% 100%, rgba(255,111,174,.12), transparent 70%)}
+.opiniones__grilla{display:grid;gap:18px}
+.puntaje{background:var(--superficie);border:1px solid var(--linea);border-radius:var(--radio);padding:28px;display:grid;gap:18px;align-content:start}
+.puntaje__num{display:flex;align-items:flex-end;gap:14px}
+.puntaje__num b{font-family:var(--f-titulo);font-weight:400;font-size:84px;line-height:.85}
+.puntaje__num div{padding-bottom:6px}
+.puntaje__num small{display:block;color:var(--suave);font-size:14px}
+.barras{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.barras li{display:grid;grid-template-columns:14px 1fr 36px;align-items:center;gap:10px;font-size:13px;color:var(--suave)}
+.barras .riel{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.barras .riel i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--violeta),var(--rosa));transition:width 1.2s var(--curva)}
+.barras li:last-child span:last-child,.barras li span:last-child{text-align:right}
+.fuente-google{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--tenue)}
+.resena{position:relative;background:linear-gradient(180deg,var(--superficie-2),var(--superficie));border:1px solid var(--linea);border-radius:var(--radio);padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.resena::before{content:"“";position:absolute;right:16px;top:-14px;font-family:var(--f-titulo);font-size:120px;color:rgba(255,111,174,.16);line-height:1}
+.resena__tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--noche);background:var(--rosa-claro);border-radius:999px;padding:4px 10px 4px 6px}
+.resena__tag svg{width:14px;height:14px}
+.resena blockquote{margin:0;font-size:16px;color:var(--texto)}
+.resena footer{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:6px;border-top:1px solid var(--linea)}
+.inicial{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:linear-gradient(135deg,var(--rosa),var(--violeta));color:var(--sobre-rosa);flex:none}
+.resena footer div{font-size:14px;line-height:1.3}
+.resena footer small{color:var(--tenue)}
+.opiniones__pie{margin-top:22px;color:var(--tenue);font-size:14px}
+@media (min-width:760px){.opiniones__grilla{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1080px){.opiniones__grilla{grid-template-columns:1.05fr 1fr 1fr 1fr}}
+
+/* ---------- Eventos ---------- */
+.eventos__grilla{display:grid;gap:16px}
+.evento{--mx:50%;--my:50%;position:relative;border-radius:var(--radio);overflow:hidden;min-height:420px;display:flex;align-items:flex-end;isolation:isolate;border:1px solid var(--linea);background:var(--superficie)}
+.evento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--curva), filter .6s}
+.evento::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg, rgba(12,8,20,0) 25%, rgba(12,8,20,.7) 62%, rgba(12,8,20,.96) 100%)}
+.evento::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx) var(--my), rgba(255,111,174,.28), transparent 60%)}
+.evento__texto{padding:24px}
+.evento__num{font-size:12px;letter-spacing:.24em;color:var(--rosa-claro);text-transform:uppercase}
+.evento h3{font-family:var(--f-titulo);font-weight:400;font-size:clamp(34px,5vw,44px);line-height:1;margin:8px 0 10px}
+.evento p{margin:0 0 18px;color:var(--suave);font-size:16px;max-width:42ch}
+.evento .nota-foto{position:absolute;top:14px;left:14px;font-size:12px;background:rgba(12,8,20,.75);border:1px dashed rgba(255,217,230,.45);color:var(--rosa-claro);padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.enlace-flecha{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 2px;background:none;border:0;cursor:pointer;color:var(--texto);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,217,230,.4)}
+.enlace-flecha svg{width:18px;height:18px;transition:transform .25s}
+.enlace-flecha:hover svg{transform:translateX(4px)}
+@media (hover:hover){
+  .evento:hover img{transform:scale(1.06)}
+  .evento:hover::after{opacity:1}
+}
+@media (min-width:760px){
+  .eventos__grilla{grid-template-columns:repeat(6,1fr)}
+  .evento{grid-column:span 3}
+  .evento:nth-child(n+3){grid-column:span 2}
+  .evento:nth-child(-n+2){min-height:520px}
+}
+
+/* ---------- El salón ---------- */
+.salon{background:linear-gradient(180deg,var(--noche),var(--ciruela) 40%,var(--noche))}
+.salon__grilla{display:grid;gap:40px;align-items:center}
+.capacidad{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0 24px}
+.capacidad b{font-family:var(--f-titulo);font-weight:400;font-size:clamp(76px,15vw,132px);line-height:.85;background:linear-gradient(120deg,var(--rosa-claro),var(--rosa) 45%,var(--violeta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.capacidad span{color:var(--suave);font-size:18px;max-width:14ch;line-height:1.3}
+.pilares{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px}
+.pilares li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:var(--radio-chico);background:rgba(255,255,255,.03);border:1px solid var(--linea)}
+.pilares svg{width:24px;height:24px;flex:none;color:var(--rosa);margin-top:2px}
+.pilares b{display:block;font-weight:600}
+.pilares small{color:var(--suave);font-size:15px}
+.collage{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.collage figure{margin:0;border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea);box-shadow:var(--sombra)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage figure:first-child{grid-column:1 / -1;aspect-ratio:16/10}
+.collage figure:not(:first-child){aspect-ratio:4/5}
+.collage .chip{position:absolute;right:-6px;top:-14px;background:var(--rosa);color:var(--sobre-rosa);font-weight:600;font-size:13px;padding:8px 14px;border-radius:999px;box-shadow:var(--brillo-rosa);transform:rotate(4deg)}
+@media (min-width:960px){
+  .salon__grilla{grid-template-columns:1fr 1.1fr;gap:64px}
+  .collage figure:nth-child(3){transform:translateY(36px)}
+}
+
+/* ---------- Galería ---------- */
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:18px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtro{flex:none;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.03);cursor:pointer;font-size:15px;color:var(--suave);transition:background-color .25s,color .25s,border-color .25s}
+.filtro[aria-pressed="true"]{background:var(--rosa-claro);color:var(--noche);border-color:var(--rosa-claro)}
+.filtro:hover{color:var(--texto)}
+.filtro[aria-pressed="true"]:hover{color:var(--noche)}
+.mosaico{columns:2 160px;column-gap:10px;list-style:none;margin:0;padding:0}
+.mosaico li{break-inside:avoid;margin-bottom:10px;animation:entrar .5s var(--curva) both}
+.mosaico li[hidden]{display:none}
+@keyframes entrar{from{opacity:0;transform:scale(.97)}}
+.mosaico button{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:var(--radio-chico);overflow:hidden;position:relative;background:var(--superficie)}
+.mosaico button:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.mosaico img{width:100%;height:auto;transition:transform .6s var(--curva)}
+.mosaico button::after{content:attr(data-titulo);position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;font-size:13px;color:var(--texto);background:linear-gradient(transparent,rgba(12,8,20,.85));opacity:0;transition:opacity .3s}
+@media (hover:hover){.mosaico button:hover img{transform:scale(1.05)}.mosaico button:hover::after{opacity:1}}
+@media (min-width:760px){.mosaico{columns:3 220px;column-gap:14px}.mosaico li{margin-bottom:14px}}
+@media (min-width:1080px){.mosaico{columns:4 220px}}
+.galeria__pie{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--tenue);font-size:14px}
+
+.visor{position:fixed;inset:0;z-index:150;background:rgba(8,5,14,.95);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.visor.abierto{opacity:1;visibility:visible}
+.visor figure{margin:0;text-align:center}
+.visor img{max-width:min(1100px,94vw);max-height:78vh;border-radius:12px;margin:0 auto 12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.visor figcaption{color:var(--suave);font-size:15px}
+.visor__btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--linea);background:rgba(255,255,255,.08);color:var(--texto);font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.visor__btn:hover{background:rgba(255,217,230,.18)}
+.visor__cerrar{top:16px;right:16px}
+.visor__ant{left:12px;top:50%;transform:translateY(-50%)}
+.visor__sig{right:12px;top:50%;transform:translateY(-50%)}
+
+/* ---------- Llamado ---------- */
+.llamado{padding:0 0 88px}
+.llamado__caja{position:relative;overflow:hidden;border-radius:28px;padding:48px 26px;text-align:center;border:1px solid rgba(255,217,230,.22);
+  background:radial-gradient(70% 120% at 50% 120%, rgba(255,111,174,.35), transparent 60%),radial-gradient(60% 80% at 0% 0%, rgba(154,123,255,.25), transparent 60%),var(--superficie)}
+.llamado__caja h2{margin-top:0}
+.llamado__caja p{color:var(--suave);max-width:520px;margin:0 auto 24px}
+.llamado__acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ---------- Presupuesto ---------- */
+.presupuesto__grilla{display:grid;gap:36px}
+.formulario{background:var(--superficie);border:1px solid var(--linea);border-radius:24px;padding:26px 20px;display:grid;gap:16px;box-shadow:var(--sombra)}
+.campo{display:grid;gap:6px}
+.campo label{font-size:14px;font-weight:500;color:var(--suave)}
+.campo input,.campo select,.campo textarea{width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,217,230,.2);background:rgba(12,8,20,.6);color:var(--texto);font-size:16px;transition:border-color .2s, box-shadow .2s}
+.campo textarea{min-height:96px;resize:vertical}
+.campo select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffd9e6' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.campo select option{background:var(--superficie);color:var(--texto)}
+.campo input::placeholder,.campo textarea::placeholder{color:var(--tenue)}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--rosa);box-shadow:0 0 0 3px rgba(255,111,174,.25)}
+.campo input:user-invalid,.campo select:user-invalid{border-color:#ff8a8a}
+.campo input[type="date"]{color-scheme:dark}
+.dos{display:grid;gap:16px}
+@media (min-width:560px){.dos{grid-template-columns:1fr 1fr}}
+.pastillas{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.pastillas legend{font-size:14px;font-weight:500;color:var(--suave);margin-bottom:6px;padding:0}
+.pastillas label{position:relative}
+.pastillas input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pastillas span{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,217,230,.22);font-size:15px;color:var(--suave);transition:all .2s}
+.pastillas input:checked + span{background:var(--rosa-claro);border-color:var(--rosa-claro);color:var(--noche);font-weight:600}
+.pastillas input:focus-visible + span{outline:3px solid var(--rosa);outline-offset:2px}
+.formulario .btn{width:100%;margin-top:4px}
+.formulario__nota{font-size:13px;color:var(--tenue);margin:0;text-align:center}
+.error{color:#ffb0b0;font-size:14px;margin:0;min-height:1em}
+.presupuesto__lado h2{margin-top:10px}
+.pasos{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;counter-reset:paso}
+.pasos li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;color:var(--suave)}
+.pasos li::before{counter-increment:paso;content:counter(paso);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-titulo);font-size:22px;color:var(--rosa-claro);border:1px solid rgba(255,217,230,.35)}
+.pasos b{display:block;color:var(--texto);font-weight:600}
+@media (min-width:960px){.presupuesto__grilla{grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}.formulario{padding:34px}}
+
+/* ---------- Contacto ---------- */
+.contacto__grilla{display:grid;gap:18px}
+.datos{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.datos li{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:var(--radio);background:var(--superficie);border:1px solid var(--linea)}
+.datos svg{width:22px;height:22px;flex:none;color:var(--rosa);margin-top:3px}
+.datos small{display:block;color:var(--tenue);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.datos a{text-decoration:none;border-bottom:1px solid rgba(255,217,230,.3)}
+.datos a:hover{border-color:var(--rosa)}
+.mapa{border-radius:var(--radio);overflow:hidden;border:1px solid var(--linea);min-height:340px;background:var(--superficie)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;filter:invert(.92) hue-rotate(185deg) saturate(.7) contrast(.95)}
+@media (min-width:960px){.contacto__grilla{grid-template-columns:1fr 1.3fr}}
+
+/* ---------- Pie ---------- */
+.pie{border-top:1px solid var(--linea);padding:44px 0 120px;color:var(--tenue);font-size:14px}
+.pie__fila{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.pie .marca img{width:40px}
+.pie p{margin:6px 0}
+.redes{display:flex;gap:10px}
+.redes a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--linea);transition:background-color .2s, color .2s}
+.redes a:hover{background:var(--rosa-claro);color:var(--noche)}
+.redes svg{width:20px;height:20px}
+@media (min-width:960px){.pie{padding-bottom:44px}}
+
+/* ---------- WhatsApp fijo ---------- */
+.wa-flotante{position:fixed;right:22px;bottom:22px;z-index:110;width:60px;height:60px;border-radius:50%;background:var(--verde-wa);color:#fff;display:none;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.45);transition:transform .25s}
+.wa-flotante:hover{transform:scale(1.07)}
+.wa-flotante svg{width:32px;height:32px}
+.wa-flotante::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--verde-wa);animation:latido 2.4s ease-out infinite}
+@keyframes latido{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+.barra-movil{position:fixed;left:0;right:0;bottom:0;z-index:110;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(12,8,20,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--linea);transform:translateY(110%);transition:transform .35s var(--curva)}
+.barra-movil.visible{transform:none}
+.barra-movil .btn{min-height:50px;padding:10px 14px;font-size:15px}
+@media (min-width:960px){.barra-movil{display:none}.wa-flotante{display:grid}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .aparecer{opacity:1;transform:none}
+  .portada__foto img{transform:none}
+  .haces,.destellos{display:none}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="aviso-demo" role="note"><span><strong>Demo de muestra,</strong> no es el sitio oficial de Complejo Goyena Eventos.</span></div>
+
+<header class="cabecera" id="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="marca" href="#inicio" aria-label="Complejo Goyena Eventos, inicio">
+      <img src="img/isotipo.png" alt="" width="400" height="298">
+      <span>Complejo Goyena<small>Eventos</small></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#eventos">Eventos</a></li>
+        <li><a href="#salon">El salón</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--rosa btn--chico" href="#presupuesto">Pedí tu presupuesto</a>
+    <button class="hamburguesa" id="hamburguesa" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"><span></span></button>
+  </div>
+</header>
+<nav class="menu-movil" id="menu-movil" aria-label="Menú">
+  <ul>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#salon">El salón</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a class="btn btn--rosa" href="#presupuesto">Pedí tu presupuesto</a>
+</nav>
+
+<main id="contenido">
+  <!-- PORTADA -->
+  <section class="portada" id="inicio" aria-labelledby="titulo-portada">
+    <div class="portada__foto">
+      <img src="img/pista-luces.webp" srcset="img/pista-luces-sm.webp 640w, img/pista-luces.webp 1172w" sizes="100vw" alt="Pista llena de invitados bailando bajo bolas espejadas y luces violetas en el Complejo Goyena" width="1172" height="776" fetchpriority="high">
+    </div>
+    <div class="haces" aria-hidden="true"><span class="haz haz--1"></span><span class="haz haz--2"></span><span class="haz haz--3"></span></div>
+    <div class="destellos" aria-hidden="true" id="destellos"></div>
+
+    <div class="contenedor">
+      <div class="portada__contenido">
+        <span class="etiqueta">Exclusivo · radiante · simplemente único</span>
+        <h1 id="titulo-portada">La fiesta <span class="neon">nunca termina</span></h1>
+        <p class="portada__bajada">Salón de eventos en Caballito para fiestas de 15, bodas, bar y bat mitzvá, aniversarios, cumpleaños y eventos de empresa. Espacios amplios, modernos y con el mejor equipamiento.</p>
+        <div class="portada__acciones">
+          <a class="btn btn--rosa" href="#presupuesto">Pedí tu presupuesto
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--borde" href="#galeria">Ver el salón</a>
+        </div>
+        <a class="sello-google" href="#opiniones">
+          <span class="g" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-2.9-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg></span>
+          <span><b>4,3</b> en Google <span class="estrellas" aria-hidden="true">★★★★★</span><br><small style="color:var(--suave)">con más de 500 reseñas</small></span>
+        </a>
+        <div class="portada__datos">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Av. Pedro Goyena 478, Caballito</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>De 40 a 200 personas</span>
+        </div>
+      </div>
+    </div>
+    <span class="bajar" aria-hidden="true"></span>
+  </section>
+
+  <!-- CINTA -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta__pista">
+      <ul><li>Fiestas de 15</li><li>Bodas</li><li>Bar y Bat Mitzvá</li><li>Aniversarios</li><li>Cumpleaños</li><li>Corporativos</li></ul>
+      <ul><li>Fiestas de 15</li><li>Bodas</li><li>Bar y Bat Mitzvá</li><li>Aniversarios</li><li>Cumpleaños</li><li>Corporativos</li></ul>
+    </div>
+  </div>
+
+  <!-- OPINIONES -->
+  <section class="seccion opiniones" id="opiniones" aria-labelledby="titulo-opiniones">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparecer">
+        <span class="etiqueta">Lo que dicen en Google</span>
+        <h2 id="titulo-opiniones">Más de 500 familias ya <em>festejaron</em> acá</h2>
+        <p>Opiniones reales de su ficha de Google, sin editar el sentido. Solo mostramos el nombre y la inicial del apellido.</p>
+      </div>
+      <div class="opiniones__grilla">
+        <div class="puntaje aparecer" id="puntaje">
+          <div class="puntaje__num">
+            <b><span data-contar="4.3">4,3</span></b>
+            <div><span class="estrellas" aria-hidden="true">★★★★★</span><small>544 reseñas en Google</small></div>
+          </div>
+          <ul class="barras" aria-label="Distribución de estrellas">
+            <li><span>5</span><span class="riel"><i data-ancho="61"></i></span><span>331</span></li>
+            <li><span>4</span><span class="riel"><i data-ancho="22"></i></span><span>121</span></li>
+            <li><span>3</span><span class="riel"><i data-ancho="8"></i></span><span>45</span></li>
+            <li><span>2</span><span class="riel"><i data-ancho="3"></i></span><span>17</span></li>
+            <li><span>1</span><span class="riel"><i data-ancho="6"></i></span><span>30</span></li>
+          </ul>
+          <span class="fuente-google">Datos de Google Maps al 14/12/2026</span>
+        </div>
+
+        <article class="resena aparecer">
+          <span class="resena__tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>Opinión de Google</span>
+          <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Son el mejor equipo, la atención fue excelente desde la primera visita al salón. Los proveedores con los que trabajan son increíbles, honestamente no tuve que preocuparme por nada. No pude haber escogido un mejor lugar para celebrar mi matrimonio civil.”</blockquote>
+          <footer><span class="inicial" aria-hidden="true">M</span><div>María G.<br><small>Boda civil · hace un mes</small></div></footer>
+        </article>
+
+        <article class="resena aparecer">
+          <span class="resena__tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>Opinión de Google</span>
+          <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Cálida atención de todo el personal del salón. Mariana, Mica y Milo: con ellos la fiesta salió increíble y soñada por mi hija. Más no se puede pedir. Son súper recomendables.”</blockquote>
+          <footer><span class="inicial" aria-hidden="true">V</span><div>Vanesa C.<br><small>Fiesta de su hija · hace 4 meses</small></div></footer>
+        </article>
+
+        <article class="resena aparecer">
+          <span class="resena__tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>Opinión de Google</span>
+          <span class="estrellas" aria-label="5 de 5 estrellas">★★★★★</span>
+          <blockquote>“Sentimos que era la mejor fiesta, superando cualquier expectativa. Salió todo muy lindo, muy cálido y excelente ambiente. Lo súper recomiendo.”</blockquote>
+          <footer><span class="inicial" aria-hidden="true">M</span><div>María Alejandra P.<br><small>Hace 3 meses</small></div></footer>
+        </article>
+      </div>
+      <p class="opiniones__pie">Fragmentos recortados de reseñas públicas de Google Maps.</p>
+    </div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="seccion" id="eventos" aria-labelledby="titulo-eventos">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparecer">
+        <span class="etiqueta">Expertos en fiestas</span>
+        <h2 id="titulo-eventos">Realizamos <em>todo tipo</em> de eventos</h2>
+        <p>Sociales y corporativos, 100 % personalizados y con organización integral, del primer brindis al último tema.</p>
+      </div>
+      <div class="eventos__grilla">
+        <article class="evento aparecer">
+          <img src="img/quince-vestido-rosa.webp" srcset="img/quince-vestido-rosa-sm.webp 640w, img/quince-vestido-rosa.webp 1400w" sizes="(min-width:760px) 50vw, 100vw" alt="Quinceañera con vestido rosa girando sobre la pista de luces LED" width="1400" height="731" loading="lazy">
+          <div class="evento__texto">
+            <span class="evento__num">01 · Sociales</span>
+            <h3>Fiestas de 15</h3>
+            <p>Pista de luces LED, bolas espejadas, neón y pantalla con su nombre. La noche que soñó, armada a su medida.</p>
+            <button class="enlace-flecha" data-evento="Fiesta de 15">Consultar fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="evento aparecer">
+          <img src="img/boda-novios.webp" srcset="img/boda-novios-sm.webp 640w, img/boda-novios.webp 1040w" sizes="(min-width:760px) 50vw, 100vw" alt="Novios con el ramo de rosas blancas en el salón iluminado" width="1040" height="696" loading="lazy">
+          <div class="evento__texto">
+            <span class="evento__num">02 · Sociales</span>
+            <h3>Bodas</h3>
+            <p>Civil, fiesta o las dos cosas en el mismo lugar. Salones amplios, cómodos y versátiles para casarse tranquilos.</p>
+            <button class="enlace-flecha" data-evento="Boda">Consultar fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="evento aparecer">
+          <img src="img/salon-armado.webp" srcset="img/salon-armado-sm.webp 640w, img/salon-armado.webp 1168w" sizes="(min-width:760px) 33vw, 100vw" alt="Salón armado de noche con mesas redondas, bolas espejadas y pista LED" width="1168" height="776" loading="lazy">
+          <span class="nota-foto">Foto del salón (de ejemplo para esta sección)</span>
+          <div class="evento__texto">
+            <span class="evento__num">03 · Sociales</span>
+            <h3>Bar y Bat Mitzvá</h3>
+            <p>Celebraciones con tradición y fiesta, con la organización integral del equipo.</p>
+            <button class="enlace-flecha" data-evento="Bar/Bat mitzvá">Consultar fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="evento aparecer">
+          <img src="img/mesa-detalle.webp" srcset="img/mesa-detalle-sm.webp 640w, img/mesa-detalle.webp 1176w" sizes="(min-width:760px) 33vw, 100vw" alt="Mesa con copas, rosas y luz rosada frente a la pantalla del salón" width="1176" height="776" loading="lazy">
+          <span class="nota-foto">Foto del salón (de ejemplo para esta sección)</span>
+          <div class="evento__texto">
+            <span class="evento__num">04 · Sociales</span>
+            <h3>Aniversarios y cumpleaños</h3>
+            <p>Para festejar los años que pasaron y los que vienen, con todos los que querés cerca.</p>
+            <button class="enlace-flecha" data-evento="Aniversario o cumpleaños">Consultar fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+        <article class="evento aparecer">
+          <img src="img/corporativo-salon.webp" srcset="img/corporativo-salon-sm.webp 640w, img/corporativo-salon.webp 1336w" sizes="(min-width:760px) 33vw, 100vw" alt="Salón con living, mesas y barra iluminada en azul, armado para un evento" width="1336" height="824" loading="lazy">
+          <div class="evento__texto">
+            <span class="evento__num">05 · Empresas</span>
+            <h3>Corporativos</h3>
+            <p>Reuniones, presentaciones de producto y cócteles. Coffee break, brunch, cocktails y eventos formales en un solo lugar.</p>
+            <button class="enlace-flecha" data-evento="Evento corporativo">Consultar fecha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EL SALÓN -->
+  <section class="seccion salon" id="salon" aria-labelledby="titulo-salon">
+    <div class="contenedor salon__grilla">
+      <div class="aparecer">
+        <span class="etiqueta">El salón</span>
+        <h2 id="titulo-salon">En la zona más <em>linda</em> de Caballito</h2>
+        <div class="capacidad"><b><span data-contar="40">40</span>–<span data-contar="200">200</span></b><span>personas, en espacios que se adaptan a tu evento</span></div>
+        <ul class="pilares">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><div><b>Salones amplios, cómodos y versátiles</b><small>Espacios modernos y con el mejor equipamiento.</small></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg><div><b>Eventos 100 % personalizados</b><small>Cada fiesta se arma a la medida de quien la festeja.</small></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><div><b>Organización integral del evento</b><small>Con las mejores empresas de cada rubro a tu disposición.</small></div></li>
+        </ul>
+        <a class="btn btn--rosa" href="#presupuesto">Pedí tu presupuesto</a>
+      </div>
+      <div class="collage aparecer">
+        <figure><img src="img/salon-pista-led.webp" srcset="img/salon-pista-led-sm.webp 640w, img/salon-pista-led.webp 1336w" sizes="(min-width:960px) 55vw, 100vw" alt="Salón vacío con pista de luces LED, bolas espejadas y luces de neón" width="1336" height="824" loading="lazy"></figure>
+        <figure><img src="img/salon-bolas-espejadas.webp" srcset="img/salon-bolas-espejadas-sm.webp 640w, img/salon-bolas-espejadas.webp 1040w" sizes="(min-width:960px) 27vw, 50vw" alt="Techo con bolas espejadas y tubos de luz sobre la pista" width="1040" height="692" loading="lazy"></figure>
+        <figure><img src="img/salon-laser.webp" srcset="img/salon-laser-sm.webp 640w, img/salon-laser.webp 1108w" sizes="(min-width:960px) 27vw, 50vw" alt="Show de luces láser sobre los invitados en la pista" width="1108" height="692" loading="lazy"></figure>
+        <span class="chip" aria-hidden="true">Pista LED · láser · neón</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="seccion" id="galeria" aria-labelledby="titulo-galeria">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparecer">
+        <span class="etiqueta">Galería</span>
+        <h2 id="titulo-galeria">Fiestas <em>reales</em>, en este salón</h2>
+        <p>Tocá una foto para verla grande. Todas son de eventos hechos en el Complejo Goyena.</p>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar fotos por tipo de evento" id="filtros"></div>
+      <ul class="mosaico" id="mosaico" aria-label="Fotos del salón"></ul>
+      <div class="galeria__pie">
+        <span>Más fotos en Instagram: @complejogoyenaeventos</span>
+        <a class="btn btn--borde btn--chico" href="https://www.instagram.com/complejogoyenaeventos/" target="_blank" rel="noopener">Ver en Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="visor__btn visor__cerrar" aria-label="Cerrar">×</button>
+    <button class="visor__btn visor__ant" aria-label="Foto anterior">‹</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="visor__btn visor__sig" aria-label="Foto siguiente">›</button>
+  </div>
+
+  <!-- LLAMADO -->
+  <section class="llamado" aria-label="Consultá por WhatsApp">
+    <div class="contenedor">
+      <div class="llamado__caja aparecer">
+        <span class="etiqueta">¿Tenés una fecha en mente?</span>
+        <h2>Contanos tu idea y <em>armamos la fiesta</em></h2>
+        <p>Te respondemos por WhatsApp. También podés venir a conocer el salón de lunes a sábados, de 17 a 21 h.</p>
+        <div class="llamado__acciones">
+          <a class="btn btn--wa" data-wa href="https://wa.me/5491157386236">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>
+            Escribinos por WhatsApp</a>
+          <a class="btn btn--borde" href="tel:+541157386236">Llamar al 11 5738-6236</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESUPUESTO -->
+  <section class="seccion" id="presupuesto" aria-labelledby="titulo-presupuesto" style="padding-top:0">
+    <div class="contenedor presupuesto__grilla">
+      <div class="presupuesto__lado aparecer">
+        <span class="etiqueta">Presupuesto</span>
+        <h2 id="titulo-presupuesto">Pedí tu presupuesto <em>en un minuto</em></h2>
+        <p style="color:var(--suave);margin:0">Completá estos datos y se abre WhatsApp con el mensaje listo para enviar. No se manda nada hasta que vos lo envíes.</p>
+        <ol class="pasos">
+          <li><div><b>Elegí el tipo de evento</b>Fiesta de 15, boda, bar o bat mitzvá, aniversario, cumpleaños o empresa.</div></li>
+          <li><div><b>Fecha, invitados y horario</b>Con eso el equipo ya puede ver disponibilidad.</div></li>
+          <li><div><b>Te contestan por WhatsApp</b>Y si querés, coordinás una visita al salón.</div></li>
+        </ol>
+      </div>
+
+      <form class="formulario aparecer" id="form-presupuesto" novalidate>
+        <div class="campo">
+          <label for="f-nombre">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="campo">
+          <label for="f-tipo">Tipo de evento</label>
+          <select id="f-tipo" name="tipo" required>
+            <option value="" disabled selected>Elegí una opción</option>
+            <option>Fiesta de 15</option>
+            <option>Boda</option>
+            <option>Bar/Bat mitzvá</option>
+            <option>Aniversario o cumpleaños</option>
+            <option>Evento corporativo</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="dos">
+          <div class="campo">
+            <label for="f-fecha">Fecha</label>
+            <input id="f-fecha" name="fecha" type="date" required>
+          </div>
+          <div class="campo">
+            <label for="f-invitados">Invitados (aprox.)</label>
+            <input id="f-invitados" name="invitados" type="number" inputmode="numeric" min="1" max="999" placeholder="Ej.: 120" required>
+          </div>
+        </div>
+        <fieldset class="pastillas">
+          <legend>Horario</legend>
+          <label><input type="radio" name="horario" value="Mediodía"><span>Mediodía</span></label>
+          <label><input type="radio" name="horario" value="Tarde"><span>Tarde</span></label>
+          <label><input type="radio" name="horario" value="Noche" checked><span>Noche</span></label>
+          <label><input type="radio" name="horario" value="A definir"><span>A definir</span></label>
+        </fieldset>
+        <div class="campo">
+          <label for="f-comentario">¿Algo más? (opcional)</label>
+          <textarea id="f-comentario" name="comentario" placeholder="Temática, catering, si querés visitar el salón…"></textarea>
+        </div>
+        <p class="error" id="f-error" role="alert"></p>
+        <button class="btn btn--wa" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>
+          Pedir presupuesto por WhatsApp</button>
+        <p class="formulario__nota">Se abre WhatsApp al 11 5738-6236 con tu mensaje armado.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="seccion" id="contacto" aria-labelledby="titulo-contacto" style="padding-top:0">
+    <div class="contenedor">
+      <div class="seccion__cabeza aparecer">
+        <span class="etiqueta">Visitanos</span>
+        <h2 id="titulo-contacto">Vení a <em>conocer</em> el salón</h2>
+      </div>
+      <div class="contacto__grilla">
+        <ul class="datos aparecer">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small>Dirección</small>Av. Pedro Goyena 478, Caballito (C1424), CABA</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><small>Visitas</small>Lunes a sábados de 17 a 21 h</div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><small>Teléfono y WhatsApp</small><a href="tel:+541157386236">11 5738-6236</a> · <a data-wa href="https://wa.me/5491157386236">WhatsApp</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><div><small>Mail</small><a href="mailto:complejogoyena@gmail.com">complejogoyena@gmail.com</a></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/complejogoyenaeventos/" target="_blank" rel="noopener">@complejogoyenaeventos</a></div></li>
+        </ul>
+        <div class="mapa aparecer">
+          <iframe title="Mapa: Complejo Goyena Eventos, Av. Pedro Goyena 478" src="https://maps.google.com/maps?q=Av.%20Pedro%20Goyena%20478%2C%20C1424%20CABA&amp;t=m&amp;z=15&amp;output=embed&amp;iwloc=near" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <div>
+      <a class="marca" href="#inicio"><img src="img/isotipo.png" alt="" width="400" height="298" loading="lazy"><span>Complejo Goyena<small>Eventos</small></span></a>
+      <p>Av. Pedro Goyena 478, Caballito · CABA</p>
+      <p>Demo de muestra, no es el sitio oficial. Fotos e información tomadas de su web y de su ficha de Google.</p>
+    </div>
+    <div class="redes">
+      <a href="https://www.instagram.com/complejogoyenaeventos/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a data-wa href="https://wa.me/5491157386236" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg></a>
+      <a href="mailto:complejogoyena@gmail.com" aria-label="Mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flotante" data-wa href="https://wa.me/5491157386236" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg></a>
+
+<div class="barra-movil" id="barra-movil">
+  <a class="btn btn--wa" data-wa href="https://wa.me/5491157386236"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>WhatsApp</a>
+  <a class="btn btn--borde" href="tel:+541157386236">Llamar</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // Número de WhatsApp (el que usa el chat de su web): 11 5738-6236
+  var WA = "5491157386236";
+  var MSJ_BASE = "Hola Complejo Goyena, vi su web y quiero pedir presupuesto.";
+  var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Links de WhatsApp con mensaje precargado
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(MSJ_BASE);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  // Encabezado con fondo al bajar + barra móvil
+  var cab = document.getElementById("cabecera");
+  var barra = document.getElementById("barra-movil");
+  var portada = document.getElementById("inicio");
+  function alScroll() {
+    var y = window.scrollY;
+    cab.classList.toggle("con-fondo", y > 30);
+    barra.classList.toggle("visible", y > portada.offsetHeight * 0.6);
+  }
+  window.addEventListener("scroll", alScroll, { passive: true });
+  alScroll();
+
+  // Menú móvil
+  var ham = document.getElementById("hamburguesa");
+  var menuMovil = document.getElementById("menu-movil");
+  function cerrarMenu() { ham.setAttribute("aria-expanded", "false"); ham.setAttribute("aria-label", "Abrir menú"); menuMovil.classList.remove("abierto"); }
+  ham.addEventListener("click", function () {
+    var abierto = ham.getAttribute("aria-expanded") === "true";
+    ham.setAttribute("aria-expanded", String(!abierto));
+    ham.setAttribute("aria-label", abierto ? "Abrir menú" : "Cerrar menú");
+    menuMovil.classList.toggle("abierto", !abierto);
+  });
+  menuMovil.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", cerrarMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarMenu(); });
+
+  // Destellos en la portada
+  var dest = document.getElementById("destellos");
+  if (!reducir) {
+    for (var i = 0; i < 18; i++) {
+      var d = document.createElement("i");
+      d.style.left = (Math.random() * 100).toFixed(1) + "%";
+      d.style.top = (Math.random() * 70).toFixed(1) + "%";
+      d.style.animationDelay = (Math.random() * 4.5).toFixed(2) + "s";
+      var s = (3 + Math.random() * 4).toFixed(1) + "px";
+      d.style.width = s; d.style.height = s;
+      dest.appendChild(d);
+    }
+  }
+
+  // Contadores
+  function contar(el) {
+    var fin = parseFloat(el.dataset.contar), dec = el.dataset.contar.indexOf(".") > -1 ? 1 : 0;
+    if (reducir) return;
+    var t0 = null, dur = 1400;
+    function paso(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), v = fin * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(dec).replace(".", ",");
+      if (p < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+
+  // Aparecer al hacer scroll
+  var io = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add("visible");
+      el.querySelectorAll("[data-contar]").forEach(contar);
+      el.querySelectorAll("[data-ancho]").forEach(function (b) { b.style.width = b.dataset.ancho + "%"; });
+      io.unobserve(el);
+    });
+  }, { threshold: 0.18 });
+  document.querySelectorAll(".aparecer").forEach(function (el, i) {
+    el.style.transitionDelay = (i % 4) * 0.08 + "s";
+    io.observe(el);
+  });
+
+  // Brillo que sigue al puntero en las tarjetas de eventos
+  document.querySelectorAll(".evento").forEach(function (c) {
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  // Botones "Consultar fecha": completan el tipo de evento y bajan al formulario
+  var selTipo = document.getElementById("f-tipo");
+  document.querySelectorAll("[data-evento]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      selTipo.value = b.dataset.evento;
+      document.getElementById("presupuesto").scrollIntoView({ behavior: reducir ? "auto" : "smooth" });
+      setTimeout(function () { document.getElementById("f-nombre").focus({ preventScroll: true }); }, reducir ? 0 : 650);
+    });
+  });
+
+  // Galería (todas las fotos son de su web)
+  var FOTOS = [
+    { s: "quince-trono", w: 1044, h: 696, t: "Quinceañera en el trono, con letras gigantes y pista LED", c: "Fiestas de 15" },
+    { s: "boda-ramo", w: 1040, h: 696, t: "La novia tirando el ramo en la pista", c: "Bodas" },
+    { s: "salon-pista-led", w: 1336, h: 824, t: "El salón con la pista LED encendida", c: "El salón" },
+    { s: "quince-pista-led", w: 516, h: 780, t: "Quinceañera sobre la pista de luces", c: "Fiestas de 15" },
+    { s: "corporativo-buffet", w: 976, h: 688, t: "Buffet armado para un evento", c: "Corporativos" },
+    { s: "quince-alas-neon", w: 976, h: 692, t: "Alas de neón para las fotos", c: "Fiestas de 15" },
+    { s: "boda-civil", w: 1032, h: 724, t: "Ceremonia civil en el salón", c: "Bodas" },
+    { s: "salon-laser", w: 1108, h: 692, t: "Show de láser en la pista", c: "El salón" },
+    { s: "quince-salon-violeta", w: 1040, h: 696, t: "Quinceañera en el salón con luces violetas", c: "Fiestas de 15" },
+    { s: "corporativo-living", w: 980, h: 688, t: "Living y mesas para un cóctel", c: "Corporativos" },
+    { s: "salon-mesas-noche", w: 520, h: 776, t: "Mesas de noche con bolas espejadas", c: "El salón" },
+    { s: "boda-centros-de-mesa", w: 1216, h: 852, t: "Centros de mesa con flores", c: "Bodas" },
+    { s: "quince-letras", w: 1224, h: 820, t: "Letras con su nombre y bolas espejadas", c: "Fiestas de 15" },
+    { s: "salon-bolas-espejadas", w: 1040, h: 692, t: "Techo de bolas espejadas y tubos de luz", c: "El salón" },
+    { s: "quince-pista-violeta", w: 981, h: 776, t: "Quinceañera en la pista violeta", c: "Fiestas de 15" },
+    { s: "salon-dia", w: 1336, h: 824, t: "El salón armado de día", c: "Corporativos" },
+    { s: "quince-zapatos", w: 1028, h: 724, t: "Detalle de los zapatos y las letras", c: "Fiestas de 15" },
+    { s: "salon-mesas-altas", w: 1212, h: 856, t: "Mesas altas y living blanco", c: "Corporativos" },
+    { s: "quince-patio", w: 1040, h: 696, t: "Fotos en el patio del complejo", c: "Fiestas de 15" },
+    { s: "boda-novios", w: 1040, h: 696, t: "Los novios con el ramo", c: "Bodas" }
+  ];
+  var filtros = document.getElementById("filtros");
+  var mosaico = document.getElementById("mosaico");
+  var cats = ["Todas", "Fiestas de 15", "Bodas", "Corporativos", "El salón"];
+  cats.forEach(function (c, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "filtro"; b.textContent = c;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function () {
+      filtros.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      mosaico.querySelectorAll("li").forEach(function (li) { li.hidden = c !== "Todas" && li.dataset.cat !== c; });
+    });
+    filtros.appendChild(b);
+  });
+  FOTOS.forEach(function (f, i) {
+    var li = document.createElement("li");
+    li.dataset.cat = f.c;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Ampliar: " + f.t);
+    btn.dataset.titulo = f.t;
+    var img = document.createElement("img");
+    img.src = "img/" + f.s + "-sm.webp"; img.alt = f.t; img.loading = "lazy"; img.decoding = "async";
+    img.width = f.w; img.height = f.h;
+    btn.appendChild(img);
+    btn.addEventListener("click", function () { abrir(i); });
+    li.appendChild(btn); mosaico.appendChild(li);
+  });
+
+  // Visor (lightbox)
+  var visor = document.getElementById("visor");
+  var vImg = visor.querySelector("img"), vCap = visor.querySelector("figcaption");
+  var actual = 0, focoPrevio = null;
+  function visibles() { return FOTOS.map(function (f, i) { return i; }).filter(function (i) { return !mosaico.children[i].hidden; }); }
+  function mostrar(i) { actual = i; vImg.src = "img/" + FOTOS[i].s + ".webp"; vImg.alt = FOTOS[i].t; vCap.textContent = FOTOS[i].t; }
+  function abrir(i) { focoPrevio = document.activeElement; mostrar(i); visor.classList.add("abierto"); document.body.style.overflow = "hidden"; visor.querySelector(".visor__cerrar").focus(); }
+  function cerrar() { visor.classList.remove("abierto"); document.body.style.overflow = ""; if (focoPrevio) focoPrevio.focus(); }
+  function mover(d) { var v = visibles(), p = v.indexOf(actual); mostrar(v[(p + d + v.length) % v.length]); }
+  visor.querySelector(".visor__cerrar").addEventListener("click", cerrar);
+  visor.querySelector(".visor__ant").addEventListener("click", function (e) { e.stopPropagation(); mover(-1); });
+  visor.querySelector(".visor__sig").addEventListener("click", function (e) { e.stopPropagation(); mover(1); });
+  visor.addEventListener("click", function (e) { if (e.target === visor) cerrar(); });
+  document.addEventListener("keydown", function (e) {
+    if (!visor.classList.contains("abierto")) return;
+    if (e.key === "Escape") cerrar();
+    if (e.key === "ArrowRight") mover(1);
+    if (e.key === "ArrowLeft") mover(-1);
+    if (e.key === "Tab") { // mantener el foco dentro del visor
+      var bs = visor.querySelectorAll("button"), pri = bs[0], ult = bs[bs.length - 1];
+      if (e.shiftKey && document.activeElement === pri) { e.preventDefault(); ult.focus(); }
+      else if (!e.shiftKey && document.activeElement === ult) { e.preventDefault(); pri.focus(); }
+    }
+  });
+  var x0 = null;
+  visor.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) mover(dx < 0 ? 1 : -1); x0 = null; });
+
+  // Formulario de presupuesto → WhatsApp
+  var form = document.getElementById("form-presupuesto");
+  var fFecha = document.getElementById("f-fecha");
+  var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  fFecha.min = hoy.toISOString().slice(0, 10);
+  var errorEl = document.getElementById("f-error");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var faltan = [];
+    ["f-nombre", "f-tipo", "f-fecha", "f-invitados"].forEach(function (id) {
+      var el = document.getElementById(id);
+      var ok = el.value.trim() !== "" && el.checkValidity();
+      el.setAttribute("aria-invalid", ok ? "false" : "true");
+      if (!ok) faltan.push(el);
+    });
+    if (faltan.length) {
+      errorEl.textContent = "Completá nombre, tipo de evento, fecha e invitados para armar el mensaje.";
+      faltan[0].focus();
+      return;
+    }
+    errorEl.textContent = "";
+    var p = fFecha.value.split("-");
+    var horario = (form.querySelector("input[name=horario]:checked") || {}).value || "A definir";
+    var coment = document.getElementById("f-comentario").value.trim();
+    var msj = MSJ_BASE + "\n\n" +
+      "• Nombre: " + document.getElementById("f-nombre").value.trim() + "\n" +
+      "• Evento: " + selTipo.value + "\n" +
+      "• Fecha: " + p[2] + "/" + p[1] + "/" + p[0] + "\n" +
+      "• Invitados: " + document.getElementById("f-invitados").value + "\n" +
+      "• Horario: " + horario +
+      (coment ? "\n• Comentarios: " + coment : "");
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msj), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>
