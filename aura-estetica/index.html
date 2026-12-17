@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aura Estética · Spa en Villa Crespo (demo)</title>
+<meta name="description" content="Spa y estética en Malabia 429, 2° piso, Villa Crespo. Masajes, faciales, tratamientos corporales y vouchers de regalo. Demo de muestra.">
+<meta name="theme-color" content="#15100c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/rincon-columnas.webp" imagesrcset="img/rincon-columnas-sm.webp 560w, img/rincon-columnas.webp 1203w" imagesizes="(min-width: 960px) 40vw, 78vw" fetchpriority="high">
+<style>
+:root{
+  --noche:#15100c;
+  --tabaco:#231a14;
+  --humo:#3a2d24;
+  --farol:#e9a65a;
+  --farol-hondo:#c57f34;
+  --vela:#f6dfb4;
+  --luz:#efe4d2;
+  --luz-suave:#bfae98;
+  --damasco:#a9c7b8;
+  --damasco-hondo:#4f7a6b;
+  --papel:#e4ece6;
+  --tinta:#1b2620;
+  --tinta-suave:#4a5a52;
+  --display:"Gloock", Georgia, serif;
+  --texto:"Hanken Grotesk", system-ui, sans-serif;
+  --mono:"DM Mono", ui-monospace, monospace;
+  --ancho:1180px;
+  --curva:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--noche);color:var(--luz);font-family:var(--texto);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--farol);outline-offset:3px}
+.saltar{position:absolute;left:-999px;top:0;background:var(--farol);color:var(--noche);padding:.6rem 1rem;z-index:100}
+.saltar:focus{left:1rem;top:1rem}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.envolver{width:min(var(--ancho),100% - 2.5rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.confirmar{display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;border:1px dashed currentColor;border-radius:99px;padding:.1rem .55rem;opacity:.8;vertical-align:middle}
+
+/* grano para toda la página */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* aviso de demo */
+.aviso{position:relative;z-index:60;background:var(--damasco);color:var(--tinta);text-align:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;padding:.45rem 1rem;text-transform:uppercase}
+
+/* encabezado */
+.cabecera{position:fixed;top:30px;left:0;right:0;z-index:50;transition:background .4s,top .4s,box-shadow .4s}
+.cabecera.solida{top:0;background:rgba(21,16,12,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(233,166,90,.18)}
+.cabecera .envolver{display:flex;align-items:center;gap:2rem;height:76px}
+.marca img{height:38px;width:auto;filter:brightness(1.75) sepia(.25)}
+.menu{display:flex;gap:1.6rem;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu a{text-decoration:none;font-size:.95rem;color:var(--luz-suave);transition:color .2s}
+.menu a:hover{color:var(--vela)}
+.boton-visita{display:inline-flex;align-items:center;gap:.55rem;background:none;border:1px solid rgba(233,166,90,.55);color:var(--vela);border-radius:99px;padding:.5rem 1rem;cursor:pointer;font-size:.92rem;transition:background .2s;margin-left:auto}
+.menu + .boton-visita,nav + .boton-visita{margin-left:0}
+.boton-visita:hover{background:rgba(233,166,90,.12)}
+.contador{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:99px;background:var(--farol);color:var(--noche);font-family:var(--mono);font-size:.75rem;font-weight:500}
+.contador.latido{animation:latido .5s var(--curva)}
+@keyframes latido{40%{transform:scale(1.35)}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:99px;text-decoration:none;font-weight:500;border:0;cursor:pointer;transition:transform .25s var(--curva),background .25s,box-shadow .25s}
+.btn-farol{background:var(--farol);color:var(--noche)}
+.btn-farol:hover{transform:translateY(-2px);box-shadow:0 10px 40px -8px rgba(233,166,90,.65)}
+.btn-linea{background:transparent;color:var(--luz);border:1px solid rgba(239,228,210,.35)}
+.btn-linea:hover{border-color:var(--vela);transform:translateY(-2px)}
+.btn svg{width:1.1em;height:1.1em}
+
+/* portada: ventana de farol con chispas de luz */
+.portada{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;isolation:isolate;padding:140px 0 4rem;
+  background:radial-gradient(ellipse 45% 60% at 72% 48%,rgba(233,166,90,.22),transparent 70%),var(--noche)}
+.portada::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120' viewBox='0 0 90 120'%3E%3Cg fill='none' stroke='%23e9a65a' stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M45 10c11 15 24 20 24 37S54 69 45 82C36 69 21 64 21 47S34 25 45 10z'/%3E%3Cpath d='M45 34c5 6 10 9 10 16s-5 11-10 15c-5-4-10-8-10-15s5-10 10-16z'/%3E%3Cpath d='M0 60c9 0 15 7 15 15S9 90 0 90M90 60c-9 0-15 7-15 15s6 15 15 15'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%);mask-image:linear-gradient(90deg,#000 0%,transparent 55%)}
+.portada-grilla{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.portada .mono{color:var(--farol)}
+.portada h1{font-size:clamp(3.4rem,9vw,8.4rem);color:var(--vela);margin:.7rem 0 1.3rem}
+.portada h1 .letra{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);animation:encender .9s var(--curva) forwards}
+@keyframes encender{to{opacity:1;transform:none;filter:none}}
+.bajada{max-width:32rem;font-size:1.15rem;color:var(--luz);margin:0 0 2rem;font-weight:300}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.pie-portada{display:flex;flex-wrap:wrap;gap:1rem 2.2rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(239,228,210,.15);color:var(--luz-suave)}
+.pie-portada strong{color:var(--vela);font-weight:500}
+.estado{display:inline-flex;align-items:center;gap:.5rem}
+.punto{width:.55rem;height:.55rem;border-radius:50%;background:var(--luz-suave);flex:none}
+.estado.abierto .punto{background:#8fd6a7;box-shadow:0 0 0 0 rgba(143,214,167,.6);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 .5rem rgba(143,214,167,0)}}
+.ventana{position:relative;margin:0;justify-self:center;width:min(100%,460px)}
+.ventana-marco{filter:drop-shadow(0 0 1px rgba(233,166,90,.7)) drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+.ventana-marco img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 40%;clip-path:url(#arco-farol);filter:saturate(1.05) sepia(.12);animation:abrir 1.6s var(--curva) both}
+@keyframes abrir{from{transform:scale(1.05)}}
+.ventana figcaption{display:flex;justify-content:space-between;margin-top:1rem;color:var(--luz-suave)}
+.motas{position:absolute;inset:-12% -18%;width:136%;height:124%;pointer-events:none;mix-blend-mode:screen}
+
+/* ritual */
+.ritual{padding:clamp(5rem,12vw,9rem) 0}
+.ritual-grilla{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.ritual-fotos{position:sticky;top:110px;aspect-ratio:4/5;clip-path:url(#arco-farol);overflow:hidden}
+.ritual-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--curva),transform 1.6s var(--curva)}
+.ritual-fotos img.activa{opacity:1;transform:none}
+.ritual-fotos::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(233,166,90,.18),transparent 60%)}
+.ritual-intro .mono{color:var(--farol)}
+.ritual-intro h2{margin:.8rem 0 1rem;color:var(--vela)}
+.ritual-intro p{color:var(--luz-suave);max-width:30rem}
+.pasos{list-style:none;padding:0;margin:3rem 0 0}
+.paso{min-height:52vh;padding:2rem 0;border-top:1px solid rgba(239,228,210,.12);opacity:.35;transition:opacity .6s}
+.paso.activo{opacity:1}
+.paso .num{font-family:var(--mono);color:var(--farol);font-size:.85rem}
+.paso h3{font-size:clamp(1.9rem,3.6vw,2.8rem);margin:.6rem 0 .8rem;color:var(--vela)}
+.paso p{color:var(--luz-suave);max-width:28rem;margin:0}
+.paso .foto-movil{display:none}
+.nota-ritual{margin-top:1rem;color:var(--luz-suave);font-size:.9rem}
+
+/* carta */
+.carta{background-color:var(--papel);color:var(--tinta);position:relative;padding:clamp(5rem,11vw,8rem) 0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120' viewBox='0 0 90 120'%3E%3Cg fill='none' stroke='%234f7a6b' stroke-opacity='.16' stroke-width='1.1'%3E%3Cpath d='M45 10c11 15 24 20 24 37S54 69 45 82C36 69 21 64 21 47S34 25 45 10z'/%3E%3Cpath d='M45 34c5 6 10 9 10 16s-5 11-10 15c-5-4-10-8-10-15s5-10 10-16z'/%3E%3Cpath d='M0 60c9 0 15 7 15 15S9 90 0 90M90 60c-9 0-15 7-15 15s6 15 15 15'/%3E%3Ccircle cx='45' cy='100' r='3'/%3E%3Ccircle cx='0' cy='15' r='2'/%3E%3Ccircle cx='90' cy='15' r='2'/%3E%3C/g%3E%3C/svg%3E")}
+.carta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,var(--papel) 35%,rgba(228,236,230,.4) 100%);pointer-events:none}
+.carta .envolver{position:relative}
+.carta-cabeza{display:grid;grid-template-columns:1fr auto;gap:1.5rem 3rem;align-items:end;margin-bottom:3.5rem}
+.carta-cabeza .mono{color:var(--damasco-hondo)}
+.carta-cabeza h2{margin-top:.6rem}
+.carta-cabeza p{max-width:24rem;color:var(--tinta-suave);margin:0}
+.columnas{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,5rem)}
+.columna h3{font-size:1.9rem;display:flex;align-items:baseline;gap:.8rem;padding-bottom:.8rem;border-bottom:2px solid var(--tinta)}
+.columna h3 .mono{color:var(--damasco-hondo);font-size:.7rem}
+.items{list-style:none;padding:0;margin:0}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:.2rem .8rem;padding:1.05rem 0;border-bottom:1px solid rgba(27,38,32,.14)}
+.item h4{margin:0;font-weight:600;font-size:1.05rem}
+.item .relleno{border-bottom:1px dotted rgba(27,38,32,.35);transform:translateY(-.3em)}
+.item p{grid-column:1 / -1;margin:0;color:var(--tinta-suave);font-size:.95rem;max-width:34rem}
+.sumar{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--tinta);background:transparent;border-radius:99px;padding:.3rem .8rem;font-size:.82rem;cursor:pointer;font-family:var(--mono);letter-spacing:.05em;transition:background .2s,color .2s}
+.sumar:hover{background:var(--tinta);color:var(--papel)}
+.sumar[aria-pressed="true"]{background:var(--damasco-hondo);border-color:var(--damasco-hondo);color:#fff}
+.sumar .signo{display:inline-block;transition:transform .3s var(--curva)}
+.sumar[aria-pressed="true"] .signo{transform:rotate(45deg)}
+.carta-pie{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;color:var(--tinta-suave);font-size:.95rem}
+.carta-pie .contador{background:var(--noche);color:var(--farol)}
+
+/* regalos */
+.regalos{padding:clamp(5rem,11vw,8rem) 0 clamp(4rem,8vw,6rem);background:radial-gradient(ellipse 60% 50% at 80% 0%,rgba(233,166,90,.12),transparent 70%),var(--noche)}
+.regalos-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem}
+.regalos-cabeza .mono{color:var(--farol)}
+.regalos-cabeza h2{color:var(--vela);margin-top:.6rem;max-width:12ch}
+.regalos-cabeza p{max-width:26rem;color:var(--luz-suave);margin:0}
+.flechas{display:flex;gap:.5rem}
+.flecha{width:3rem;height:3rem;border-radius:50%;border:1px solid rgba(239,228,210,.3);background:transparent;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s;font-size:1.3rem;line-height:1}
+.flecha:hover{border-color:var(--farol);background:rgba(233,166,90,.1)}
+.flecha svg{width:1.1rem;height:1.1rem}
+.tira-regalos{list-style:none;margin:3rem 0 0;padding:0 max(1.25rem,calc((100vw - var(--ancho))/2)) 1.5rem;display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(1.25rem,calc((100vw - var(--ancho))/2));scrollbar-width:thin;scrollbar-color:var(--humo) transparent}
+.tarjeta{flex:0 0 min(330px,82vw);height:440px;perspective:1400px;scroll-snap-align:start}
+.tarjeta-dentro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--curva)}
+.tarjeta.girada .tarjeta-dentro{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:1.6rem;display:flex;flex-direction:column;overflow:hidden}
+.frente{background:linear-gradient(160deg,#2e231b,#1b1410 70%);border:1px solid rgba(233,166,90,.25)}
+.frente::before{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(246,223,180,.16) 50%,transparent 60%);transform:translateX(-60%);transition:transform 1.2s var(--curva);pointer-events:none}
+.tarjeta:hover .frente::before{transform:translateX(60%)}
+.frente .logo-chico{height:22px;width:auto;filter:brightness(1.7) sepia(.3);opacity:.9;align-self:flex-start}
+.frente .etiqueta{margin-top:auto;color:var(--farol)}
+.frente h3{font-size:2.5rem;color:var(--vela);margin:.5rem 0 1rem}
+.frente .datos{display:flex;gap:1rem;color:var(--luz-suave)}
+.frente .ver{margin-top:1.4rem;align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--farol);color:var(--vela);padding:.2rem 0;cursor:pointer;font-size:.95rem}
+.destacada .frente{background:linear-gradient(150deg,#e9b36d,#b9772f 60%,#8f5520);border-color:transparent}
+.destacada .frente h3,.destacada .frente .etiqueta,.destacada .frente .ver{color:var(--noche)}
+.destacada .frente .datos{color:#3b2410}
+.destacada .frente .ver{border-color:var(--noche)}
+.destacada .frente .logo-chico{filter:brightness(.35)}
+.dorso{background:var(--damasco);color:var(--tinta);transform:rotateY(180deg);gap:.9rem}
+.dorso h3{font-size:1.7rem}
+.dorso p{margin:0;font-size:.98rem;line-height:1.5}
+.dorso .acciones-dorso{margin-top:auto;display:grid;gap:.5rem}
+.dorso .btn{padding:.75rem 1rem;font-size:.92rem}
+.dorso .btn-tinta{background:var(--tinta);color:var(--papel)}
+.dorso .btn-tinta[aria-pressed="true"]{background:var(--damasco-hondo)}
+.dorso .btn-linea{color:var(--tinta);border-color:var(--tinta)}
+.dorso .volver{background:none;border:0;cursor:pointer;text-decoration:underline;font-size:.88rem;justify-self:start;padding:.2rem 0}
+.nota-regalos{margin-top:1rem;color:var(--luz-suave);font-size:.9rem}
+
+/* opiniones */
+.opiniones{padding:clamp(5rem,11vw,8rem) 0;border-top:1px solid rgba(239,228,210,.08)}
+.opiniones-grilla{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem)}
+.nota-grande{font-family:var(--display);font-size:clamp(6rem,14vw,11rem);line-height:.85;color:var(--farol)}
+.opiniones .mono{color:var(--luz-suave)}
+.barra-estrellas{display:flex;height:.8rem;border-radius:99px;overflow:hidden;margin:1.6rem 0 .8rem;background:var(--humo)}
+.barra-estrellas span{display:block;height:100%;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--curva)}
+.vista .barra-estrellas span{transform:none}
+.leyenda{display:grid;grid-template-columns:repeat(5,auto);gap:.3rem 1rem;font-family:var(--mono);font-size:.75rem;color:var(--luz-suave);list-style:none;padding:0;margin:0}
+.leyenda i{display:inline-block;width:.6rem;height:.6rem;border-radius:2px;margin-right:.35rem;vertical-align:middle}
+.ver-google{display:inline-block;margin-top:2rem;color:var(--vela)}
+.cita{position:relative;min-height:16rem;margin:0}
+.cita blockquote{margin:0;font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.15rem);line-height:1.3;color:var(--vela);transition:opacity .35s,transform .35s var(--curva)}
+.cita blockquote.saliendo{opacity:0;transform:translateY(12px)}
+.cita blockquote::before{content:"“";display:block;font-size:5rem;line-height:.6;color:var(--farol);margin-bottom:.6rem}
+.cita figcaption{margin-top:1.4rem;color:var(--luz-suave)}
+.quienes{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.quien{background:none;border:1px solid rgba(239,228,210,.25);border-radius:99px;padding:.45rem 1.1rem;cursor:pointer;color:var(--luz-suave);transition:background .2s,color .2s}
+.quien[aria-pressed="true"]{background:var(--vela);color:var(--noche);border-color:var(--vela)}
+
+/* el lugar */
+.lugar{padding:clamp(4rem,9vw,7rem) 0;background:var(--tabaco)}
+.lugar-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem}
+.lugar-cabeza .mono{color:var(--farol)}
+.lugar-cabeza h2{color:var(--vela);margin-top:.6rem}
+.lugar-cabeza p{color:var(--luz-suave);max-width:24rem;margin:0;font-size:.95rem}
+.ventanas{list-style:none;margin:3rem auto 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.8rem,2vw,1.6rem);align-items:start}
+.ventanas li:nth-child(odd){margin-top:3.5rem}
+.ventanas li:nth-child(3){margin-top:0}
+.ventanas button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left;transition:transform .6s var(--curva),filter .6s}
+.ventanas img{width:100%;aspect-ratio:3/4;object-fit:cover;clip-path:url(#arco-farol);filter:brightness(.82) saturate(.9) sepia(.12);transition:filter .5s}
+.ventanas button:hover{transform:translateY(-8px);filter:drop-shadow(0 0 18px rgba(233,166,90,.45))}
+.ventanas button:hover img,.ventanas button:focus-visible img{filter:none}
+.ventanas .pie{display:flex;justify-content:space-between;gap:1rem;margin-top:.7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--luz-suave);text-transform:uppercase}
+dialog.visor{border:0;padding:0;background:transparent;max-width:min(92vw,1000px);max-height:92vh;color:var(--luz)}
+dialog.visor::backdrop{background:rgba(10,7,5,.92)}
+.visor img{max-height:80vh;width:auto;margin:auto;border-radius:6px}
+.visor-barra{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.8rem}
+.visor-barra p{margin:0;font-family:var(--mono);font-size:.78rem;color:var(--luz-suave)}
+.visor-botones{display:flex;gap:.5rem;color:var(--luz)}
+
+/* visitanos */
+.visitanos{padding:clamp(5rem,11vw,8rem) 0}
+.visitanos-grilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem)}
+.visitanos .mono{color:var(--farol)}
+.visitanos h2{color:var(--vela);margin:.6rem 0 1.6rem}
+.horario{width:100%;border-collapse:collapse;font-size:1rem}
+.horario caption{text-align:left;color:var(--luz-suave);padding-bottom:.6rem}
+.horario th,.horario td{padding:.7rem 0;border-bottom:1px solid rgba(239,228,210,.12);text-align:left;font-weight:400}
+.horario td{text-align:right;font-family:var(--mono);font-size:.85rem;color:var(--luz-suave)}
+.horario tr.hoy th,.horario tr.hoy td{color:var(--farol)}
+.horario tr.hoy th::after{content:" · hoy";font-family:var(--mono);font-size:.72rem}
+.estado-grande{display:flex;align-items:center;gap:.6rem;margin:0 0 1.2rem;font-size:1.05rem}
+.datos-contacto{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1.1rem}
+.datos-contacto li{display:grid;grid-template-columns:7rem 1fr;gap:1rem}
+.datos-contacto .mono{color:var(--luz-suave);padding-top:.2rem}
+.datos-contacto a{color:var(--vela);text-decoration-color:rgba(233,166,90,.5)}
+.mapa{clip-path:url(#arco-farol);overflow:hidden;min-height:520px;background:var(--tabaco);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.6) sepia(.35) brightness(.85) contrast(1.05)}
+
+/* pie */
+.pie-pagina{border-top:1px solid rgba(239,228,210,.1);padding:3rem 0 7rem;color:var(--luz-suave);font-size:.92rem}
+.pie-pagina .envolver{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;align-items:flex-start}
+.pie-pagina img{height:30px;width:auto;filter:brightness(1.6) sepia(.3)}
+.pie-pagina p{margin:.4rem 0}
+.pie-pagina .mono{color:var(--farol)}
+.pie-pagina .aclaracion{flex-basis:100%;font-size:.82rem;opacity:.8}
+
+/* tu visita */
+.pastilla{position:fixed;right:1.5rem;bottom:1.5rem;z-index:55;display:flex;align-items:center;gap:.7rem;background:var(--farol);color:var(--noche);border:0;border-radius:99px;padding:.9rem 1.3rem;font-weight:600;cursor:pointer;box-shadow:0 18px 50px -12px rgba(233,166,90,.7);transform:translateY(160%);transition:transform .5s var(--curva)}
+.pastilla.visible{transform:none}
+.pastilla .contador{background:var(--noche);color:var(--farol)}
+dialog.panel{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);max-width:100vw;background:var(--papel);color:var(--tinta)}
+dialog.panel[open]{animation:entrar .45s var(--curva)}
+@keyframes entrar{from{transform:translateX(100%)}}
+dialog.panel::backdrop{background:rgba(10,7,5,.6);backdrop-filter:blur(3px)}
+.panel-dentro{display:flex;flex-direction:column;height:100%;padding:1.6rem;overflow-y:auto}
+.panel-cabeza{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem}
+.panel-cabeza h2{font-size:2.2rem}
+.cerrar{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--tinta);background:none;cursor:pointer;font-size:1.3rem;line-height:1}
+.elegidos{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.5rem}
+.elegidos li{display:flex;justify-content:space-between;align-items:center;gap:.8rem;background:#fff;border-radius:12px;padding:.65rem .9rem;font-size:.95rem}
+.elegidos button{background:none;border:0;cursor:pointer;font-size:.8rem;text-decoration:underline;color:var(--tinta-suave)}
+.vacio{color:var(--tinta-suave);font-size:.95rem;margin:0 0 1rem}
+.formulario{display:grid;gap:.9rem;padding-bottom:.5rem}
+.formulario label{display:grid;gap:.3rem;font-size:.9rem;font-weight:500}
+.formulario input[type=text],.formulario input[type=date],.formulario select{width:100%;padding:.75rem .85rem;border:1px solid rgba(27,38,32,.3);border-radius:10px;background:#fff}
+.formulario .tilde{display:flex;align-items:center;gap:.6rem;font-weight:400}
+.formulario .tilde input{width:1.15rem;height:1.15rem;accent-color:var(--damasco-hondo)}
+.formulario .ayuda{font-size:.8rem;color:var(--tinta-suave);font-weight:400}
+.formulario .btn{margin-top:.4rem;background:var(--tinta);color:var(--papel)}
+.formulario .btn:hover{transform:translateY(-2px)}
+.respaldo{font-size:.88rem;margin:0}
+[hidden]{display:none!important}
+
+/* barra del celular */
+.barra-movil{display:none}
+
+/* aparición al bajar */
+.aparecer{opacity:0;transform:translateY(28px);transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.aparecer.vista{opacity:1;transform:none}
+
+@media (pointer:coarse){.sumar,.quien,.volver,.frente .ver{min-height:44px}}
+@media (max-width:960px){
+  .menu{display:none}
+  .ritual-grilla,.opiniones-grilla,.visitanos-grilla,.columnas{grid-template-columns:1fr}
+  .ritual-fotos{display:none}
+  .portada{padding-top:120px}
+  .portada-grilla{grid-template-columns:1fr}
+  .ventana{order:-1;width:min(78%,360px)}
+  .ventanas{grid-template-columns:repeat(3,1fr)}
+  .paso{min-height:auto;opacity:1}
+  .paso .foto-movil{display:block;margin:1.2rem 0 0;border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .columna+.columna{margin-top:3rem}
+  .carta-cabeza{grid-template-columns:1fr}
+  .mapa{min-height:420px}
+}
+@media (max-width:720px){
+  .cabecera{top:28px}
+  .cabecera .envolver{height:64px}
+  .cabecera .boton-visita .txt{display:none}
+  .marca img{height:30px}
+  .ventanas{grid-template-columns:1fr 1fr}
+  .ventanas li:nth-child(n){margin-top:0}
+  .ventanas li:nth-child(even){margin-top:2.5rem}
+  .ventanas li:last-child{grid-column:1 / -1;width:60%;justify-self:center}
+  .pastilla{display:none}
+  .pie-pagina{padding-bottom:8rem}
+  .barra-movil{display:grid;grid-template-columns:1fr 1.3fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(21,16,12,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(233,166,90,.25);padding:.55rem .6rem calc(.55rem + env(safe-area-inset-bottom));gap:.5rem}
+  .barra-movil a,.barra-movil button{display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.75rem .4rem;border-radius:12px;font-size:.9rem;text-decoration:none;border:1px solid rgba(239,228,210,.2);background:none;cursor:pointer;color:var(--luz)}
+  .barra-movil .central{background:var(--farol);color:var(--noche);border-color:var(--farol);font-weight:600}
+  .barra-movil .central .contador{background:var(--noche);color:var(--farol)}
+  .datos-contacto li{grid-template-columns:1fr;gap:.1rem}
+  .leyenda{grid-template-columns:repeat(3,auto)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .aparecer{opacity:1;transform:none}
+  .tarjeta-dentro{transform-style:flat}
+  .tarjeta .dorso{transform:none;visibility:hidden}
+  .tarjeta.girada .tarjeta-dentro{transform:none}
+  .tarjeta.girada .frente{visibility:hidden}
+  .tarjeta.girada .dorso{visibility:visible}
+  .barra-estrellas span{transform:none}
+  .motas{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="arco-farol" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.36 C0,0.2 0.2,0.1 0.42,0.05 C0.46,0.04 0.49,0.02 0.5,0 C0.51,0.02 0.54,0.04 0.58,0.05 C0.8,0.1 1,0.2 1,0.36 V1 Z"/></clipPath></defs></svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="aviso" role="note">Demo de muestra · No es el sitio oficial de Aura Estética</div>
+
+<header class="cabecera" id="cabecera">
+  <div class="envolver">
+    <a class="marca" href="#contenido" aria-label="Aura Estética, inicio"><img src="img/logo-aura.webp" alt="Aura Estética" width="800" height="324"></a>
+    <nav aria-label="Principal" style="margin-left:auto">
+      <ul class="menu">
+        <li><a href="#ritual">El ritual</a></li>
+        <li><a href="#carta">La carta</a></li>
+        <li><a href="#regalos">Regalos</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#visitanos">Visitanos</a></li>
+      </ul>
+    </nav>
+    <button class="boton-visita" type="button" data-abrir-visita><span class="txt">Tu visita</span><span class="contador" data-contador>0</span></button>
+  </div>
+</header>
+
+<main id="contenido">
+
+<section class="portada" id="portada" aria-labelledby="titulo">
+  <div class="envolver portada-grilla">
+    <div>
+      <p class="mono">Spa y estética · Villa Crespo</p>
+      <h1 id="titulo">Bajá un cambio.</h1>
+      <p class="bajada">Masajes, faciales, circuitos y tratamientos corporales a media luz, cerca del subte B. Subís, te ponés la bata y el afuera queda abajo.</p>
+      <div class="acciones">
+        <a class="btn btn-farol" href="#carta">Armá tu visita
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero hacer una consulta." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+          Escribinos</a>
+      </div>
+      <div class="pie-portada">
+        <span><strong>4,4 ★</strong> en Google · 1.372 reseñas</span>
+        <span class="estado" data-estado><span class="punto"></span><span data-estado-texto>Martes a sábado de 10:30 a 21 h</span></span>
+      </div>
+    </div>
+    <figure class="ventana">
+      <canvas class="motas" id="motas" aria-hidden="true"></canvas>
+      <div class="ventana-marco">
+        <img src="img/rincon-columnas.webp" srcset="img/rincon-columnas-sm.webp 560w, img/rincon-columnas.webp 1203w" sizes="(min-width: 960px) 40vw, 78vw" width="1203" height="998" alt="Rincón de Aura con sillón de cuero, columnas blancas y un farol encendido" fetchpriority="high">
+      </div>
+      <figcaption class="mono"><span>Malabia 429</span><span>2° piso</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="ritual" id="ritual" aria-labelledby="ritual-titulo">
+  <div class="envolver ritual-grilla">
+    <div class="ritual-fotos" aria-hidden="true">
+      <img src="img/recepcion.webp" width="1002" height="1199" alt="" loading="lazy" class="activa">
+      <img src="img/masaje.webp" width="749" height="498" alt="" loading="lazy">
+      <img src="img/farol.webp" width="996" height="1205" alt="" loading="lazy">
+      <img src="img/infusion.webp" width="996" height="1205" alt="" loading="lazy">
+    </div>
+    <div>
+      <div class="ritual-intro aparecer">
+        <p class="mono">El ritual</p>
+        <h2 id="ritual-titulo">Cuatro pasos, cero apuro</h2>
+        <p>Así lo cuentan las clientas en Google: lo que pasa desde que tocás el timbre hasta que no te querés levantar del sillón.</p>
+      </div>
+      <ol class="pasos">
+        <li class="paso activo" data-foto="0">
+          <span class="num">01 / Llegás</span>
+          <h3>Bata, pantuflas y locker</h3>
+          <p>Te reciben en el segundo piso, te cambiás tranquila y guardás tus cosas bajo llave.</p>
+          <img class="foto-movil" src="img/recepcion-sm.webp" width="560" height="670" alt="Recepción de Aura con mueble de madera y velas" loading="lazy">
+        </li>
+        <li class="paso" data-foto="1">
+          <span class="num">02 / Tu ritual</span>
+          <h3>Masaje, circuito o facial</h3>
+          <p>El tratamiento que elegiste, en una cabina en calma, con aromaterapia y manos que saben.</p>
+          <img class="foto-movil" src="img/masaje-sm.webp" width="560" height="372" alt="Mujer recibiendo un masaje relajante en la espalda" loading="lazy">
+        </li>
+        <li class="paso" data-foto="2">
+          <span class="num">03 / El sillón</span>
+          <h3>El sillón masajeador</h3>
+          <p>El cierre que más se nombra en las reseñas. Hay quien dice que no se quería ir.</p>
+          <img class="foto-movil" src="img/farol-sm.webp" width="560" height="677" alt="Farol encendido sobre un mueble con papel damasco verde" loading="lazy">
+        </li>
+        <li class="paso" data-foto="3">
+          <span class="num">04 / La infusión</span>
+          <h3>Un té o un cafecito</h3>
+          <p>Para bajar despacio antes de volver a la calle.</p>
+          <img class="foto-movil" src="img/infusion-sm.webp" width="560" height="677" alt="Infusión servida en bandeja en la sala de espera de Aura" loading="lazy">
+        </li>
+      </ol>
+      <p class="nota-ritual"><span class="confirmar">A confirmar</span> Armado con lo que cuentan las reseñas de Google. Qué incluye cada servicio lo confirma Aura.</p>
+    </div>
+  </div>
+</section>
+
+<section class="carta" id="carta" aria-labelledby="carta-titulo">
+  <div class="envolver">
+    <div class="carta-cabeza aparecer">
+      <div>
+        <p class="mono">La carta</p>
+        <h2 id="carta-titulo">Elegí como en un menú</h2>
+      </div>
+      <p>Tocá <strong>Sumar</strong> en todo lo que te interese. Lo juntamos en tu visita y lo mandás por WhatsApp en un solo mensaje.</p>
+    </div>
+    <div class="columnas">
+      <div class="columna aparecer">
+        <h3>Rostro <span class="mono">10 tratamientos</span></h3>
+        <ul class="items">
+          <li class="item"><h4>Dermapen</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Dermapen" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Microagujas que ayudan con la textura de la piel, las líneas finas y las marcas de acné.</p></li>
+          <li class="item"><h4>Limpieza profunda</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Limpieza profunda" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Saca células muertas, puntos negros e impurezas para que la piel respire.</p></li>
+          <li class="item"><h4>Peeling químico</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Peeling químico" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Renovación suave con alfahidroxiácidos, para acné y manchas de sol.</p></li>
+          <li class="item"><h4>Radiofrecuencia con plasma</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Radiofrecuencia con plasma" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Para la flacidez del rostro: estimula el colágeno y da firmeza.</p></li>
+          <li class="item"><h4>Punta de diamante</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Punta de diamante" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Exfoliación que renueva la piel y te deja seguir con tu día.</p></li>
+          <li class="item"><h4>Tratamiento para el acné</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Tratamiento para el acné" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Empieza con una consulta para ver tu piel y armar la rutina de higiene.</p></li>
+          <li class="item"><h4>Parche de ojos</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Parche de ojos" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Hidrata el contorno de ojos y ayuda con ojeras, bolsas y líneas.</p></li>
+          <li class="item"><h4>Pulido de colágeno</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Pulido de colágeno" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Exfoliación suave con ampolla regeneradora. También para el cuerpo.</p></li>
+          <li class="item"><h4>Máscaras de fango y de oro</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Máscaras de fango y de oro" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Hidratación, firmeza y luminosidad para la piel del rostro.</p></li>
+          <li class="item"><h4>Velo de colágeno</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Velo de colágeno" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Rehidrata la piel y ayuda a controlar el exceso de grasa.</p></li>
+        </ul>
+      </div>
+      <div class="columna aparecer">
+        <h3>Cuerpo <span class="mono">9 tratamientos</span></h3>
+        <ul class="items">
+          <li class="item"><h4>Criolipólisis plana</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Criolipólisis plana" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Reduce grasa localizada con frío, sin internación.</p></li>
+          <li class="item"><h4>Vela Slim Plus</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Vela Slim Plus" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Para la celulitis y el contorno del cuerpo, en varias sesiones.</p></li>
+          <li class="item"><h4>Body Up</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Body Up" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Trabaja flacidez, celulitis y grasa localizada.</p></li>
+          <li class="item"><h4>Ultracavitación + radiofrecuencia</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Ultracavitación + radiofrecuencia" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Ultrasonido y calor combinados para modelar zonas puntuales.</p></li>
+          <li class="item"><h4>Cápsula de ozono</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Cápsula de ozono" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Una sesión que oxigena y relaja todo el cuerpo.</p></li>
+          <li class="item"><h4>Drenaje linfático</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Drenaje linfático" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Masaje manual que ayuda a la circulación y a la retención de líquidos.</p></li>
+          <li class="item"><h4>Radiofrecuencia corporal</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Radiofrecuencia corporal" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Estimula el colágeno y ayuda a reafirmar la piel.</p></li>
+          <li class="item"><h4>Contractor muscular</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Contractor muscular" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Para tonificar glúteos y abdomen.</p></li>
+          <li class="item"><h4>Depilación láser</h4><span class="relleno"></span><button class="sumar" type="button" data-item="Depilación láser" aria-pressed="false"><span class="signo">+</span> Sumar</button><p>Con especialistas y seguimiento sesión a sesión.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="carta-pie">
+      <button class="btn btn-farol" type="button" data-abrir-visita>Ver mi visita <span class="contador" data-contador>0</span></button>
+      <span>¿No sabés qué elegir? Mandá tu visita sin nada sumado y te asesoran.</span>
+    </div>
+  </div>
+</section>
+
+<section class="regalos" id="regalos" aria-labelledby="regalos-titulo">
+  <div class="envolver regalos-cabeza aparecer">
+    <div>
+      <p class="mono">Vouchers de regalo</p>
+      <h2 id="regalos-titulo">Regalá una tarde a media luz</h2>
+    </div>
+    <p>Dá vuelta cada tarjeta para ver qué incluye. Precio y disponibilidad se consultan por WhatsApp.</p>
+    <div class="flechas">
+      <button class="flecha" type="button" data-correr="-1" aria-label="Ver vouchers anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="flecha" type="button" data-correr="1" aria-label="Ver más vouchers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <ul class="tira-regalos" id="tira-regalos">
+    <li class="tarjeta destacada">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">El clásico de la casa</span>
+          <h3>AURA Dorada</h3>
+          <div class="datos mono"><span>70 min</span><span>1 persona</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye AURA Dorada">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>AURA Dorada</h3>
+          <p>Masaje con piedras calientes, reflexología en pies y aromaterapia. Cierra con infusiones, algo rico y sillón masajeador.</p>
+          <p class="mono">70 min · 1 persona</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher AURA Dorada" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher AURA Dorada para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="tarjeta">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">Relax</span>
+          <h3>Combo Super Relajante</h3>
+          <div class="datos mono"><span>90 min</span><span>1 persona</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye Combo Super Relajante">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>Combo Super Relajante</h3>
+          <p>Masaje de cuerpo completo, drenaje facial, pulido e hidratación del rostro. Con infusiones, algo rico y sillón masajeador.</p>
+          <p class="mono">90 min · 1 persona</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher Combo Super Relajante" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher Combo Super Relajante para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="tarjeta">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">Masaje</span>
+          <h3>Masaje a cuatro manos</h3>
+          <div class="datos mono"><span>60 min</span><span>1 persona</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye Masaje a cuatro manos">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>Masaje a cuatro manos</h3>
+          <p>Dos terapeutas trabajando a la vez, para soltar todo de una.</p>
+          <p class="mono">60 min · 1 persona</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher Masaje a cuatro manos" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher Masaje a cuatro manos para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="tarjeta">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">Para dos</span>
+          <h3>Día de amigos 2x1</h3>
+          <div class="datos mono"><span>70 min</span><span>2 personas</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye Día de amigos 2x1">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>Día de amigos 2x1</h3>
+          <p>Masaje de 50 minutos, reflexología de 20 minutos y aromaterapia, para compartir con alguien.</p>
+          <p class="mono">70 min · 2 personas</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher Día de amigos 2x1" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher Día de amigos 2x1 para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="tarjeta">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">Circuito</span>
+          <h3>Circuito Good Day</h3>
+          <div class="datos mono"><span>3 h</span><span>1 persona</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye Circuito Good Day">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>Circuito Good Day</h3>
+          <p>Limpieza y exfoliación facial, drenaje facial, máscara, pulido corporal, cápsula de ozono, masaje de pies a cabeza y cuidado de manos.</p>
+          <p class="mono">3 h · 1 persona</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher Circuito Good Day" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher Circuito Good Day para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="tarjeta">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">Circuito</span>
+          <h3>Circuito Full Detox</h3>
+          <div class="datos mono"><span>4 h</span><span>1 persona</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye Circuito Full Detox">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>Circuito Full Detox</h3>
+          <p>Cabina de ozono, masaje con piedras calientes, drenaje en piernas, reflexología y limpieza con punta de diamante. Con infusiones, algo rico y sillón masajeador.</p>
+          <p class="mono">4 h · 1 persona</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher Circuito Full Detox" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher Circuito Full Detox para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="tarjeta">
+      <div class="tarjeta-dentro">
+        <div class="cara frente">
+          <img class="logo-chico" src="img/logo-aura.webp" alt="" width="800" height="324" loading="lazy">
+          <span class="etiqueta mono">En grupo</span>
+          <h3>Full Body para 4</h3>
+          <div class="datos mono"><span>Cerca de 2 h</span><span>4 personas</span></div>
+          <button class="ver" type="button" data-girar aria-label="Ver qué incluye Full Body para 4">Ver qué incluye →</button>
+        </div>
+        <div class="cara dorso">
+          <h3>Full Body para 4</h3>
+          <p>Masaje con aceites esenciales, drenaje linfático corporal, aromaterapia, limpieza e hidratación facial.</p>
+          <p class="mono">Cerca de 2 h · 4 personas</p>
+          <div class="acciones-dorso">
+            <button class="btn btn-tinta" type="button" data-item="Voucher Full Body para 4" aria-pressed="false">Sumar a mi visita</button>
+            <a class="btn btn-linea" href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero consultar por el voucher Full Body para 4 para regalar." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="volver" type="button" data-girar>← Dar vuelta</button>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <p class="envolver nota-regalos"><span class="confirmar">A confirmar</span> Contenido y vigencia de cada voucher, tomados de su web actual.</p>
+</section>
+
+<section class="opiniones" id="opiniones" aria-labelledby="opiniones-titulo">
+  <div class="envolver opiniones-grilla">
+    <div class="aparecer">
+      <p class="mono" id="opiniones-titulo">Opiniones en Google</p>
+      <div class="nota-grande" role="img" aria-label="4,4 de 5">4,4</div>
+      <p class="mono">1.372 reseñas</p>
+      <div class="barra-estrellas" role="img" aria-label="928 reseñas de 5 estrellas, 235 de 4, 65 de 3, 53 de 2 y 91 de 1">
+        <span style="width:67.6%;background:#e9a65a"></span>
+        <span style="width:17.1%;background:#c57f34;transition-delay:.15s"></span>
+        <span style="width:4.7%;background:#8f6a45;transition-delay:.3s"></span>
+        <span style="width:3.9%;background:#6b5442;transition-delay:.45s"></span>
+        <span style="width:6.7%;background:#a9c7b8;transition-delay:.6s"></span>
+      </div>
+      <ul class="leyenda">
+        <li><i style="background:#e9a65a"></i>5★ 928</li>
+        <li><i style="background:#c57f34"></i>4★ 235</li>
+        <li><i style="background:#8f6a45"></i>3★ 65</li>
+        <li><i style="background:#6b5442"></i>2★ 53</li>
+        <li><i style="background:#a9c7b8"></i>1★ 91</li>
+      </ul>
+      <a class="ver-google" href="https://www.google.com/maps/search/?api=1&amp;query=Aura%20Est%C3%A9tica%20C%26L%20Malabia%20429" target="_blank" rel="noopener">Ver todas en Google ↗</a>
+    </div>
+    <figure class="cita aparecer">
+      <blockquote id="cita-texto" aria-live="polite">Hermosa experiencia en Aura. Las chicas súper cálidas y atentas, el masaje maravilloso y el ambiente ideal para relajarse y sentirse en paz. Terminar en un sillón masajeador comodísimo, disfrutando de un cafecito, fue el broche perfecto. Un espacio para desconectar del afuera y regalarse un ratito de bienestar. ¡Sin dudas, para volver! 🤍</blockquote>
+      <figcaption><span id="cita-autora">Emilia</span> · opinión de Google, 5 estrellas</figcaption>
+      <div class="quienes" role="group" aria-label="Elegí una opinión">
+        <button class="quien" type="button" data-cita="0" aria-pressed="true">Emilia</button>
+        <button class="quien" type="button" data-cita="1" aria-pressed="false">Melina</button>
+        <button class="quien" type="button" data-cita="2" aria-pressed="false">Solange</button>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="lugar" id="lugar" aria-labelledby="lugar-titulo">
+  <div class="envolver lugar-cabeza aparecer">
+    <div>
+      <p class="mono">El lugar</p>
+      <h2 id="lugar-titulo">Faroles, damasco y velas</h2>
+    </div>
+    <p>Fotos del perfil de Aura en Google Maps, varias subidas por clientas. Tocá una ventana para verla grande.</p>
+  </div>
+  <ul class="ventanas envolver" id="ventanas">
+    <li><button type="button" data-ver="0" data-full="img/sala-luces.webp" data-w="996" data-h="1205"><img src="img/sala-luces-sm.webp" width="560" height="677" alt="Sala de espera con lámparas colgantes y mueble con velas" loading="lazy"><span class="pie"><span>01</span><span>La sala</span></span></button></li>
+    <li><button type="button" data-ver="1" data-full="img/farol.webp" data-w="996" data-h="1205"><img src="img/farol-sm.webp" width="560" height="677" alt="Farol encendido sobre un mueble con papel damasco verde" loading="lazy"><span class="pie"><span>02</span><span>El farol</span></span></button></li>
+    <li><button type="button" data-ver="2" data-full="img/recepcion.webp" data-w="1002" data-h="1199"><img src="img/recepcion-sm.webp" width="560" height="670" alt="Recepción con mueble de madera, velas y televisor" loading="lazy"><span class="pie"><span>03</span><span>La recepción</span></span></button></li>
+    <li><button type="button" data-ver="3" data-full="img/infusion.webp" data-w="996" data-h="1205"><img src="img/infusion-sm.webp" width="560" height="677" alt="Infusión servida en bandeja frente al mueble con velas" loading="lazy"><span class="pie"><span>04</span><span>La infusión</span></span></button></li>
+    <li><button type="button" data-ver="4" data-full="img/rincon-columnas.webp" data-w="1203" data-h="998"><img src="img/rincon-columnas-sm.webp" width="560" height="464" alt="Rincón con sillón de cuero, columnas blancas y farol" loading="lazy"><span class="pie"><span>05</span><span>El rincón</span></span></button></li>
+  </ul>
+</section>
+
+<section class="visitanos" id="visitanos" aria-labelledby="visitanos-titulo">
+  <div class="envolver visitanos-grilla">
+    <div class="aparecer">
+      <p class="mono">Visitanos</p>
+      <h2 id="visitanos-titulo">Malabia 429, 2° piso</h2>
+      <p class="estado-grande estado" data-estado><span class="punto"></span><span data-estado-texto>Martes a sábado de 10:30 a 21 h</span></p>
+      <table class="horario">
+        <caption class="mono">Horarios según Google <span class="confirmar">A confirmar</span></caption>
+        <tbody>
+          <tr data-dia="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+          <tr data-dia="2"><th scope="row">Martes</th><td>10:30 a 21:00</td></tr>
+          <tr data-dia="3"><th scope="row">Miércoles</th><td>10:30 a 21:00</td></tr>
+          <tr data-dia="4"><th scope="row">Jueves</th><td>10:30 a 21:00</td></tr>
+          <tr data-dia="5"><th scope="row">Viernes</th><td>10:30 a 21:00</td></tr>
+          <tr data-dia="6"><th scope="row">Sábado</th><td>10:30 a 21:00</td></tr>
+          <tr data-dia="0"><th scope="row">Domingo</th><td>Cerrado</td></tr>
+        </tbody>
+      </table>
+      <ul class="datos-contacto">
+        <li><span class="mono">Dirección</span><span>Malabia 429, 2° piso, Villa Crespo, CABA. Cerca de la estación Malabia de la línea B.</span></li>
+        <li><span class="mono">WhatsApp</span><a href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero hacer una consulta." target="_blank" rel="noopener">11 3453-6327</a></li>
+        <li><span class="mono">Mail</span><a href="mailto:malabiaspacl@gmail.com">malabiaspacl@gmail.com</a></li>
+        <li><span class="mono">Instagram</span><a href="https://www.instagram.com/esteticaaura27/" target="_blank" rel="noopener">@esteticaaura27</a></li>
+      </ul>
+    </div>
+    <div class="mapa aparecer">
+      <iframe title="Mapa de Aura Estética en Malabia 429, Villa Crespo" src="https://www.google.com/maps?q=Malabia%20429%2C%20Villa%20Crespo%2C%20CABA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie-pagina">
+  <div class="envolver">
+    <div>
+      <img src="img/logo-aura.webp" alt="Aura Estética" width="800" height="324" loading="lazy">
+      <p>Spa y estética en Villa Crespo.</p>
+    </div>
+    <div>
+      <p class="mono">Visitanos</p>
+      <p>Malabia 429, 2° piso<br>Villa Crespo, CABA</p>
+    </div>
+    <div>
+      <p class="mono">Escribinos</p>
+      <p><a href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero hacer una consulta." target="_blank" rel="noopener">WhatsApp 11 3453-6327</a><br><a href="https://www.instagram.com/esteticaaura27/" target="_blank" rel="noopener">Instagram @esteticaaura27</a></p>
+    </div>
+    <p class="aclaracion">Demo de muestra, no es el sitio oficial de Aura Estética. Reseñas copiadas de Google, con el nombre de pila de quien la escribió.</p>
+  </div>
+</footer>
+
+<button class="pastilla" type="button" id="pastilla" data-abrir-visita>Tu visita <span class="contador" data-contador>0</span></button>
+
+<nav class="barra-movil" aria-label="Accesos rápidos">
+  <a href="tel:+5491134536327">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Llamar</a>
+  <button class="central" type="button" data-abrir-visita>Tu visita <span class="contador" data-contador>0</span></button>
+  <a href="https://wa.me/5491134536327" data-msg="Hola Aura, quiero hacer una consulta." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<dialog class="panel" id="visita" aria-labelledby="visita-titulo">
+  <div class="panel-dentro">
+    <div class="panel-cabeza">
+      <h2 id="visita-titulo">Tu visita</h2>
+      <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <ul class="elegidos" id="elegidos"></ul>
+    <p class="vacio" id="vacio">Todavía no sumaste nada. Podés mandarla igual y pedir que te asesoren.</p>
+    <form class="formulario" id="formulario" novalidate>
+      <label>Tu nombre
+        <input type="text" name="nombre" autocomplete="given-name" required>
+      </label>
+      <label>Día que te queda bien
+        <input type="date" name="dia">
+        <span class="ayuda">De martes a sábado, según Google. Aura te confirma.</span>
+      </label>
+      <label>Horario
+        <select name="horario">
+          <option>Cualquier horario</option>
+          <option>Mañana</option>
+          <option>Tarde</option>
+          <option>Después de las 18</option>
+        </select>
+      </label>
+      <label class="tilde"><input type="checkbox" name="regalo" id="regalo"> Es para regalar</label>
+      <label id="para-quien" hidden>¿Para quién es? <span class="ayuda">(opcional)</span>
+        <input type="text" name="quien">
+      </label>
+      <button class="btn" type="submit">Mandar por WhatsApp</button>
+      <p class="respaldo" id="respaldo" hidden>Si no se abrió WhatsApp, <a id="respaldo-link" href="https://wa.me/5491134536327" target="_blank" rel="noopener">tocá acá para mandar el mensaje</a>.</p>
+    </form>
+  </div>
+</dialog>
+
+<dialog class="visor" id="visor" aria-label="Foto ampliada">
+  <img id="visor-img" src="img/sala-luces.webp" alt="" width="996" height="1205">
+  <div class="visor-barra">
+    <p id="visor-pie"></p>
+    <div class="visor-botones">
+      <button class="flecha" type="button" data-paso-visor="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button class="flecha" type="button" data-paso-visor="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      <button class="flecha" type="button" data-cerrar-visor aria-label="Cerrar foto">×</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const WA = '5491134536327';
+  const waLink = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // links de WhatsApp con mensaje precargado
+  document.querySelectorAll('[data-msg]').forEach(a => { a.href = waLink(a.dataset.msg); });
+
+  // encabezado sólido al bajar
+  const cab = document.getElementById('cabecera');
+  const alBajar = () => cab.classList.toggle('solida', scrollY > 40);
+  addEventListener('scroll', alBajar, { passive: true }); alBajar();
+
+  // título que se enciende letra por letra
+  const h1 = document.getElementById('titulo');
+  if (!quieto) {
+    const texto = h1.textContent;
+    h1.setAttribute('aria-label', texto);
+    h1.textContent = '';
+    let i = 0;
+    texto.split(' ').forEach((palabra, k, todas) => {
+      // cada palabra va en un bloque que no se parte, para que no corte "cambio" en dos renglones
+      const p = document.createElement('span');
+      p.style.cssText = 'display:inline-block;white-space:nowrap';
+      p.setAttribute('aria-hidden', 'true');
+      [...palabra].forEach((c) => {
+        const s = document.createElement('span');
+        s.className = 'letra';
+        s.textContent = c;
+        s.style.animationDelay = (0.25 + i++ * 0.045) + 's';
+        p.appendChild(s);
+      });
+      h1.appendChild(p);
+      if (k < todas.length - 1) { h1.appendChild(document.createTextNode(' ')); i++; }
+    });
+  }
+
+  // chispas de luz que suben del farol (canvas liviano)
+  const lienzo = document.getElementById('motas');
+  if (!quieto && lienzo.getContext) {
+    const cx = lienzo.getContext('2d');
+    let ancho = 0, alto = 0, visible = true;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const medir = () => { const r = lienzo.getBoundingClientRect(); ancho = r.width; alto = r.height; lienzo.width = ancho * dpr; lienzo.height = alto * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    medir(); addEventListener('resize', medir);
+    const nueva = (inicio) => ({ x: ancho * (.2 + Math.random() * .6), y: inicio ? Math.random() * alto : alto * (.75 + Math.random() * .25), r: 1 + Math.random() * 3.2, v: .15 + Math.random() * .45, f: Math.random() * 6.28, a: .35 + Math.random() * .6 });
+    const motas = Array.from({ length: 34 }, () => nueva(true));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(lienzo);
+    const cuadro = t => {
+      if (visible) {
+        cx.clearRect(0, 0, ancho, alto);
+        motas.forEach((m, i) => {
+          m.y -= m.v; m.x += Math.sin(t / 900 + m.f) * .25;
+          if (m.y < -10) motas[i] = nueva(false);
+          const vida = Math.max(0, Math.min(1, m.y / (alto * .9)));
+          const brillo = m.a * vida * (.75 + Math.sin(t / 260 + m.f * 3) * .25);
+          const g = cx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4);
+          g.addColorStop(0, 'rgba(246,223,180,' + brillo + ')');
+          g.addColorStop(.35, 'rgba(233,166,90,' + brillo * .6 + ')');
+          g.addColorStop(1, 'rgba(233,166,90,0)');
+          cx.fillStyle = g; cx.beginPath(); cx.arc(m.x, m.y, m.r * 4, 0, 6.283); cx.fill();
+        });
+      }
+      requestAnimationFrame(cuadro);
+    };
+    requestAnimationFrame(cuadro);
+  }
+
+  // aparición al bajar
+  const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vista'); obs.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.aparecer').forEach(el => obs.observe(el));
+
+  // ritual: la foto fija cambia con cada paso
+  const fotos = document.querySelectorAll('.ritual-fotos img');
+  const pasos = document.querySelectorAll('.paso');
+  const obsPaso = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    pasos.forEach(p => p.classList.toggle('activo', p === e.target));
+    fotos.forEach((f, i) => f.classList.toggle('activa', i === +e.target.dataset.foto));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  pasos.forEach(p => obsPaso.observe(p));
+
+  // horario y estado en vivo (hora de Buenos Aires)
+  const ahoraBA = () => {
+    const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const g = t => p.find(x => x.type === t).value;
+    const dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return { dia: dias[g('weekday')], min: +g('hour') * 60 + +g('minute') };
+  };
+  const abre = 10 * 60 + 30, cierra = 21 * 60, abiertoDia = d => d >= 2 && d <= 6;
+  const nombres = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const pintarEstado = () => {
+    const { dia, min } = ahoraBA();
+    let abierto = false, texto;
+    if (abiertoDia(dia) && min >= abre && min < cierra) { abierto = true; texto = 'Abierto ahora · cierra a las 21 h'; }
+    else if (abiertoDia(dia) && min < abre) texto = 'Cerrado ahora · abre hoy a las 10:30';
+    else { let d = (dia + 1) % 7; while (!abiertoDia(d)) d = (d + 1) % 7; texto = 'Cerrado ahora · abre el ' + nombres[d] + ' a las 10:30'; }
+    document.querySelectorAll('[data-estado]').forEach(el => {
+      el.classList.toggle('abierto', abierto);
+      el.querySelector('[data-estado-texto]').textContent = texto;
+    });
+    document.querySelectorAll('.horario tr').forEach(tr => tr.classList.toggle('hoy', +tr.dataset.dia === dia));
+  };
+  pintarEstado(); setInterval(pintarEstado, 60000);
+
+  // vouchers: dar vuelta la tarjeta
+  document.querySelectorAll('.tarjeta').forEach(t => {
+    const frente = t.querySelector('.frente'), dorso = t.querySelector('.dorso');
+    dorso.inert = true;
+    t.querySelectorAll('[data-girar]').forEach(b => b.addEventListener('click', () => {
+      const girada = t.classList.toggle('girada');
+      frente.inert = girada; dorso.inert = !girada;
+      (girada ? dorso.querySelector('button') : frente.querySelector('.ver')).focus({ preventScroll: true });
+    }));
+  });
+  const tira = document.getElementById('tira-regalos');
+  document.querySelectorAll('[data-correr]').forEach(b => b.addEventListener('click', () => {
+    tira.scrollBy({ left: +b.dataset.correr * Math.min(350, tira.clientWidth * .8), behavior: quieto ? 'auto' : 'smooth' });
+  }));
+
+  // opiniones
+  const citas = [
+    ['Emilia', 'Hermosa experiencia en Aura. Las chicas súper cálidas y atentas, el masaje maravilloso y el ambiente ideal para relajarse y sentirse en paz. Terminar en un sillón masajeador comodísimo, disfrutando de un cafecito, fue el broche perfecto. Un espacio para desconectar del afuera y regalarse un ratito de bienestar. ¡Sin dudas, para volver! 🤍'],
+    ['Melina', 'Excelente atención y servicio! La experiencia de 10, te ofrecen bata y calzado, locker para guardar tus cosas, el masaje espectacular, el ambiente super tranquilo para relajarse y del sillón masajeador no te queres ir. Recomiendo 100% la experiencia. Gracias!'],
+    ['Solange', '¡Las chicas de Aura son increíbles! Siempre atentas, con la mejor onda y dispuestas a asesorarte y mimarte. Realmente son mágicas! ✨ ¡Hasta miman a mi hija! Más no se puede pedir. ¡Las adoro!…']
+  ];
+  const bq = document.getElementById('cita-texto'), autora = document.getElementById('cita-autora');
+  document.querySelectorAll('[data-cita]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-cita]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const [n, t] = citas[+b.dataset.cita];
+    bq.classList.add('saliendo');
+    setTimeout(() => { bq.textContent = t; autora.textContent = n; bq.classList.remove('saliendo'); }, quieto ? 0 : 300);
+  }));
+
+  // galería con <dialog>
+  const visor = document.getElementById('visor'), vImg = document.getElementById('visor-img'), vPie = document.getElementById('visor-pie');
+  const fotosRollo = [...document.querySelectorAll('#ventanas button')];
+  let actual = 0;
+  const mostrar = i => {
+    actual = (i + fotosRollo.length) % fotosRollo.length;
+    const b = fotosRollo[actual], f = b.querySelector('img');
+    vImg.src = b.dataset.full; vImg.alt = f.alt;
+    vImg.width = b.dataset.w; vImg.height = b.dataset.h;
+    vPie.textContent = String(actual + 1).padStart(2, '0') + ' / ' + String(fotosRollo.length).padStart(2, '0') + ' · ' + f.alt;
+  };
+  document.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', () => { mostrar(+b.dataset.ver); visor.showModal(); }));
+  document.querySelectorAll('[data-paso-visor]').forEach(b => b.addEventListener('click', () => mostrar(actual + +b.dataset.pasoVisor)));
+  document.querySelector('[data-cerrar-visor]').addEventListener('click', () => visor.close());
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mostrar(actual + 1); if (e.key === 'ArrowLeft') mostrar(actual - 1); });
+
+  // tu visita: sumar varios tratamientos y vouchers
+  const elegidos = new Set();
+  const lista = document.getElementById('elegidos'), vacio = document.getElementById('vacio');
+  const pastilla = document.getElementById('pastilla');
+  const pintarVisita = (latir) => {
+    document.querySelectorAll('[data-contador]').forEach(c => {
+      c.textContent = elegidos.size;
+      if (latir) { c.classList.remove('latido'); void c.offsetWidth; c.classList.add('latido'); }
+    });
+    document.querySelectorAll('[data-item]').forEach(b => {
+      const esta = elegidos.has(b.dataset.item);
+      b.setAttribute('aria-pressed', esta);
+      if (b.classList.contains('btn-tinta')) b.textContent = esta ? 'En tu visita ✓' : 'Sumar a mi visita';
+      else b.innerHTML = '<span class="signo" aria-hidden="true">+</span> ' + (esta ? 'Sumado' : 'Sumar');
+    });
+    pastilla.classList.toggle('visible', elegidos.size > 0);
+    lista.innerHTML = '';
+    elegidos.forEach(n => {
+      const li = document.createElement('li');
+      const s = document.createElement('span'); s.textContent = n;
+      const q = document.createElement('button'); q.type = 'button'; q.textContent = 'Quitar'; q.setAttribute('aria-label', 'Quitar ' + n);
+      q.addEventListener('click', () => { elegidos.delete(n); pintarVisita(true); });
+      li.append(s, q); lista.appendChild(li);
+    });
+    vacio.hidden = elegidos.size > 0;
+  };
+  document.querySelectorAll('[data-item]').forEach(b => b.addEventListener('click', () => {
+    const n = b.dataset.item;
+    elegidos.has(n) ? elegidos.delete(n) : elegidos.add(n);
+    pintarVisita(true);
+  }));
+
+  const panel = document.getElementById('visita');
+  document.querySelectorAll('[data-abrir-visita]').forEach(b => b.addEventListener('click', () => panel.showModal()));
+  panel.querySelector('[data-cerrar]').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', e => { if (e.target === panel) panel.close(); });
+
+  const form = document.getElementById('formulario');
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' }).format(new Date());
+  form.elements.dia.min = hoy;
+  const regalo = document.getElementById('regalo'), paraQuien = document.getElementById('para-quien');
+  regalo.addEventListener('change', () => { paraQuien.hidden = !regalo.checked; });
+
+  const armarMensaje = () => {
+    const f = form.elements;
+    let m = 'Hola Aura, soy ' + f.nombre.value.trim() + '.';
+    if (elegidos.size) m += ' Quiero pedir turno para:\n' + [...elegidos].map(n => '• ' + n).join('\n');
+    else m += ' Quiero pedir un turno y que me asesoren sobre qué tratamiento hacer.';
+    if (f.dia.value) {
+      const [a, me, d] = f.dia.value.split('-').map(Number);
+      const fecha = new Date(Date.UTC(a, me - 1, d, 12));
+      m += '\nDía: ' + new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(fecha);
+    }
+    m += '\nHorario: ' + f.horario.value;
+    if (regalo.checked) m += '\nEs para regalar' + (f.quien.value.trim() ? ' a ' + f.quien.value.trim() : '') + '.';
+    return m;
+  };
+  window.__armarMensaje = armarMensaje; window.__elegidos = elegidos;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = form.elements.nombre;
+    if (!nombre.value.trim()) { nombre.setCustomValidity('Contanos tu nombre'); nombre.reportValidity(); nombre.setCustomValidity(''); return; }
+    const url = waLink(armarMensaje());
+    document.getElementById('respaldo-link').href = url;
+    window.open(url, '_blank', 'noopener');
+    document.getElementById('respaldo').hidden = false;
+  });
+
+  pintarVisita(false);
+})();
+</script>
+</body>
+</html>
