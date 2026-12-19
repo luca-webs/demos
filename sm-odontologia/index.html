@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SM Odontología · Odontología integral en Barrio Norte (demo)</title>
+<meta name="description" content="Demo de muestra para SM Odontología: odontología integral y actualizada en Av. Córdoba 2077, Barrio Norte. Muelas de juicio, implantes, ortodoncia e Invisalign.">
+<meta name="theme-color" content="#13302b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/sonrisa-sillon.webp" imagesrcset="img/sonrisa-sillon-sm.webp 480w, img/sonrisa-sillon.webp 779w" imagesizes="(min-width: 900px) 40vw, 90vw">
+<style>
+/* ===== Dirección "Puerta 1": señalética de consultorio =====
+   Vidrio esmerilado + tinta pino + salvia del logo + el naranja del número de la puerta */
+:root{
+  --vidrio:#edf2ef;
+  --vidrio-2:#e2eae5;
+  --papel:#f8faf8;
+  --tinta:#13302b;
+  --tinta-2:#36504a;
+  --salvia:#7dbfa8;
+  --salvia-claro:#cfe8de;
+  --salvia-osc:#2b7468;
+  --senal:#d9481f;
+  --senal-claro:#fbe3da;
+  --girasol:#f2b33d;
+  --borde:rgb(19 48 43 / .14);
+  --radio:18px;
+  --sombra:0 1px 0 rgb(255 255 255/.7) inset, 0 18px 40px -24px rgb(19 48 43/.45);
+  --f-titulo:"Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-texto:"Atkinson Hyperlegible", system-ui, sans-serif;
+  --ancho:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--vidrio);
+  /* vidrio acanalado muy suave, como la puerta del consultorio */
+  background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.35) 0 2px,transparent 2px 14px);}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-titulo);font-stretch:112%;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+.envolver{width:min(100% - 2.5rem,var(--ancho));margin-inline:auto}
+.rotulo{font-family:var(--f-titulo);font-stretch:75%;font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia-osc);display:inline-flex;align-items:center;gap:.6rem}
+.rotulo::before{content:"";width:28px;height:2px;background:currentColor}
+.a-confirmar{display:inline-block;font-family:var(--f-titulo);font-stretch:75%;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--girasol);color:var(--tinta);border-radius:999px;padding:.15rem .6rem;vertical-align:middle;white-space:nowrap}
+.salto{position:absolute;left:-999px;top:0;background:var(--tinta);color:#fff;padding:.75rem 1rem;z-index:100}
+.salto:focus{left:1rem;top:1rem}
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--senal);outline-offset:3px}
+
+/* Botones */
+.btn{--bg:var(--tinta);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.85rem 1.4rem;border-radius:14px;border:2px solid var(--bg);background:var(--bg);color:var(--fg);font-family:var(--f-titulo);font-stretch:100%;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgb(19 48 43/.6)}
+.btn--senal{--bg:var(--senal)}
+.btn--borde{--bg:transparent;--fg:var(--tinta);border-color:var(--tinta)}
+.btn--borde:hover{background:var(--tinta);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Aviso demo */
+.aviso{background:var(--tinta);color:#fff;text-align:center;font-size:.85rem;padding:.45rem 1rem}
+.aviso strong{color:var(--girasol)}
+
+/* Encabezado */
+.cabecera{position:sticky;top:0;z-index:40;background:rgb(237 242 239/.82);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--borde)}
+.cabecera .envolver{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.logo svg{width:52px;height:38px}
+.logo span{font-family:var(--f-titulo);font-stretch:118%;font-weight:500;font-size:.66rem;letter-spacing:.22em;line-height:1.35;color:var(--salvia-osc);border-bottom:1.5px solid var(--salvia);padding-bottom:2px}
+.menu{display:none;gap:1.6rem;font-family:var(--f-titulo);font-stretch:90%;font-weight:600;font-size:.95rem}
+.menu a{text-decoration:none;padding:.4rem 0;background:linear-gradient(var(--senal),var(--senal)) 0 100%/0 2px no-repeat;transition:background-size .25s}
+.menu a:hover{background-size:100% 2px}
+.cabecera .btn{min-height:44px;padding:.55rem 1rem;font-size:.92rem}
+@media(min-width:960px){.menu{display:flex}}
+
+/* ===== Portada: la puerta del consultorio se abre ===== */
+.portada{padding:clamp(2rem,5vw,4.5rem) 0 2.5rem}
+.portada .envolver{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:900px){.portada .envolver{grid-template-columns:1.08fr .92fr;gap:4rem}}
+.portada-texto{display:grid;gap:1.4rem;justify-items:start}
+.piso{display:flex;align-items:center;gap:.9rem;font-family:var(--f-titulo);font-stretch:80%;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--tinta-2)}
+.numero-puerta{width:58px;height:58px;border-radius:50%;background:var(--senal);color:#fff;display:grid;place-items:center;font-family:var(--f-titulo);font-stretch:125%;font-weight:800;font-size:1.7rem;box-shadow:0 8px 18px -8px rgb(217 72 31/.7)}
+.portada h1{font-size:clamp(2.5rem,6.4vw,5.3rem);font-weight:800}
+.portada h1 em{font-style:normal;color:var(--salvia-osc);font-stretch:62%;font-weight:600;display:block}
+.bajada{font-size:clamp(1.1rem,1.6vw,1.25rem);max-width:34rem;color:var(--tinta-2)}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.sello-google{display:inline-flex;align-items:center;gap:.8rem;text-decoration:none;background:var(--papel);border:1px solid var(--borde);border-radius:999px;padding:.45rem 1rem .45rem .5rem;box-shadow:var(--sombra)}
+.sello-google b{font-family:var(--f-titulo);font-size:1.35rem;font-stretch:110%}
+.estrellas{color:var(--girasol);letter-spacing:1px}
+.sello-google small{color:var(--tinta-2);font-size:.85rem;display:block;line-height:1.2}
+.g-circ{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;border:1px solid var(--borde)}
+
+.puerta{position:relative;aspect-ratio:779/1000;max-width:470px;width:100%;justify-self:center;border-radius:28px 28px 8px 8px;overflow:hidden;background:var(--vidrio-2);box-shadow:0 40px 70px -40px rgb(19 48 43/.55);isolation:isolate}
+.puerta>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hoja{position:absolute;inset:0;z-index:2;background:
+  repeating-linear-gradient(90deg,rgb(255 255 255/.32) 0 3px,rgb(255 255 255/.08) 3px 11px),
+  linear-gradient(160deg,rgb(230 240 236/.78),rgb(207 232 222/.6));
+  backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);
+  border-right:6px solid rgb(255 255 255/.85);
+  transform:translateX(calc(-100% + 34px));
+  animation:abrir 1.5s cubic-bezier(.7,0,.2,1) .35s both}
+.hoja .numero-puerta{position:absolute;right:-31px;top:36%;width:56px;height:56px;font-size:1.55rem}
+.hoja::after{content:"";position:absolute;right:10px;top:52%;width:6px;height:64px;border-radius:4px;background:linear-gradient(#b9c6c1,#eef3f1)}
+@keyframes abrir{from{transform:translateX(0)}}
+.puerta figcaption{position:absolute;left:1rem;bottom:1rem;z-index:3;background:rgb(19 48 43/.78);color:#fff;font-size:.8rem;padding:.35rem .7rem;border-radius:8px;backdrop-filter:blur(6px)}
+
+/* Placa con datos */
+.placa{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));background:var(--tinta);color:#fff;border-radius:var(--radio);overflow:hidden}
+.placa div{padding:1.2rem 1.4rem;border-right:1px solid rgb(255 255 255/.12);border-bottom:1px solid rgb(255 255 255/.12)}
+.placa dt{font-family:var(--f-titulo);font-stretch:75%;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;color:var(--salvia)}
+.placa dd{margin:.25rem 0 0;font-size:1rem}
+.placa a{color:#fff}
+
+/* Secciones */
+section{scroll-margin-top:84px}
+.seccion{padding:clamp(4rem,9vw,7rem) 0}
+.cabeza{display:grid;gap:1rem;max-width:44rem;margin-bottom:clamp(2rem,4vw,3.25rem)}
+.cabeza h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800}
+.cabeza p{color:var(--tinta-2);font-size:1.1rem}
+
+/* ===== Muelas de juicio: recorrido con foto fija ===== */
+.muelas{background:var(--papel);border-block:1px solid var(--borde)}
+.recorrido{display:grid;gap:2rem}
+@media(min-width:900px){.recorrido{grid-template-columns:.95fr 1.05fr;gap:4rem;align-items:start}}
+.marco{position:relative;aspect-ratio:4/3.4;border-radius:var(--radio);overflow:hidden;background:var(--vidrio-2);box-shadow:var(--sombra)}
+@media(min-width:900px){.marco{position:sticky;top:110px}}
+.marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s ease}
+.marco img.activa{opacity:1;transform:none}
+.marco .pie{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.5rem 1.1rem .9rem;color:#fff;font-size:.85rem;background:linear-gradient(transparent,rgb(19 48 43/.85))}
+.marco .contador{position:absolute;top:1rem;left:1rem;z-index:2;display:flex;gap:.4rem}
+.marco .contador i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--f-titulo);font-weight:800;background:rgb(255 255 255/.75);color:var(--tinta);transition:background .3s,color .3s}
+.marco .contador i.activa{background:var(--senal);color:#fff}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:1.25rem}
+.paso{display:grid;grid-template-columns:auto 1fr;gap:1.1rem;padding:1.6rem;border-radius:var(--radio);border:1px solid var(--borde);background:var(--vidrio);transition:background .4s,border-color .4s,transform .4s}
+@media(min-width:900px){.paso{min-height:62vh;align-content:center}}
+.paso.activa{background:#fff;border-color:var(--salvia);transform:translateX(-4px)}
+.paso .n{width:52px;height:52px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;font-family:var(--f-titulo);font-stretch:125%;font-weight:800;font-size:1.3rem;transition:background .3s,color .3s,border-color .3s}
+.paso.activa .n{background:var(--senal);border-color:var(--senal);color:#fff}
+.paso h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:.5rem}
+.paso p{color:var(--tinta-2)}
+.paso .fuente{font-size:.85rem;margin-top:.7rem;color:var(--tinta-2)}
+.paso-foto{margin-top:1rem;border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media(min-width:900px){.paso-foto{display:none}}
+.datos-google{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem}
+.dato{border-top:3px solid var(--tinta);padding-top:1rem}
+.dato b{font-family:var(--f-titulo);font-stretch:125%;font-weight:800;font-size:clamp(2.4rem,4vw,3.2rem);line-height:1;display:block}
+.dato span{color:var(--tinta-2);font-size:.95rem}
+.miedo{margin-top:2.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.6rem 1.8rem;border-radius:var(--radio);background:var(--senal-claro);border:1px dashed var(--senal)}
+.miedo p{max-width:40rem}
+.miedo strong{font-family:var(--f-titulo);font-size:1.25rem;display:block;margin-bottom:.2rem}
+
+/* ===== Directorio de tratamientos (cartel del edificio) ===== */
+.directorio{background:var(--tinta);color:#fff;border-radius:28px;padding:clamp(1.25rem,3vw,2.5rem);box-shadow:0 40px 80px -50px rgb(19 48 43/.9);position:relative;overflow:hidden}
+.directorio::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgb(255 255 255/.025) 0 1px,transparent 1px 6px);pointer-events:none}
+.directorio-tope{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0 .4rem 1.1rem;border-bottom:2px solid rgb(255 255 255/.2);font-family:var(--f-titulo);font-stretch:75%;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;color:var(--salvia)}
+.fila{border-bottom:1px solid rgb(255 255 255/.14);position:relative}
+.fila summary{list-style:none;display:grid;grid-template-columns:3.2rem 1fr auto;align-items:center;gap:1rem;padding:1.15rem .4rem;cursor:pointer}
+.fila summary::-webkit-details-marker{display:none}
+.fila .num{font-family:var(--f-titulo);font-stretch:125%;font-weight:800;color:var(--salvia);font-size:1.05rem}
+.fila .nombre{font-family:var(--f-titulo);font-stretch:108%;font-weight:700;font-size:clamp(1.25rem,2.6vw,1.9rem);letter-spacing:-.01em}
+.fila .corto{display:block;font-family:var(--f-texto);font-weight:400;font-size:.95rem;color:rgb(255 255 255/.7);letter-spacing:0;margin-top:.15rem}
+.fila .flecha{width:40px;height:40px;border-radius:50%;border:1.5px solid rgb(255 255 255/.4);display:grid;place-items:center;transition:transform .3s,background .3s,border-color .3s}
+.fila[open] .flecha{transform:rotate(45deg);background:var(--senal);border-color:var(--senal)}
+.fila summary:hover .nombre{color:var(--salvia-claro)}
+.fila-cuerpo{display:grid;gap:1.4rem;padding:0 .4rem 1.6rem 4.6rem}
+@media(min-width:760px){.fila-cuerpo.con-foto{grid-template-columns:1fr 220px}}
+@media(max-width:600px){.fila-cuerpo{padding-left:.4rem}}
+.fila-cuerpo p{color:rgb(255 255 255/.86)}
+.fila-cuerpo img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.fila-cuerpo ul{margin:.8rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}
+.fila-cuerpo li{border:1px solid rgb(255 255 255/.3);border-radius:999px;padding:.25rem .8rem;font-size:.9rem}
+.fila-cuerpo .btn{--bg:#fff;--fg:var(--tinta);margin-top:1rem;min-height:46px}
+.fila-cuerpo .btn:hover{--bg:var(--salvia-claro)}
+.directorio-pie{padding:1.2rem .4rem 0;font-size:.9rem;color:rgb(255 255 255/.7)}
+
+/* ===== Opiniones con filtros por tema ===== */
+.temas{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem}
+.tema{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:1.5px solid var(--tinta);background:transparent;font:600 .95rem var(--f-titulo);font-stretch:95%;color:var(--tinta);cursor:pointer;transition:background .2s,color .2s}
+.tema[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.tema:hover{background:var(--vidrio-2)}
+.tema[aria-pressed="true"]:hover{background:var(--tinta)}
+.opiniones{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.opinion{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);padding:1.5rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--sombra);transition:opacity .3s,transform .3s}
+.opinion[hidden]{display:none}
+.opinion blockquote{margin:0;font-size:1.05rem}
+.opinion blockquote::before{content:"“";display:block;font:800 3rem/0.7 var(--f-titulo);color:var(--senal);margin-bottom:.4rem}
+.opinion footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.88rem;color:var(--tinta-2)}
+.opinion footer b{color:var(--tinta)}
+.etiqueta-g{font-family:var(--f-titulo);font-stretch:75%;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;background:var(--vidrio-2);border-radius:6px;padding:.2rem .5rem}
+.ver-google{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+
+/* ===== El consultorio: pasillo de fotos ===== */
+.consultorio{background:var(--papel);border-block:1px solid var(--borde)}
+.pasillo{display:grid;gap:1rem}
+@media(min-width:800px){.pasillo{grid-template-columns:1.5fr 1fr 1fr;grid-auto-rows:minmax(0,1fr)}}
+.foto-btn{all:unset;cursor:zoom-in;display:block;position:relative;border-radius:var(--radio);overflow:hidden;background:var(--vidrio-2)}
+.foto-btn img{width:100%;height:100%;aspect-ratio:4/3.3;object-fit:cover;transition:transform .6s ease}
+@media(min-width:800px){.foto-btn img{aspect-ratio:auto;min-height:380px}}
+.foto-btn:hover img{transform:scale(1.04)}
+.foto-btn:focus-visible{outline:3px solid var(--senal);outline-offset:3px}
+.cartelito{position:absolute;left:1rem;top:1rem;background:#fff;color:var(--tinta);border-radius:8px;padding:.35rem .7rem;font:700 .78rem var(--f-titulo);font-stretch:80%;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 6px 14px -8px rgb(0 0 0/.5)}
+.credito{position:absolute;right:.8rem;bottom:.8rem;background:rgb(19 48 43/.75);color:#fff;font-size:.75rem;padding:.2rem .5rem;border-radius:6px}
+.texto-consultorio{margin-top:2rem;display:grid;gap:1rem;max-width:46rem;color:var(--tinta-2)}
+dialog#ampliada{border:0;padding:0;background:none;max-width:94vw;max-height:92vh;overflow:visible}
+dialog#ampliada img{max-width:94vw;max-height:86vh;border-radius:14px}
+dialog#ampliada p{color:#fff;text-align:center;margin-top:.6rem;font-size:.95rem}
+dialog#ampliada::backdrop{background:rgb(10 26 23/.86);backdrop-filter:blur(4px)}
+.cerrar{position:absolute;top:-.9rem;right:-.9rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--senal);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+dialog#ampliada[open]{animation:entra .25s ease}
+@keyframes entra{from{opacity:0;transform:scale(.96)}}
+
+/* ===== Equipo (a completar) ===== */
+.equipo{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.miembro{border-radius:var(--radio);border:1.5px dashed rgb(19 48 43/.35);padding:1rem;display:grid;gap:.8rem;background:rgb(255 255 255/.4)}
+.miembro .vidrio-foto{aspect-ratio:4/5;border-radius:14px 14px 6px 6px;display:grid;place-items:center;text-align:center;color:var(--tinta-2);font-size:.9rem;background:repeating-linear-gradient(90deg,rgb(255 255 255/.5) 0 3px,transparent 3px 11px),linear-gradient(160deg,var(--salvia-claro),var(--vidrio-2))}
+.miembro h3{font-size:1.2rem}
+.miembro p{color:var(--tinta-2);font-size:.95rem}
+
+/* ===== Preguntas ===== */
+.preguntas{display:grid;gap:.75rem;max-width:52rem}
+.preguntas details{background:var(--papel);border:1px solid var(--borde);border-radius:14px}
+.preguntas summary{list-style:none;cursor:pointer;padding:1.1rem 3.6rem 1.1rem 1.3rem;position:relative;font:700 1.12rem var(--f-titulo);font-stretch:100%}
+.preguntas summary::-webkit-details-marker{display:none}
+.preguntas summary::after{content:"+";position:absolute;right:1.1rem;top:50%;translate:0 -50%;width:30px;height:30px;border-radius:50%;background:var(--vidrio-2);display:grid;place-items:center;font-size:1.2rem;transition:rotate .3s}
+.preguntas details[open] summary::after{rotate:45deg;background:var(--senal);color:#fff}
+.preguntas details p{padding:0 1.3rem 1.2rem;color:var(--tinta-2)}
+
+/* ===== Turno + "Cómo venís" ===== */
+.turno{background:var(--tinta);color:#fff;position:relative;overflow:hidden}
+.turno::before{content:"1";position:absolute;right:-4vw;top:-6vw;font:800 clamp(16rem,40vw,34rem)/1 var(--f-titulo);font-stretch:125%;color:rgb(255 255 255/.04);pointer-events:none}
+.turno .cabeza p{color:rgb(255 255 255/.78)}
+.turno .rotulo{color:var(--salvia)}
+.formulario{display:grid;gap:1.4rem;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16);border-radius:24px;padding:clamp(1.25rem,3vw,2.25rem);position:relative}
+@media(min-width:900px){.formulario{grid-template-columns:1fr 1fr;column-gap:2rem}}
+.campo{display:grid;gap:.45rem}
+.campo.ancho{grid-column:1/-1}
+.campo label,.campo legend{font:700 .95rem var(--f-titulo);font-stretch:95%}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.campo input[type=text],.campo select{min-height:52px;padding:.7rem 1rem;border-radius:12px;border:1.5px solid rgb(255 255 255/.3);background:rgb(255 255 255/.95);color:var(--tinta);font:inherit;font-size:1rem}
+.campo input:focus,.campo select:focus{outline:3px solid var(--girasol);outline-offset:1px}
+.opciones{display:flex;flex-wrap:wrap;gap:.5rem}
+.opcion input{position:absolute;opacity:0;pointer-events:none}
+.opcion span{display:inline-flex;align-items:center;min-height:46px;padding:.5rem 1rem;border-radius:12px;border:1.5px solid rgb(255 255 255/.35);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.opcion input:checked+span{background:#fff;color:var(--tinta);border-color:#fff}
+.opcion input:focus-visible+span{outline:3px solid var(--girasol);outline-offset:2px}
+.ayuda{font-size:.88rem;color:rgb(255 255 255/.68)}
+/* Cómo venís: la mejora nueva */
+.como-venis{grid-column:1/-1;background:#fff;color:var(--tinta);border-radius:18px;padding:1.4rem;display:grid;gap:1.1rem}
+.como-venis legend{font:800 1.3rem var(--f-titulo);font-stretch:105%;margin-bottom:.3rem}
+.como-venis .ayuda{color:var(--tinta-2)}
+.nervios{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;position:relative}
+.nervio input{position:absolute;opacity:0;pointer-events:none}
+.nervio span{display:grid;gap:.45rem;justify-items:center;text-align:center;padding:.9rem .4rem;border-radius:14px;border:1.5px solid var(--borde);cursor:pointer;font:700 .92rem var(--f-titulo);font-stretch:90%;line-height:1.2;transition:border-color .2s,background .2s}
+.nervio span::before{content:"";width:100%;max-width:90px;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--c) var(--p),var(--vidrio-2) var(--p))}
+.nervio:nth-child(1) span{--c:var(--salvia);--p:33%}
+.nervio:nth-child(2) span{--c:var(--girasol);--p:66%}
+.nervio:nth-child(3) span{--c:var(--senal);--p:100%}
+.nervio input:checked+span{border-color:var(--tinta);background:var(--vidrio)}
+.nervio input:focus-visible+span{outline:3px solid var(--senal);outline-offset:2px}
+.marcas{display:grid;gap:.5rem}
+@media(min-width:700px){.marcas{grid-template-columns:1fr 1fr}}
+.marca{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .9rem;border-radius:12px;background:var(--vidrio);cursor:pointer;min-height:46px}
+.marca input{width:22px;height:22px;accent-color:var(--senal);flex:none;margin-top:.1rem}
+.respuesta-nervios{font-size:.95rem;color:var(--tinta-2);min-height:1.5em}
+.enviar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.enviar .btn{--bg:var(--senal);min-height:56px;font-size:1.05rem}
+.error{color:var(--girasol);font-size:.92rem;min-height:1.3em}
+
+/* ===== Cómo llegar ===== */
+.llegar{display:grid;gap:1.5rem}
+@media(min-width:900px){.llegar{grid-template-columns:.9fr 1.1fr;align-items:stretch}}
+.llegar-datos{background:var(--papel);border:1px solid var(--borde);border-radius:var(--radio);padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1.3rem;align-content:start}
+.llegar-datos h3{font-size:1.05rem;font-stretch:90%;text-transform:uppercase;letter-spacing:.12em;color:var(--salvia-osc)}
+.horario{width:100%;border-collapse:collapse;font-size:1rem}
+.horario td{padding:.45rem 0;border-bottom:1px solid var(--borde)}
+.horario td:last-child{text-align:right;font-weight:700}
+.mapa{border-radius:var(--radio);overflow:hidden;min-height:360px;border:1px solid var(--borde);background:var(--vidrio-2)}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+
+/* Pie */
+.pie-sitio{background:#0c211d;color:rgb(255 255 255/.8);padding:3.5rem 0 7rem;font-size:.95rem}
+.pie-sitio .envolver{display:grid;gap:2rem}
+@media(min-width:800px){.pie-sitio .envolver{grid-template-columns:1.2fr 1fr 1fr}}
+.pie-sitio h3{font-size:.85rem;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase;color:var(--salvia);margin-bottom:.7rem}
+.pie-sitio a{color:#fff}
+.pie-sitio .logo span{color:var(--salvia-claro)}
+.legal{grid-column:1/-1;border-top:1px solid rgb(255 255 255/.14);padding-top:1.5rem;font-size:.85rem;color:rgb(255 255 255/.6)}
+@media(min-width:960px){.pie-sitio{padding-bottom:3.5rem}}
+
+/* Accesos fijos */
+.barra-celu{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom));background:rgb(237 242 239/.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--borde)}
+.barra-celu .btn{min-height:50px;font-size:.95rem;padding:.6rem}
+.wa-flotante{display:none}
+@media(min-width:960px){
+  .barra-celu{display:none}
+  .wa-flotante{display:grid;place-items:center;position:fixed;right:1.5rem;bottom:1.5rem;z-index:50;width:62px;height:62px;border-radius:50%;background:#1f9e57;color:#fff;box-shadow:0 14px 30px -10px rgb(0 0 0/.45);transition:transform .2s}
+  .wa-flotante:hover{transform:scale(1.07)}
+  .wa-flotante svg{width:30px;height:30px}
+}
+
+/* Aparición suave */
+.aparece{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.aparece.visto{opacity:1;transform:none}
+.sin-js .aparece{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hoja{transform:translateX(calc(-100% + 34px))}
+  .aparece{opacity:1;transform:none}
+  .marco img{transform:none}
+}
+</style>
+</head>
+<body class="sin-js">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<p class="aviso"><strong>Demo de muestra, no es el sitio oficial</strong> de SM Odontología. Textos marcados "a confirmar" son borradores.</p>
+
+<header class="cabecera">
+  <div class="envolver">
+    <a class="logo" href="#inicio" aria-label="SM Odontología, ir al inicio">
+      <svg viewBox="0 0 104 76" aria-hidden="true"><defs><linearGradient id="gsm" x1="0" x2="1"><stop offset="0" stop-color="#86c8ac"/><stop offset=".55" stop-color="#7cbda9"/><stop offset="1" stop-color="#4fa9a0"/></linearGradient></defs><text x="0" y="62" font-family="Archivo, Arial, sans-serif" font-weight="600" font-size="76" letter-spacing="-4" fill="url(#gsm)">sm</text></svg>
+      <span>ODONTOLOGÍA<br>INTEGRAL</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#muelas">Muelas de juicio</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#consultorio">Consultorio</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="btn btn--senal" href="#turno">Pedí tu turno</a>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- PORTADA -->
+<section class="portada" id="inicio" aria-labelledby="titulo">
+  <div class="envolver">
+    <div class="portada-texto">
+      <p class="piso"><span class="numero-puerta" aria-hidden="true">1</span> Av. Córdoba 2077 · 1° A · Barrio Norte</p>
+      <h1 id="titulo">Donde la sonrisa habla por sí sola <em>Odontología integral y actualizada</em></h1>
+      <p class="bajada">Cirugía de muelas de juicio, implantes, ortodoncia e Invisalign en un mismo consultorio. Te explicamos cada paso antes de empezar.</p>
+      <div class="acciones">
+        <a class="btn btn--senal" href="#turno">Pedí tu turno</a>
+        <a class="btn btn--borde" data-wa href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>
+          Escribinos
+        </a>
+      </div>
+      <a class="sello-google" href="https://www.google.com/maps/place/SM+Odontolog%C3%ADa/@-34.5995178,-58.396884,17z/data=!3m1!4b1!4m6!3m5!1s0x95bccb55cfc12fef:0x3cb4a49deef0ef1c!8m2!3d-34.5995178!4d-58.396884!16s%2Fg%2F11kdcs0jkw" target="_blank" rel="noopener">
+        <span class="g-circ" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1c4.2-3.9 6.5-9.6 6.5-16.1Z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.5-3.8-12.2-9H4.5v5.7A22 22 0 0 0 24 46Z"/><path fill="#FBBC05" d="M11.8 28.3a13 13 0 0 1 0-8.6V14H4.5a22 22 0 0 0 0 20l7.3-5.7Z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.5 14l7.3 5.7c1.7-5.2 6.5-9 12.2-9Z"/></svg></span>
+        <span><b>4,9</b> <span class="estrellas" aria-hidden="true">★★★★★</span><small>238 opiniones en Google</small></span>
+      </a>
+    </div>
+
+    <figure class="puerta">
+      <img src="img/sonrisa-sillon.webp" srcset="img/sonrisa-sillon-sm.webp 480w, img/sonrisa-sillon.webp 779w" sizes="(min-width: 900px) 40vw, 90vw" width="779" height="1167" fetchpriority="high" alt="Paciente sonriendo en el sillón del consultorio, atendido por el equipo de SM Odontología">
+      <div class="hoja" aria-hidden="true"><span class="numero-puerta">1</span></div>
+      <figcaption>Foto de su web</figcaption>
+    </figure>
+  </div>
+
+  <div class="envolver">
+    <dl class="placa">
+      <div><dt>Dirección</dt><dd>Av. Córdoba 2077, 1° A, CABA</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a viernes, 9 a 18 h <span class="a-confirmar">a confirmar</span></dd></div>
+      <div><dt>Acceso</dt><dd>Entrada accesible en silla de ruedas</dd></div>
+      <div><dt>WhatsApp</dt><dd><a data-wa href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">11 2759-0154</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- MUELAS DE JUICIO -->
+<section class="seccion muelas" id="muelas" aria-labelledby="t-muelas">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Lo que más nos consultan</span>
+      <h2 id="t-muelas">Muelas de juicio y cirugía, paso a paso</h2>
+      <p>Exodoncia de terceros molares, infecciones, quistes y ATM. Así es el camino, desde la primera charla hasta el control.</p>
+    </div>
+
+    <div class="recorrido">
+      <div class="marco" aria-hidden="true">
+        <div class="contador"><i class="activa">1</i><i>2</i><i>3</i></div>
+        <img class="activa" src="img/charla-prequirurgica.webp" width="921" height="710" loading="lazy" alt="">
+        <img src="img/cirugia-preparacion.webp" width="864" height="840" loading="lazy" alt="">
+        <img src="img/consultorio-sillon.webp" width="619" height="710" loading="lazy" alt="">
+        <p class="pie">Fotos del consultorio en Google Maps</p>
+      </div>
+
+      <ol class="pasos">
+        <li class="paso activa" data-paso="0">
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <h3>Consulta y charla previa</h3>
+            <p>Antes de la intervención te explicamos paso a paso qué vamos a hacer y respondemos tus dudas y miedos.</p>
+            <p class="fuente">Así lo cuentan ellos en Google ("Charlas pre quirúrgicas"). <span class="a-confirmar">texto a confirmar</span></p>
+            <img class="paso-foto" src="img/charla-prequirurgica-sm.webp" width="480" height="370" loading="lazy" alt="Profesional explicando la cirugía a un paciente en una mesa del consultorio">
+          </div>
+        </li>
+        <li class="paso" data-paso="1">
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <h3>La cirugía</h3>
+            <p>La extracción se hace en el consultorio, con el equipo de cirugía. Cuánto dura y qué anestesia se usa depende de cada caso.</p>
+            <p class="fuente"><span class="a-confirmar">texto a confirmar</span></p>
+            <img class="paso-foto" src="img/cirugia-preparacion-sm.webp" width="480" height="467" loading="lazy" alt="Profesional de cirugía preparando el instrumental junto al sillón">
+          </div>
+        </li>
+        <li class="paso" data-paso="2">
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <h3>Seguimiento</h3>
+            <p>Después de la cirugía te acompañamos con los controles y estamos a mano por cualquier consulta durante la recuperación.</p>
+            <p class="fuente">Varias opiniones de Google destacan el seguimiento. <span class="a-confirmar">texto a confirmar</span></p>
+            <img class="paso-foto" src="img/consultorio-sillon-sm.webp" width="480" height="551" loading="lazy" alt="Sillón odontológico en un consultorio luminoso con plantas">
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="datos-google aparece" aria-label="Temas en las opiniones de Google">
+      <p class="dato"><b>57</b><span>opiniones en Google hablan de muelas de juicio</span></p>
+      <p class="dato"><b>19</b><span>mencionan el miedo, y cómo se sintieron acompañados</span></p>
+      <p class="dato"><b>4,9</b><span>de puntaje promedio sobre 238 opiniones</span></p>
+    </div>
+
+    <div class="miedo aparece">
+      <p><strong>¿Te da miedo ir al dentista?</strong>Contanos cómo venís cuando pedís el turno. Lo sumamos a tu mensaje para que el equipo lo sepa antes de verte.</p>
+      <a class="btn" href="#como-venis">Contar cómo vengo</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRATAMIENTOS -->
+<section class="seccion" id="tratamientos" aria-labelledby="t-trat">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Directorio</span>
+      <h2 id="t-trat">Una propuesta integral para lo que estés necesitando</h2>
+      <p>Si tenés alguna duda, podés consultarnos sin compromiso. Tocá cada tratamiento para ver más.</p>
+    </div>
+
+    <div class="directorio aparece">
+      <div class="directorio-tope"><span>SM Odontología · 1° A</span><span>7 tratamientos</span></div>
+
+      <details class="fila" name="directorio" open>
+        <summary><span class="num">01</span><span class="nombre">Invisalign<span class="corto">Alineadores invisibles</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo con-foto">
+          <div>
+            <p>Invisalign®, la marca número 1 del mundo en alineadores invisibles. Según cuentan en su web, comparado con los brackets es:</p>
+            <ul><li>Más rápido</li><li>Más cómodo</li><li>Más predecible</li></ul>
+            <a class="btn" data-wa-trat="Invisalign" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20Invisalign." target="_blank" rel="noopener">Consultar por Invisalign</a>
+          </div>
+          <img src="img/alineadores-sm.webp" width="480" height="588" loading="lazy" alt="Alineadores invisibles Invisalign en su estuche">
+        </div>
+      </details>
+
+      <details class="fila" name="directorio">
+        <summary><span class="num">02</span><span class="nombre">Cirugía maxilofacial<span class="corto">Muelas de juicio, infecciones, quistes y ATM</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo con-foto">
+          <div>
+            <p>Exodoncia de terceros molares (muelas de juicio), infecciones, quistes, tumores y ATM.</p>
+            <a class="btn" data-wa-trat="cirugía de muelas de juicio" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20muelas%20de%20juicio." target="_blank" rel="noopener">Consultar por cirugía</a>
+          </div>
+          <img src="img/cirugia-preparacion-sm.webp" width="480" height="467" loading="lazy" alt="Instrumental de cirugía preparado junto al sillón">
+        </div>
+      </details>
+
+      <details class="fila" name="directorio">
+        <summary><span class="num">03</span><span class="nombre">Implantología<span class="corto">Para reemplazar piezas dentarias</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo con-foto">
+          <div>
+            <p>Estructuras biocompatibles que reemplazan piezas dentarias.</p>
+            <a class="btn" data-wa-trat="implantes" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20implantes." target="_blank" rel="noopener">Consultar por implantes</a>
+          </div>
+          <img src="img/planificacion-digital-sm.webp" width="480" height="719" loading="lazy" alt="Dos profesionales revisan en la computadora el diseño digital de una pieza dental">
+        </div>
+      </details>
+
+      <details class="fila" name="directorio">
+        <summary><span class="num">04</span><span class="nombre">Ortodoncia<span class="corto">Brackets metálicos, estéticos y alineadores</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo con-foto">
+          <div>
+            <p>Alineación dentaria con brackets metálicos, estéticos y alineadores invisibles.</p>
+            <a class="btn" data-wa-trat="ortodoncia" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20ortodoncia." target="_blank" rel="noopener">Consultar por ortodoncia</a>
+          </div>
+          <img src="img/invisalign-estuche-sm.webp" width="480" height="719" loading="lazy" alt="Paciente en el sillón mostrando su estuche y su alineador">
+        </div>
+      </details>
+
+      <details class="fila" name="directorio">
+        <summary><span class="num">05</span><span class="nombre">Endodoncia<span class="corto">Para conservar tu pieza</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo">
+          <div>
+            <p>Tratamiento restaurador para conservar tu pieza dentaria.</p>
+            <a class="btn" data-wa-trat="endodoncia" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20endodoncia." target="_blank" rel="noopener">Consultar por endodoncia</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="fila" name="directorio">
+        <summary><span class="num">06</span><span class="nombre">Blanqueamiento<span class="corto">Tratamiento estético</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo">
+          <div>
+            <p>Tratamiento estético para reducir varios tonos del color de las piezas dentarias.</p>
+            <a class="btn" data-wa-trat="blanqueamiento" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20blanqueamiento." target="_blank" rel="noopener">Consultar por blanqueamiento</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="fila" name="directorio">
+        <summary><span class="num">07</span><span class="nombre">Prótesis<span class="corto">Fija y removible</span></span><span class="flecha" aria-hidden="true">+</span></summary>
+        <div class="fila-cuerpo con-foto">
+          <div>
+            <p>Prótesis fija y removible sobre implantes o piezas dentarias.</p>
+            <a class="btn" data-wa-trat="prótesis" href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20consultar%20por%20pr%C3%B3tesis." target="_blank" rel="noopener">Consultar por prótesis</a>
+          </div>
+          <img src="img/protesis-modelo-sm.webp" width="480" height="653" loading="lazy" alt="Manos con guantes sosteniendo un modelo dental con prótesis">
+        </div>
+      </details>
+
+      <p class="directorio-pie">Textos de su web actual. No publicamos precios: se charlan en la consulta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES -->
+<section class="seccion" id="opiniones" aria-labelledby="t-op" style="padding-top:0">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">4,9 en Google con 238 reseñas</span>
+      <h2 id="t-op">Lo que cuentan quienes ya vinieron</h2>
+      <p>Elegí un tema para leer las opiniones que hablan de eso.</p>
+    </div>
+    <div class="temas" role="group" aria-label="Filtrar opiniones por tema">
+      <button class="tema" type="button" data-tema="todas" aria-pressed="true">Todas</button>
+      <button class="tema" type="button" data-tema="muelas" aria-pressed="false">Muelas de juicio</button>
+      <button class="tema" type="button" data-tema="miedo" aria-pressed="false">Miedo y nervios</button>
+      <button class="tema" type="button" data-tema="orto" aria-pressed="false">Ortodoncia</button>
+      <button class="tema" type="button" data-tema="atencion" aria-pressed="false">Atención</button>
+    </div>
+    <p class="solo-lector" aria-live="polite" id="aviso-filtro"></p>
+    <div class="opiniones">
+      <article class="opinion" data-temas="muelas miedo">
+        <blockquote>Me saqué dos muelas de juicio, fue rápido y no sentí ni un poco de dolor durante el procedimiento. Me explicó todas las dudas y miedos que tenía. El post fue muy tranquilo…</blockquote>
+        <footer><b>Sofi</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="orto atencion">
+        <blockquote>Excelente atención! Muy profesional todo. Le realicé la ortodoncia a mis hijas y todo salió perfecto.</blockquote>
+        <footer><b>A. E.</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="muelas atencion">
+        <blockquote>Son super profesionales y tienen el consultorio impecable.</blockquote>
+        <footer><b>Lucía</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="atencion">
+        <blockquote>Excelente atención, sobre todo súper rápido. Me brindaron una solución en minutos y sin dar tanta vuelta.</blockquote>
+        <footer><b>Nestor</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="miedo atencion">
+        <blockquote>Me hicieron sentir muy cómoda y cuidada. ¡Gracias!</blockquote>
+        <footer><b>Destacada en Google</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="muelas">
+        <blockquote>Fui a sacarme una muela de juicio y estoy muy conforme con la atención recibida.</blockquote>
+        <footer><b>Destacada en Google</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="atencion">
+        <blockquote>Atención de excelencia, tanto las chicas de recepción como los cirujanos…</blockquote>
+        <footer><b>Tamara</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+      <article class="opinion" data-temas="atencion">
+        <blockquote>Listo, encontré mi consultorio definitivo. ¡Son buenísimos!</blockquote>
+        <footer><b>Mateo</b><span class="etiqueta-g">Opinión de Google</span></footer>
+      </article>
+    </div>
+    <div class="ver-google">
+      <a class="btn btn--borde" href="https://www.google.com/maps/place/SM+Odontolog%C3%ADa/@-34.5995178,-58.396884,17z/data=!3m1!4b1!4m6!3m5!1s0x95bccb55cfc12fef:0x3cb4a49deef0ef1c!8m2!3d-34.5995178!4d-58.396884!16s%2Fg%2F11kdcs0jkw" target="_blank" rel="noopener">Ver todas en Google</a>
+      <a class="btn btn--senal" href="#turno">Pedí tu turno</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTORIO -->
+<section class="seccion consultorio" id="consultorio" aria-labelledby="t-cons">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Servicio interdisciplinario</span>
+      <h2 id="t-cons">Conocé el consultorio</h2>
+      <p>Totalmente equipado, en Capital Federal. Tocá una foto para verla grande.</p>
+    </div>
+    <div class="pasillo aparece">
+      <button class="foto-btn" type="button" data-full="img/sala-espera.webp" data-pie="Sala de espera">
+        <img src="img/sala-espera.webp" width="1028" height="715" loading="lazy" alt="Sala de espera con la puerta de vidrio del consultorio 1 y el logo de SM en la pared">
+        <span class="cartelito">Sala de espera</span>
+      </button>
+      <button class="foto-btn" type="button" data-full="img/consultorio-sillon.webp" data-pie="Consultorio · foto de un paciente en Google Maps">
+        <img src="img/consultorio-sillon.webp" width="619" height="710" loading="lazy" alt="Consultorio luminoso con sillón blanco y plantas en la ventana">
+        <span class="cartelito">Consultorio</span>
+        <span class="credito">Foto de un paciente</span>
+      </button>
+      <button class="foto-btn" type="button" data-full="img/planificacion-digital.webp" data-pie="Diseño digital en pantalla">
+        <img src="img/planificacion-digital-sm.webp" width="480" height="719" loading="lazy" alt="Profesionales revisando un diseño dental digital en la computadora">
+        <span class="cartelito">Diseño digital</span>
+      </button>
+    </div>
+    <div class="texto-consultorio aparece">
+      <p>Desde SM buscamos darte el mejor servicio, por eso contamos con un equipo de profesionales aptos para tus necesidades.</p>
+    </div>
+  </div>
+  <dialog id="ampliada" aria-label="Foto ampliada">
+    <img id="ampliada-img" src="img/sala-espera-sm.webp" width="1028" height="715" alt="">
+    <p id="ampliada-pie"></p>
+    <button class="cerrar" type="button" aria-label="Cerrar foto">×</button>
+  </dialog>
+</section>
+
+<!-- EQUIPO -->
+<section class="seccion" id="equipo" aria-labelledby="t-eq">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Equipo</span>
+      <h2 id="t-eq">Quiénes te atienden <span class="a-confirmar">a completar</span></h2>
+      <p>Lugar para las fotos y especialidades del equipo. Lo completamos con lo que nos pase el consultorio.</p>
+    </div>
+    <div class="equipo aparece">
+      <article class="miembro"><div class="vidrio-foto">Foto a sumar</div><h3>Nombre a completar</h3><p>Cirugía maxilofacial</p></article>
+      <article class="miembro"><div class="vidrio-foto">Foto a sumar</div><h3>Nombre a completar</h3><p>Ortodoncia e Invisalign</p></article>
+      <article class="miembro"><div class="vidrio-foto">Foto a sumar</div><h3>Nombre a completar</h3><p>Implantes y prótesis</p></article>
+      <article class="miembro"><div class="vidrio-foto">Foto a sumar</div><h3>Recepción</h3><p>Turnos y consultas</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="seccion" id="preguntas" aria-labelledby="t-faq" style="padding-top:0">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Muelas de juicio</span>
+      <h2 id="t-faq">Preguntas frecuentes <span class="a-confirmar">a confirmar</span></h2>
+    </div>
+    <div class="preguntas aparece">
+      <details name="faq"><summary>¿Duele sacarse una muela de juicio?</summary><p>Respuesta a confirmar con el equipo de SM.</p></details>
+      <details name="faq"><summary>¿Cuánto dura la cirugía?</summary><p>Respuesta a confirmar con el equipo de SM.</p></details>
+      <details name="faq"><summary>¿Cómo es la recuperación los primeros días?</summary><p>Respuesta a confirmar con el equipo de SM.</p></details>
+      <details name="faq"><summary>¿Puedo venir acompañado?</summary><p>Respuesta a confirmar con el equipo de SM.</p></details>
+      <details name="faq"><summary>¿Atienden obras sociales o prepagas?</summary><p>Respuesta a confirmar con el equipo de SM.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- TURNO -->
+<section class="seccion turno" id="turno" aria-labelledby="t-turno">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Turnos</span>
+      <h2 id="t-turno">Pedí tu turno por WhatsApp</h2>
+      <p>Completá lo que quieras y se abre WhatsApp con el mensaje listo para mandar.</p>
+    </div>
+
+    <form class="formulario aparece" id="form-turno" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" type="text" name="nombre" autocomplete="given-name" required>
+      </div>
+      <div class="campo">
+        <label for="f-trat">¿Por qué tratamiento?</label>
+        <select id="f-trat" name="tratamiento">
+          <option>Consulta general</option>
+          <option>Muelas de juicio o cirugía</option>
+          <option>Implantes</option>
+          <option>Ortodoncia</option>
+          <option>Invisalign</option>
+          <option>Endodoncia</option>
+          <option>Blanqueamiento</option>
+          <option>Prótesis</option>
+          <option>No sé todavía</option>
+        </select>
+      </div>
+      <fieldset class="campo">
+        <legend>¿Es tu primera consulta?</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="motivo" value="Primera consulta" checked><span>Primera consulta</span></label>
+          <label class="opcion"><input type="radio" name="motivo" value="Urgencia"><span>Urgencia</span></label>
+          <label class="opcion"><input type="radio" name="motivo" value="Control o seguimiento"><span>Control</span></label>
+        </div>
+      </fieldset>
+      <div class="campo">
+        <label for="f-dia">Día y horario que te queda mejor</label>
+        <select id="f-dia" name="dia">
+          <option>Cualquier día</option>
+          <option>Lunes</option><option>Martes</option><option>Miércoles</option><option>Jueves</option><option>Viernes</option>
+        </select>
+        <div class="opciones" role="group" aria-label="Franja horaria">
+          <label class="opcion"><input type="radio" name="franja" value="a la mañana" checked><span>Mañana</span></label>
+          <label class="opcion"><input type="radio" name="franja" value="al mediodía"><span>Mediodía</span></label>
+          <label class="opcion"><input type="radio" name="franja" value="a la tarde"><span>Tarde</span></label>
+        </div>
+      </div>
+
+      <!-- MEJORA NUEVA: Cómo venís -->
+      <fieldset class="como-venis" id="como-venis">
+        <legend>¿Cómo venís? <span class="ayuda">(opcional)</span></legend>
+        <p class="ayuda">Muchos pacientes llegan con miedo. Si nos contás cómo te sentís, lo sumamos a tu mensaje para que el equipo lo sepa antes de verte.</p>
+        <div class="nervios">
+          <label class="nervio"><input type="radio" name="nervios" value="Vengo tranquilo/a"><span>Tranquilo/a</span></label>
+          <label class="nervio"><input type="radio" name="nervios" value="Vengo un poco nervioso/a"><span>Un poco nervioso/a</span></label>
+          <label class="nervio"><input type="radio" name="nervios" value="Me da mucho miedo el dentista"><span>Me da mucho miedo</span></label>
+        </div>
+        <div class="marcas">
+          <label class="marca"><input type="checkbox" name="extra" value="me dan miedo las agujas">Me dan miedo las agujas</label>
+          <label class="marca"><input type="checkbox" name="extra" value="quiero que me expliquen todo antes de empezar">Quiero que me expliquen todo antes</label>
+          <label class="marca"><input type="checkbox" name="extra" value="prefiero venir acompañado/a">Prefiero venir acompañado/a</label>
+          <label class="marca"><input type="checkbox" name="extra" value="tuve una mala experiencia antes">Tuve una mala experiencia antes</label>
+        </div>
+        <p class="respuesta-nervios" id="respuesta-nervios" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="enviar">
+        <button class="btn" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+          Enviar por WhatsApp
+        </button>
+        <p class="ayuda">Lunes a viernes de 9 a 18 h <span class="a-confirmar">a confirmar</span></p>
+        <p class="error" id="error-form" aria-live="assertive"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CÓMO LLEGAR -->
+<section class="seccion" id="llegar" aria-labelledby="t-llegar">
+  <div class="envolver">
+    <div class="cabeza aparece">
+      <span class="rotulo">Barrio Norte</span>
+      <h2 id="t-llegar">Cómo llegar</h2>
+    </div>
+    <div class="llegar">
+      <div class="llegar-datos aparece">
+        <div>
+          <h3>Dirección</h3>
+          <p>Av. Córdoba 2077, 1° A (C1120), CABA. Entre Junín y Ayacucho, a metros de la Plaza Houssay.</p>
+        </div>
+        <div>
+          <h3>Horario <span class="a-confirmar">a confirmar</span></h3>
+          <table class="horario">
+            <tr><td>Lunes a viernes</td><td>9 a 18 h</td></tr>
+            <tr><td>Sábado y domingo</td><td>Cerrado</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <p><a data-wa href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">WhatsApp 11 2759-0154</a><br><a href="mailto:info@sm-odontologia.com">info@sm-odontologia.com</a></p>
+        </div>
+        <div class="acciones">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.+C%C3%B3rdoba+2077,+C1120+CABA" target="_blank" rel="noopener">Ver cómo llegar</a>
+        </div>
+      </div>
+      <div class="mapa aparece">
+        <iframe title="Mapa de SM Odontología en Av. Córdoba 2077" src="https://www.google.com/maps?q=SM+Odontolog%C3%ADa,+Av.+C%C3%B3rdoba+2077,+C1120+CABA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sitio">
+  <div class="envolver">
+    <div>
+      <a class="logo" href="#inicio" aria-label="SM Odontología, volver arriba">
+        <svg viewBox="0 0 104 76" aria-hidden="true"><text x="0" y="62" font-family="Archivo, Arial, sans-serif" font-weight="600" font-size="76" letter-spacing="-4" fill="url(#gsm)">sm</text></svg>
+        <span>ODONTOLOGÍA<br>INTEGRAL</span>
+      </a>
+      <p style="margin-top:1rem">Donde la sonrisa habla por sí sola.</p>
+    </div>
+    <div>
+      <h3>Visitanos</h3>
+      <p>Av. Córdoba 2077, 1° A<br>CABA, Argentina</p>
+    </div>
+    <div>
+      <h3>Escribinos</h3>
+      <p><a data-wa href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">WhatsApp</a> · <a href="https://www.instagram.com/odontsm/" target="_blank" rel="noopener">Instagram @odontsm</a><br><a href="mailto:info@sm-odontologia.com">info@sm-odontologia.com</a></p>
+    </div>
+    <p class="legal">Demo de muestra, no es el sitio oficial de SM Odontología. Fotos tomadas de su web y de su perfil de Google Maps. Opiniones copiadas de Google. Invisalign es marca registrada de Align Technology.</p>
+  </div>
+</footer>
+
+<nav class="barra-celu" aria-label="Accesos rápidos">
+  <a class="btn btn--senal" href="#turno">Pedí tu turno</a>
+  <a class="btn" data-wa href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<a class="wa-flotante" data-wa href="https://wa.me/5491127590154?text=Hola%20SM%20Odontolog%C3%ADa%2C%20quiero%20pedir%20un%20turno." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a SM Odontología">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3Z"/></svg>
+</a>
+
+<script>
+(() => {
+  document.body.classList.remove('sin-js');
+  const NUMERO = '5491127590154';
+  const wa = texto => 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Aparición suave al hacer scroll
+  const aparecen = document.querySelectorAll('.aparece');
+  if ('IntersectionObserver' in window && !quieto) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    aparecen.forEach(el => io.observe(el));
+  } else aparecen.forEach(el => el.classList.add('visto'));
+
+  // Muelas de juicio: el paso que está en pantalla cambia la foto fija
+  const pasos = [...document.querySelectorAll('.paso')];
+  const fotos = [...document.querySelectorAll('.marco img')];
+  const numeros = [...document.querySelectorAll('.marco .contador i')];
+  const activar = i => {
+    pasos.forEach((p, k) => p.classList.toggle('activa', k === i));
+    fotos.forEach((f, k) => f.classList.toggle('activa', k === i));
+    numeros.forEach((n, k) => n.classList.toggle('activa', k === i));
+  };
+  if ('IntersectionObserver' in window) {
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) activar(+e.target.dataset.paso);
+    }), { rootMargin: '-45% 0px -45% 0px' });
+    pasos.forEach(p => io2.observe(p));
+  }
+
+  // Botones de tratamiento: mensaje armado con el nombre
+  document.querySelectorAll('[data-wa-trat]').forEach(a => {
+    a.href = wa('Hola SM Odontología, quiero consultar por ' + a.dataset.waTrat + '.');
+  });
+
+  // Opiniones: filtro por tema
+  const temas = document.querySelectorAll('.tema');
+  const opiniones = document.querySelectorAll('.opinion');
+  const avisoFiltro = document.getElementById('aviso-filtro');
+  temas.forEach(b => b.addEventListener('click', () => {
+    temas.forEach(t => t.setAttribute('aria-pressed', t === b ? 'true' : 'false'));
+    let n = 0;
+    opiniones.forEach(o => {
+      const ver = b.dataset.tema === 'todas' || o.dataset.temas.split(' ').includes(b.dataset.tema);
+      o.hidden = !ver; if (ver) n++;
+    });
+    avisoFiltro.textContent = n + ' opiniones sobre ' + b.textContent.toLowerCase();
+  }));
+
+  // Galería con <dialog>
+  const dlg = document.getElementById('ampliada');
+  const dlgImg = document.getElementById('ampliada-img');
+  const dlgPie = document.getElementById('ampliada-pie');
+  document.querySelectorAll('.foto-btn').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img');
+    dlgImg.src = b.dataset.full; dlgImg.alt = img.alt;
+    dlgImg.width = img.width; dlgImg.height = img.height;
+    dlgPie.textContent = b.dataset.pie;
+    if (dlg.showModal) dlg.showModal();
+  }));
+  dlg.querySelector('.cerrar').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // Cómo venís: respuesta según el nivel elegido
+  const frases = {
+    'Vengo tranquilo/a': 'Buenísimo. Lo sumamos igual a tu mensaje.',
+    'Vengo un poco nervioso/a': 'Es lo más común. Lo sumamos a tu mensaje para que el equipo lo sepa.',
+    'Me da mucho miedo el dentista': 'Gracias por contarlo. Va en tu mensaje, así el equipo lo sabe antes de verte.'
+  };
+  const resp = document.getElementById('respuesta-nervios');
+  document.querySelectorAll('input[name="nervios"]').forEach(r =>
+    r.addEventListener('change', () => { resp.textContent = frases[r.value] || ''; }));
+
+  // Formulario a WhatsApp
+  const form = document.getElementById('form-turno');
+  const error = document.getElementById('error-form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const nombre = (d.get('nombre') || '').toString().trim();
+    if (!nombre) { error.textContent = 'Poné tu nombre así sabemos a quién responder.'; form.nombre.focus(); return; }
+    error.textContent = '';
+    const lineas = [
+      'Hola SM Odontología, soy ' + nombre + '.',
+      'Quiero pedir un turno: ' + d.get('tratamiento') + ' (' + d.get('motivo').toLowerCase() + ').',
+      'Me queda mejor: ' + d.get('dia').toLowerCase() + ', ' + d.get('franja') + '.'
+    ];
+    const nervios = d.get('nervios');
+    const extras = d.getAll('extra');
+    if (nervios || extras.length) {
+      lineas.push('Cómo vengo: ' + [nervios, ...extras].filter(Boolean).join('; ') + '.');
+    }
+    window.open(wa(lineas.join('\n')), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
