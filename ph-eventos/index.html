@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PH Eventos · Eventos íntimos en un PH reciclado de Boedo (demo)</title>
+<meta name="description" content="Salón de eventos en un PH reciclado de Boedo, Av. La Plata 1362. Casamientos íntimos con ceremonia y fiesta en el mismo lugar, cumpleaños y otras fiestas. Demo de muestra.">
+<meta name="theme-color" content="#22262a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400..700;1,400..500&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/salon.webp" imagesrcset="img/salon-sm.webp 640w, img/salon.webp 1301w" imagesizes="(min-width: 900px) 55vw, 100vw" fetchpriority="high">
+<style>
+:root{
+  --cal:#f1e9dc; --cal-2:#e6dac6; --cal-3:#d9cab2;
+  --tinta:#22262a; --tinta-2:#2f3439;
+  --ladrillo:#9d4a2e; --ladrillo-2:#c0663f;
+  --verde:#4b5f3b; --verde-2:#6f8656;
+  --oro:#d9ad62;
+  --texto:#22262a; --suave:#5d5650;
+  --radio:4px;
+  --sombra:0 1px 0 rgba(34,38,42,.08), 0 18px 40px -24px rgba(34,38,42,.45);
+  --display:"Young Serif", Georgia, "Times New Roman", serif;
+  --cuerpo:"Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --baldosa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23efe6d6'/%3E%3Cpath d='M20 3C26 11 26 14 20 20 14 14 14 11 20 3ZM20 37C14 29 14 26 20 20 26 26 26 29 20 37ZM3 20C11 14 14 14 20 20 14 26 11 26 3 20ZM37 20C29 26 26 26 20 20 26 14 29 14 37 20Z' fill='%239d4a2e'/%3E%3Crect x='17.2' y='17.2' width='5.6' height='5.6' transform='rotate(45 20 20)' fill='%234b5f3b'/%3E%3Cpath d='M0 0h7v1.4H1.4V7H0ZM40 0v7h-1.4V1.4H33V0ZM0 40v-7h1.4v5.6H7V40ZM40 40h-7v-1.4h5.6V33H40Z' fill='%2322262a'/%3E%3C/svg%3E");
+  --grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .12 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--cuerpo);font-size:1.0625rem;line-height:1.6;color:var(--texto);background:var(--cal) var(--grano);}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.contenedor{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ladrillo-2);outline-offset:3px}
+.saltar{position:absolute;left:1rem;top:-3rem;background:var(--tinta);color:var(--cal);padding:.6rem 1rem;z-index:100;border-radius:var(--radio)}
+.saltar:focus{top:.5rem}
+
+/* aviso demo */
+.aviso-demo{background:var(--ladrillo);color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem;letter-spacing:.02em}
+
+/* header */
+.cabecera{position:sticky;top:0;z-index:40;background:var(--tinta);color:var(--cal);border-bottom:3px solid transparent;border-image:var(--baldosa) 0 0 3 0 / 0 0 6px 0 round}
+.cabecera .contenedor{display:flex;align-items:center;gap:1.25rem;min-height:68px}
+.logo{display:block;flex:none}
+.logo img{width:140px;height:auto}
+.nav{display:none;gap:1.4rem;margin-left:auto;font-size:.95rem}
+.nav a{text-decoration:none;opacity:.85;padding:.3rem 0;border-bottom:1px solid transparent}
+.nav a:hover{opacity:1;border-color:var(--oro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;font:600 1rem/1.1 var(--cuerpo);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s ease, background-color .25s ease, color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-ladrillo{background:var(--ladrillo);color:#fff}
+.btn-ladrillo:hover{background:#86391f}
+.btn-borde{border-color:currentColor;background:transparent}
+.btn-wa{background:var(--verde);color:#fff}
+.btn-wa:hover{background:#3b4c2d}
+.btn svg{width:20px;height:20px;flex:none}
+.cabecera .btn{margin-left:auto;min-height:42px;padding:.55rem 1.05rem;font-size:.92rem}
+@media (min-width:980px){.nav{display:flex}.cabecera .btn{margin-left:0}}
+
+/* hero */
+.portada{position:relative;overflow:hidden}
+.portada-grid{display:grid;gap:2rem;padding-block:2.25rem 3rem}
+.dato-calle{display:flex;align-items:center;gap:.75rem;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave)}
+.chapa{display:inline-grid;place-items:center;min-width:4.4rem;padding:.25rem .55rem;border-radius:6px;background:var(--tinta);color:var(--cal);font:400 1.35rem/1 var(--display);letter-spacing:.04em;box-shadow:inset 0 0 0 2px var(--tinta),inset 0 0 0 4px var(--cal-3)}
+.portada h1{font-size:clamp(2.6rem,7.4vw,5.6rem);margin-top:1.1rem}
+.portada h1 .pal{display:inline-block}
+.portada h1 em{font-style:normal;color:var(--ladrillo)}
+.portada .bajada{max-width:34rem;margin-top:1.25rem;font-size:1.12rem;color:var(--suave)}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.sello{display:inline-flex;align-items:center;gap:.75rem;margin-top:1.75rem;padding:.6rem 1rem .6rem .7rem;background:#fff9ef;border:1px solid var(--cal-3);border-radius:var(--radio);text-decoration:none;box-shadow:var(--sombra)}
+.sello b{font:400 1.7rem/1 var(--display)}
+.sello .estrellas{color:#c98a2a;letter-spacing:2px;font-size:.95rem;line-height:1}
+.sello small{display:block;color:var(--suave);font-size:.84rem}
+.foto-portada{position:relative;margin:0}
+.foto-portada .marco{position:relative;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/5}
+.foto-portada img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+.foto-portada figcaption{position:absolute;left:-.5rem;bottom:1.25rem;background:var(--cal);padding:.45rem .8rem;font-size:.86rem;border-left:4px solid var(--ladrillo);box-shadow:var(--sombra)}
+.banda-baldosas{height:48px;background:var(--baldosa) 0 0/48px 48px repeat-x;border-block:2px solid var(--tinta)}
+@media (min-width:900px){
+  .portada-grid{grid-template-columns:1.05fr 1fr;align-items:center;padding-block:3.5rem 4rem;min-height:calc(100svh - 120px)}
+  .foto-portada .marco{aspect-ratio:5/6}
+}
+/* pincelada de cal: la foto aparece como si pintaran la pared */
+@media (prefers-reduced-motion:no-preference){
+  .foto-portada .marco{-webkit-mask-image:linear-gradient(100deg,#000 45%,transparent 55%);mask-image:linear-gradient(100deg,#000 45%,transparent 55%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;animation:pincel 1.5s cubic-bezier(.6,.1,.2,1) .15s forwards}
+  @keyframes pincel{to{-webkit-mask-position:0 0;mask-position:0 0}}
+  .portada h1 .pal{opacity:0;transform:translateY(.45em);animation:sube .8s cubic-bezier(.2,.7,.2,1) forwards}
+  .portada h1 .pal:nth-child(2){animation-delay:.08s}.portada h1 .pal:nth-child(3){animation-delay:.16s}.portada h1 .pal:nth-child(4){animation-delay:.24s}.portada h1 .pal:nth-child(5){animation-delay:.32s}.portada h1 .pal:nth-child(6){animation-delay:.4s}.portada h1 .pal:nth-child(7){animation-delay:.48s}
+  @keyframes sube{to{opacity:1;transform:none}}
+  .revelar{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
+  .revelar.visto{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .foto-portada .marco,.portada h1{animation:fundido .6s ease both}
+  @keyframes fundido{from{opacity:0}to{opacity:1}}
+  .revelar{opacity:0;transition:opacity .6s ease}
+  .revelar.visto{opacity:1}
+  .btn:hover{transform:none}
+  *{scroll-behavior:auto!important}
+}
+
+/* secciones */
+.seccion{padding-block:clamp(4rem,9vw,7rem)}
+.etiqueta{display:inline-flex;align-items:center;gap:.6rem;font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ladrillo)}
+.etiqueta::before{content:"";width:22px;height:22px;background:var(--baldosa) center/22px 22px;border:1px solid var(--tinta)}
+.titulo{font-size:clamp(2rem,4.6vw,3.4rem);margin-top:.7rem;max-width:22ch}
+.intro{max-width:40rem;margin-top:1rem;color:var(--suave);font-size:1.08rem}
+
+/* ocasiones */
+.ocasiones-grid{display:grid;gap:1.5rem;margin-top:2.5rem}
+.ocasion{position:relative;display:grid;background:#fbf6ec;border:1px solid var(--cal-3);border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+.ocasion .fotos{display:grid;grid-template-columns:1.3fr 1fr;gap:4px;background:var(--tinta)}
+.ocasion .fotos img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.ocasion .texto{padding:1.6rem 1.5rem 1.8rem;display:flex;flex-direction:column;gap:.85rem}
+.ocasion h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+.ocasion ul{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.ocasion li{display:flex;gap:.6rem;align-items:baseline}
+.ocasion li::before{content:"";flex:none;width:.55rem;height:.55rem;transform:rotate(45deg) translateY(-1px);background:var(--verde)}
+.ocasion .btn{align-self:flex-start;margin-top:.4rem}
+@media (min-width:900px){.ocasiones-grid{grid-template-columns:1fr 1fr}.ocasion:nth-child(2){margin-top:4rem}}
+
+/* recorrido con plano */
+.recorrido{background:var(--cal-2) var(--grano);border-block:1px solid var(--cal-3)}
+.recorrido-grid{display:block;margin-top:2rem}
+.plano{display:none}
+.tira{position:sticky;top:72px;z-index:20;margin-inline:-1.25rem;padding:.6rem 1.25rem;background:rgba(230,218,198,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--cal-3);margin-bottom:2rem}
+.tira ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1.5fr 1fr 1.2fr 1.1fr;border:2px solid var(--tinta);background:#fbf6ec}
+.tira li+li{border-left:2px solid var(--tinta)}
+.tira a{display:grid;place-items:center;min-height:46px;padding:.2rem;font-size:.74rem;font-weight:700;text-align:center;text-decoration:none;line-height:1.1;transition:background-color .3s,color .3s}
+.tira a[aria-current="true"]{background:var(--ladrillo);color:#fff}
+.tira a.patio{background:#e2e6d4}
+.tira a.patio[aria-current="true"]{background:var(--verde);color:#fff}
+.ambientes{display:grid;gap:3.5rem}
+.ambiente{display:grid;gap:1.1rem;scroll-margin-top:150px}
+.ambiente .num{font:400 1rem/1 var(--display);color:var(--ladrillo)}
+.ambiente h3{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+.ambiente figure{margin:0;position:relative}
+.ambiente img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio);box-shadow:var(--sombra)}
+.ambiente figcaption{font-size:.85rem;color:var(--suave);margin-top:.5rem}
+.ambiente .rasgos{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.ambiente .rasgos li{padding:.3rem .75rem;border:1px solid var(--tinta);border-radius:999px;font-size:.9rem;background:#fbf6ec}
+.capacidad{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:2.5rem;padding:1rem 1.25rem;background:var(--tinta);color:var(--cal);border-radius:var(--radio)}
+.capacidad strong{font:400 1.25rem/1.2 var(--display)}
+.marca-confirmar{display:inline-block;padding:.15rem .55rem;border:1px dashed var(--oro);color:var(--oro);border-radius:3px;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+@media (min-width:900px){
+  .tira{display:none}
+  .recorrido-grid{display:grid;grid-template-columns:300px 1fr;gap:4rem;align-items:start}
+  .plano{display:block;position:sticky;top:96px}
+  .ambientes{gap:6rem}
+  .ambiente{grid-template-columns:1fr;min-height:62vh;align-content:center}
+}
+.plano svg{width:100%;height:auto;overflow:visible}
+.plano .muro{fill:none;stroke:var(--tinta);stroke-width:3}
+.plano .amb rect,.plano .amb path{fill:#fbf6ec;stroke:var(--tinta);stroke-width:2;transition:fill .35s ease}
+.plano .amb text{font:700 9.5px var(--cuerpo);fill:var(--tinta);letter-spacing:.06em;text-transform:uppercase;pointer-events:none;transition:fill .35s ease}
+.plano .amb.patio rect{fill:#e2e6d4}
+.plano .amb:hover rect,.plano .amb:focus-visible rect{fill:var(--cal-3)}
+.plano .amb[aria-current="true"] rect{fill:var(--ladrillo)}
+.plano .amb.patio[aria-current="true"] rect{fill:var(--verde)}
+.plano .amb[aria-current="true"] text{fill:#fff}
+.plano .amb:focus-visible{outline:none}
+.plano .amb:focus-visible rect{stroke:var(--ladrillo-2);stroke-width:4}
+.plano .deco{fill:none;stroke:var(--tinta);stroke-width:1.2;pointer-events:none}
+.plano .planta{fill:var(--verde-2);opacity:.7;pointer-events:none}
+.plano .calle{font:700 9px var(--cuerpo);letter-spacing:.2em;fill:var(--suave)}
+.plano .alta rect{stroke-dasharray:5 4}
+.plano .pin circle{fill:var(--oro);stroke:var(--tinta);stroke-width:2}
+.plano p{font-size:.85rem;color:var(--suave);margin-top:.9rem}
+
+/* servicios */
+.servicios{background:var(--tinta);color:var(--cal);position:relative}
+.servicios::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:var(--baldosa) 0 0/14px 14px repeat-x;opacity:.9}
+.servicios .etiqueta{color:var(--oro)}
+.servicios .intro{color:#c9c0b2}
+.serv-grid{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));border-top:1px solid #4a5056;border-left:1px solid #4a5056}
+.serv-grid li{display:flex;align-items:center;gap:.9rem;padding:1.1rem 1rem;border-right:1px solid #4a5056;border-bottom:1px solid #4a5056;font-size:1.02rem;transition:background-color .3s}
+.serv-grid li:hover{background:var(--tinta-2)}
+.serv-grid span{font:400 .95rem/1 var(--display);color:var(--oro);min-width:1.6rem}
+.extras{display:grid;gap:1rem;margin-top:2.5rem}
+.extras p{padding-left:1rem;border-left:3px solid var(--ladrillo-2);color:#ddd5c8}
+@media (min-width:760px){.extras{grid-template-columns:1fr 1fr}}
+
+/* tour 360 */
+.tour{position:relative;margin-top:0}
+.tour-caja{position:relative;border-radius:var(--radio);overflow:hidden;aspect-ratio:16/10;background:var(--tinta);box-shadow:var(--sombra)}
+.tour-caja img{width:100%;height:100%;object-fit:cover;opacity:.72}
+.tour-caja iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tour-boton{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;color:#fff;background:linear-gradient(180deg,rgba(34,38,42,.1),rgba(34,38,42,.55));border:0;cursor:pointer;font:inherit;text-align:center;padding:1rem}
+.tour-boton .giro{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--cal);color:var(--tinta);font:400 1.35rem/1 var(--display);box-shadow:0 0 0 8px rgba(241,233,220,.25);transition:box-shadow .4s}
+.tour-boton:hover .giro{box-shadow:0 0 0 14px rgba(241,233,220,.2)}
+.tour-boton strong{font:400 clamp(1.4rem,3vw,2rem)/1.1 var(--display)}
+@media (min-width:900px){.tour-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3.5rem;align-items:center}}
+@media (max-width:899px){.tour-caja{margin-top:2rem;aspect-ratio:4/5}}
+
+/* galería */
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.filtros button{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:2px solid var(--tinta);background:transparent;font:600 .95rem var(--cuerpo);color:var(--tinta);cursor:pointer;transition:background-color .25s,color .25s}
+.filtros button[aria-pressed="true"]{background:var(--tinta);color:var(--cal)}
+.galeria{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.75rem;grid-auto-flow:dense}
+.galeria button{all:unset;display:block;position:relative;cursor:zoom-in;border-radius:var(--radio);overflow:hidden;background:var(--cal-3);transition:opacity .45s ease, filter .45s ease}
+.galeria button:focus-visible{outline:3px solid var(--ladrillo-2);outline-offset:3px}
+.galeria img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease}
+.galeria button:hover img{transform:scale(1.05)}
+.galeria .ancha{grid-column:span 2}
+.galeria .ancha img{aspect-ratio:3/2}
+.galeria button.atenuada{opacity:.22;filter:grayscale(1)}
+.galeria-nota{margin-top:1rem;font-size:.88rem;color:var(--suave)}
+@media (min-width:760px){.galeria{grid-template-columns:repeat(4,1fr);gap:.8rem}}
+@media (prefers-reduced-motion:reduce){.galeria img{transition:none}.galeria button:hover img{transform:none}}
+dialog.visor{border:0;padding:0;background:transparent;max-width:min(94vw,980px);width:100%;color:var(--cal)}
+dialog.visor::backdrop{background:rgba(24,26,29,.9)}
+.visor figure{margin:0;background:var(--cal);padding:.6rem .6rem 0;border-radius:var(--radio)}
+.visor img{width:100%;max-height:74vh;object-fit:contain;background:var(--tinta)}
+.visor figcaption{display:flex;justify-content:space-between;gap:1rem;padding:.7rem .3rem;color:var(--tinta);font-size:.92rem}
+.visor .ctrl{display:flex;justify-content:center;gap:.75rem;margin-top:.8rem}
+.visor .ctrl button{width:48px;height:48px;border-radius:50%;border:2px solid var(--cal);background:transparent;color:var(--cal);font-size:1.3rem;cursor:pointer}
+.visor .ctrl button:hover{background:var(--cal);color:var(--tinta)}
+dialog.visor[open]{animation:aparece .3s ease}
+@keyframes aparece{from{opacity:0;transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){dialog.visor[open]{animation:fundido .3s ease}}
+
+/* opiniones: libro de firmas */
+.libro{display:grid;gap:2rem;margin-top:2.5rem}
+.puntaje{display:flex;align-items:center;gap:1.1rem}
+.puntaje b{font:400 clamp(3.5rem,8vw,5.5rem)/.9 var(--display);color:var(--ladrillo)}
+.puntaje .estrellas{color:#c98a2a;font-size:1.25rem;letter-spacing:3px}
+.puntaje small{display:block;color:var(--suave)}
+.hojas{display:grid;gap:1.25rem}
+.firma{position:relative;margin:0;padding:1.6rem 1.5rem 1.4rem 2.2rem;background:#fffaf1 repeating-linear-gradient(180deg,transparent 0 31px,rgba(157,74,46,.14) 31px 32px);border:1px solid var(--cal-3);border-radius:var(--radio);box-shadow:var(--sombra)}
+.firma::before{content:"";position:absolute;left:1.15rem;top:0;bottom:0;width:1px;background:rgba(157,74,46,.45)}
+.firma blockquote{margin:0;font-style:italic;line-height:2;font-size:1.02rem}
+.firma figcaption{margin-top:.8rem;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.firma figcaption b{font:400 1.4rem/1 var(--display);color:var(--tinta)}
+.firma figcaption span{font-size:.85rem;color:var(--suave)}
+.ver-google{display:inline-flex;margin-top:1.5rem;font-weight:700;color:var(--ladrillo);text-underline-offset:4px}
+@media (min-width:900px){.libro{grid-template-columns:280px 1fr;gap:4rem;align-items:start}.puntaje{flex-direction:column;align-items:flex-start;position:sticky;top:110px}.hojas{grid-template-columns:1fr 1fr}.hojas .firma:first-child{grid-column:span 2}.firma:nth-child(3){transform:rotate(.6deg)}.firma:nth-child(2){transform:rotate(-.5deg)}}
+
+/* presupuesto */
+.presupuesto{background:var(--cal-2) var(--grano)}
+.pres-grid{display:grid;gap:2.5rem}
+.form{background:#fffaf1;border:1px solid var(--cal-3);border-radius:var(--radio);padding:1.5rem;box-shadow:var(--sombra);display:grid;gap:1.1rem;position:relative}
+.form::before{content:"";position:absolute;inset:-1px -1px auto;height:10px;background:var(--baldosa) 0 0/10px 10px repeat-x;border-radius:var(--radio) var(--radio) 0 0}
+.campo{display:grid;gap:.35rem}
+.campo label,.campo legend{font-weight:700;font-size:.95rem}
+.campo input,.campo select{width:100%;min-height:48px;padding:.65rem .85rem;border:2px solid var(--cal-3);border-radius:var(--radio);font:inherit;color:var(--tinta);background:#fff}
+.campo input:focus,.campo select:focus{border-color:var(--ladrillo);outline:none;box-shadow:0 0 0 3px rgba(157,74,46,.18)}
+.dos{display:grid;gap:1.1rem}
+@media (min-width:560px){.dos{grid-template-columns:1fr 1fr}}
+fieldset.campo{border:0;margin:0;padding:0}
+.opciones{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}
+.opciones label{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .9rem;border:2px solid var(--cal-3);border-radius:999px;font-weight:500;cursor:pointer;background:#fff}
+.opciones input{accent-color:var(--ladrillo);width:18px;height:18px;min-height:0}
+.opciones label:has(input:checked){border-color:var(--ladrillo);background:#f7e7df}
+.ayuda{font-size:.85rem;color:var(--suave)}
+.form .btn{width:100%}
+.pasos{list-style:none;margin:1.75rem 0 0;padding:0;display:grid;gap:1rem;counter-reset:p}
+.pasos li{display:grid;grid-template-columns:2.4rem 1fr;gap:.8rem;align-items:start}
+.pasos li::before{counter-increment:p;content:counter(p);width:2.4rem;height:2.4rem;display:grid;place-items:center;border:2px solid var(--tinta);font:400 1.1rem/1 var(--display);background:#fffaf1}
+@media (min-width:900px){.pres-grid{grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start}}
+
+/* visitá */
+.contacto-grid{display:grid;gap:1rem;margin-top:2.5rem}
+.c-card{display:flex;flex-direction:column;gap:.35rem;padding:1.35rem 1.3rem;background:#fffaf1;border:1px solid var(--cal-3);border-radius:var(--radio);text-decoration:none;box-shadow:var(--sombra);transition:transform .3s ease}
+a.c-card:hover{transform:translateY(-3px)}
+.c-card h3{font-size:1.3rem}
+.c-card p{color:var(--suave);font-size:.95rem}
+.c-card strong{font-size:1.05rem;color:var(--ladrillo)}
+.c-card .redes{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.2rem}
+.c-card .redes a{font-weight:700;color:var(--ladrillo);text-underline-offset:4px}
+.c-mapa{position:relative;min-height:22rem;border-radius:var(--radio);overflow:hidden;border:2px solid var(--tinta)}
+.c-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.25) saturate(.85)}
+.c-dir{position:absolute;left:1rem;right:1rem;bottom:1rem;padding:1rem 1.1rem;background:rgba(241,233,220,.96);border-left:5px solid var(--ladrillo);border-radius:var(--radio);box-shadow:var(--sombra);max-width:26rem}
+.c-dir h3{font-size:1.25rem}
+.c-dir a{font-weight:700;color:var(--ladrillo)}
+@media (min-width:760px){.contacto-grid{grid-template-columns:repeat(2,1fr)}.c-mapa{grid-column:1/-1}}
+@media (min-width:1080px){.contacto-grid{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.c-card{transition:none}a.c-card:hover{transform:none}}
+
+/* pie */
+.pie{background:var(--tinta);color:#cfc6b8;padding-block:3rem 6.5rem;font-size:.92rem}
+.pie .contenedor{display:grid;gap:1.5rem}
+.pie img{width:150px}
+.pie a{color:var(--cal)}
+@media (min-width:900px){.pie{padding-bottom:3rem}.pie .contenedor{grid-template-columns:auto 1fr auto;align-items:center;gap:3rem}}
+
+/* barra celu */
+.barra-celu{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:1px;background:var(--tinta);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.barra-celu a{display:flex;align-items:center;justify-content:center;gap:.4rem;min-height:56px;font-weight:700;font-size:.92rem;text-decoration:none;color:var(--cal);background:var(--tinta)}
+.barra-celu a.wa{background:var(--verde)}
+.barra-celu a.pres{background:var(--ladrillo)}
+.barra-celu svg{width:18px;height:18px}
+@media (min-width:900px){.barra-celu{display:none}}
+</style>
+<noscript><style>.revelar{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<p class="aviso-demo">Demo de muestra, no es el sitio oficial de PH Eventos.</p>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="logo" href="#inicio" aria-label="PH Eventos, inicio"><img src="img/logo-ph.webp" alt="PH Eventos" width="784" height="252"></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#ocasiones">Qué festejás</a>
+      <a href="#recorrido">Recorré el PH</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#visita">Cómo llegar</a>
+    </nav>
+    <a class="btn btn-ladrillo" href="#presupuesto">Pedí tu presupuesto</a>
+  </div>
+</header>
+
+<main id="contenido">
+<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+  <div class="contenedor portada-grid">
+    <div>
+      <p class="dato-calle"><span class="chapa" aria-hidden="true">1362</span> Av. La Plata · Boedo, CABA</p>
+      <h1 id="titulo-portada"><span class="pal">Eventos</span> <span class="pal">íntimos</span> <span class="pal">en</span> <span class="pal">un</span> <span class="pal"><em>PH</em></span> <span class="pal"><em>reciclado</em></span></h1>
+      <p class="bajada">Un espacio reciclado, clásico y moderno en el corazón de Boedo. Viví tus momentos más importantes en un PH con múltiples espacios.</p>
+      <div class="acciones">
+        <a class="btn btn-ladrillo" href="#presupuesto">Pedí tu presupuesto</a>
+        <a class="btn btn-borde" href="https://wa.me/541149937802?text=Hola%20PH%20Eventos%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20evento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Escribinos por WhatsApp</a>
+      </div>
+      <a class="sello" href="https://www.google.com/maps/place/Ph+Eventos/@-34.6309499,-58.4257278,15z/data=!4m5!3m4!1s0x0:0xb72bddd637e0c8dc!8m2!3d-34.6309499!4d-58.4257278" target="_blank" rel="noopener">
+        <b>4,9</b>
+        <span><span class="estrellas" aria-hidden="true">★★★★★</span><small>265 opiniones en Google</small></span>
+      </a>
+    </div>
+    <figure class="foto-portada">
+      <div class="marco">
+        <img src="img/salon.webp" srcset="img/salon-sm.webp 640w, img/salon.webp 1301w" sizes="(min-width: 900px) 55vw, 100vw" width="1301" height="866" alt="Salón principal de PH Eventos: paredes de ladrillo, araña, espejo dorado y pantalla de proyección" fetchpriority="high" decoding="async">
+      </div>
+      <figcaption>El salón de ladrillo, listo para recibir</figcaption>
+    </figure>
+  </div>
+  <div class="banda-baldosas" aria-hidden="true"></div>
+</section>
+
+<section class="seccion" id="ocasiones" aria-labelledby="t-ocasiones">
+  <div class="contenedor">
+    <p class="etiqueta revelar">Qué festejás</p>
+    <h2 class="titulo revelar" id="t-ocasiones">Una casa para tus fechas importantes</h2>
+    <div class="ocasiones-grid">
+      <article class="ocasion revelar">
+        <div class="fotos">
+          <img src="img/baul-candelabro.webp" width="578" height="578" loading="lazy" alt="Baúl antiguo con candelabro dorado y flores frente a la pared de ladrillo">
+          <img src="img/centro-espejo.webp" width="578" height="578" loading="lazy" alt="Centro de mesa sobre espejo, con flores y velas">
+        </div>
+        <div class="texto">
+          <h3>Casamientos íntimos</h3>
+          <p>La ceremonia y la fiesta en el mismo lugar, sin traslados.</p>
+          <ul>
+            <li>Ambientación y servicio de mesa</li>
+            <li>Vajilla de porcelana blanca, cristalería y mantelería</li>
+            <li>Organizador de eventos</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/541149937802?text=Hola%20PH%20Eventos%2C%20quiero%20consultar%20por%20un%20casamiento%20%C3%ADntimo%2C%20con%20ceremonia%20y%20fiesta%20en%20el%20PH." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Consultar por mi casamiento</a>
+        </div>
+      </article>
+      <article class="ocasion revelar">
+        <div class="fotos">
+          <img src="img/cumple-globos.webp" width="578" height="578" loading="lazy" alt="Mesa de fiesta con globos con luces y bocaditos">
+          <img src="img/juegos-ninos.webp" width="578" height="578" loading="lazy" alt="Rincón de juegos para chicos con alfombra de colores">
+        </div>
+        <div class="texto">
+          <h3>Cumpleaños y otras fiestas</h3>
+          <p>Para festejar con los tuyos, de los chicos a los grandes.</p>
+          <ul>
+            <li>Pista de baile y piñata</li>
+            <li>Musicalización y luces</li>
+            <li>Menú infantil</li>
+          </ul>
+          <a class="btn btn-wa" href="https://wa.me/541149937802?text=Hola%20PH%20Eventos%2C%20quiero%20consultar%20por%20un%20cumplea%C3%B1os." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Consultar por mi fiesta</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion recorrido" id="recorrido" aria-labelledby="t-recorrido">
+  <div class="contenedor">
+    <p class="etiqueta revelar">Recorré el PH</p>
+    <h2 class="titulo revelar" id="t-recorrido">Del zaguán a la terraza</h2>
+    <p class="intro revelar">Un PH porteño reciclado, con varios espacios para usar en la misma noche. Tocá un ambiente del plano o bajá para recorrerlo.</p>
+
+    <div class="recorrido-grid">
+      <div class="plano" aria-label="Plano ilustrativo del PH">
+        <svg viewBox="0 0 220 560" role="img" aria-labelledby="plano-tit">
+          <title id="plano-tit">Plano ilustrativo de PH Eventos: zaguán, salón, barra del DJ, patio y escalera a la terraza</title>
+          <text class="calle" x="110" y="12" text-anchor="middle">AV. LA PLATA</text>
+          <line x1="0" y1="20" x2="220" y2="20" stroke="#22262a" stroke-width="1" stroke-dasharray="2 3"/>
+          <a class="amb" href="#r-zaguan" data-room="zaguan" aria-label="Zaguán">
+            <rect x="10" y="26" width="200" height="62"/>
+            <text x="110" y="61" text-anchor="middle">Zaguán</text>
+          </a>
+          <a class="amb" href="#r-salon" data-room="salon" aria-label="Salón">
+            <rect x="10" y="88" width="132" height="152"/>
+            <text x="76" y="168" text-anchor="middle">Salón</text>
+          </a>
+          <a class="amb" href="#r-dj" data-room="dj" aria-label="Barra del DJ">
+            <rect x="10" y="240" width="132" height="58"/>
+            <text x="76" y="273" text-anchor="middle">Barra DJ</text>
+          </a>
+          <a class="amb patio" href="#r-patio" data-room="patio" aria-label="Patio">
+            <rect x="142" y="88" width="68" height="300"/>
+            <text x="176" y="244" text-anchor="middle">Patio</text>
+          </a>
+          <circle class="planta" cx="160" cy="110" r="7"/><circle class="planta" cx="194" cy="132" r="9"/><circle class="planta" cx="162" cy="356" r="8"/><circle class="planta" cx="196" cy="300" r="6"/>
+          <a class="amb" href="#r-terraza" data-room="terraza" aria-label="Escalera y terraza">
+            <rect x="10" y="298" width="132" height="90"/>
+            <text x="76" y="347" text-anchor="middle">Escalera</text>
+          </a>
+          <path class="deco" d="M22 310v66M34 310v66M46 310v66M58 310v66M70 310v66M82 310v66"/>
+          <g class="alta">
+            <text class="calle" x="110" y="420" text-anchor="middle">PLANTA ALTA</text>
+            <a class="amb" href="#r-terraza" data-room="terraza" tabindex="-1" aria-hidden="true">
+              <rect x="10" y="430" width="200" height="96"/>
+              <text x="110" y="483" text-anchor="middle">Terraza · parrilla</text>
+            </a>
+          </g>
+          <g class="pin" id="pin" transform="translate(110 57)" aria-hidden="true">
+            <circle r="7"/>
+          </g>
+          <rect class="muro" x="10" y="26" width="200" height="362"/>
+        </svg>
+        <p>Plano ilustrativo para recorrer la casa, no es el plano real.</p>
+      </div>
+
+      <nav class="tira" aria-label="Ambientes del PH">
+        <ol>
+          <li><a href="#r-zaguan" data-room="zaguan">Zaguán</a></li>
+          <li><a href="#r-salon" data-room="salon">Salón</a></li>
+          <li><a href="#r-dj" data-room="dj">Barra DJ</a></li>
+          <li><a class="patio" href="#r-patio" data-room="patio">Patio</a></li>
+          <li><a href="#r-terraza" data-room="terraza">Terraza</a></li>
+        </ol>
+      </nav>
+
+      <div class="ambientes">
+        <article class="ambiente" id="r-zaguan" data-room="zaguan">
+          <p class="num">01</p>
+          <h3>El zaguán</h3>
+          <figure><img src="img/zaguan.webp" width="578" height="578" loading="lazy" alt="Zaguán de entrada con baranda de hierro, lámpara de globo y araña"></figure>
+          <p>La entrada de siempre de los PH porteños, con su baranda de hierro, que lleva al corazón de la casa.</p>
+        </article>
+        <article class="ambiente" id="r-salon" data-room="salon">
+          <p class="num">02</p>
+          <h3>El salón de ladrillo</h3>
+          <figure><img src="img/pista.webp" width="578" height="578" loading="lazy" alt="Salón vacío con piso de madera, paredes de ladrillo y araña de época"></figure>
+          <p>Detalles únicos: iluminación con arañas y tulipas de época, y tecnología de proyección inteligente.</p>
+          <ul class="rasgos"><li>Pista de baile</li><li>Ambiente climatizado</li><li>Proyección</li></ul>
+        </article>
+        <article class="ambiente" id="r-dj" data-room="dj">
+          <p class="num">03</p>
+          <h3>La barra del DJ</h3>
+          <figure><img src="img/barra-dj.webp" width="578" height="578" loading="lazy" alt="Barra del DJ con bandeja de vinilos, estantes con discos y lámparas de globo"></figure>
+          <p>Barra de disc jockey y sistema de sonido Sound Round 5.1.</p>
+          <ul class="rasgos"><li>Musicalización y luces</li></ul>
+        </article>
+        <article class="ambiente" id="r-patio" data-room="patio">
+          <p class="num">04</p>
+          <h3>El patio</h3>
+          <figure><img src="img/patio-larga.webp" width="578" height="578" loading="lazy" alt="Patio con mesa larga vestida de blanco, centros de flores y puertas vidriadas al salón"></figure>
+          <p>Patio descubierto con plantas e iluminación cálida.</p>
+        </article>
+        <article class="ambiente" id="r-terraza" data-room="terraza">
+          <p class="num">05</p>
+          <h3>La escalera y la terraza</h3>
+          <figure><img src="img/patio-noche.webp" srcset="img/patio-noche-sm.webp 640w, img/patio-noche.webp 1302w" sizes="(min-width: 900px) 50vw, 100vw" width="1302" height="866" loading="lazy" alt="El patio de noche visto desde la escalera de hierro, con mesa larga y apliques encendidos">
+            <figcaption>El patio desde la escalera de hierro.</figcaption></figure>
+          <p>Parrilla en terraza, con vista al patio.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="capacidad revelar">
+      <strong>Capacidad del PH</strong>
+      <span class="marca-confirmar">A CONFIRMAR</span>
+    </div>
+  </div>
+</section>
+
+<section class="seccion servicios" id="servicios" aria-labelledby="t-servicios">
+  <div class="contenedor">
+    <p class="etiqueta revelar">Servicios incluidos</p>
+    <h2 class="titulo revelar" id="t-servicios">Todo lo que ya viene con el PH</h2>
+    <ol class="serv-grid revelar">
+      <li><span>01</span>Ambientación</li>
+      <li><span>02</span>Baño para discapacitados</li>
+      <li><span>03</span>Musicalización y luces</li>
+      <li><span>04</span>Guardarropas</li>
+      <li><span>05</span>Pista de baile y piñata</li>
+      <li><span>06</span>Servicio de emergencias</li>
+      <li><span>07</span>Ambiente climatizado</li>
+      <li><span>08</span>Organizador de eventos</li>
+      <li><span>09</span>Servicio de mesa</li>
+      <li><span>10</span>Menú infantil</li>
+      <li><span>11</span>Cocina equipada</li>
+      <li><span>12</span>Invitaciones y souvenirs</li>
+    </ol>
+    <div class="extras revelar">
+      <p>Vajilla de porcelana blanca, cristalería y servicio de mantelería.</p>
+      <p>Parrilla en terraza, con vista al patio.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="tour" aria-labelledby="t-tour">
+  <div class="contenedor tour-grid">
+    <div>
+      <p class="etiqueta revelar">Tour virtual</p>
+      <h2 class="titulo revelar" id="t-tour">Conocé PH en 360°</h2>
+      <p class="intro revelar">Sumergite en PH y recorrelo como si estuvieras allí, antes de venir a visitarlo.</p>
+    </div>
+    <div class="tour-caja revelar" id="tour-caja">
+      <img src="img/salon-vidrio.webp" width="578" height="578" loading="lazy" alt="">
+      <button class="tour-boton" type="button" id="tour-boton" data-src="https://www.google.com/maps/embed?pb=!4v1565042612741!6m8!1m7!1sCAoSLEFGMVFpcFBqbzJBeVF2QjJpQ1RWdDREMDY5cy1ucHRTN3MyVmZCS2FPNzc3!2m2!1d-34.63091652!2d-58.42572679!3f89.83020252680637!4f-3.5204487646564218!5f0.7820865974627469">
+        <span class="giro" aria-hidden="true">360°</span>
+        <strong>Entrar al recorrido</strong>
+        <span>Se abre el tour de Google acá mismo</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="galeria" aria-labelledby="t-galeria" style="padding-top:0">
+  <div class="contenedor">
+    <p class="etiqueta revelar">Galería</p>
+    <h2 class="titulo revelar" id="t-galeria">Fiestas que ya pasaron por la casa</h2>
+    <div class="filtros" role="group" aria-label="Resaltar fotos por ocasión">
+      <button type="button" data-filtro="todo" aria-pressed="true">Todo</button>
+      <button type="button" data-filtro="casamientos" aria-pressed="false">Casamientos</button>
+      <button type="button" data-filtro="fiestas" aria-pressed="false">Cumpleaños y fiestas</button>
+      <button type="button" data-filtro="lugar" aria-pressed="false">El lugar</button>
+    </div>
+    <div class="galeria" id="galeria-grid">
+      <button type="button" class="ancha" data-cat="lugar" data-full="img/patio-mesa.webp" aria-label="Ampliar: Mesa en el patio con flores, frente a la pared de ladrillo y la reja decorativa"><img src="img/patio-mesa-sm.webp" width="640" height="426" loading="lazy" alt="Mesa en el patio con flores, frente a la pared de ladrillo y la reja decorativa"></button>
+      <button type="button" data-cat="casamientos" data-full="img/mesa-puerta.webp" aria-label="Ampliar: Mesas con centros de flores frente a la puerta de madera con vitral"><img src="img/mesa-puerta.webp" width="578" height="578" loading="lazy" alt="Mesas con centros de flores frente a la puerta de madera con vitral"></button>
+      <button type="button" data-cat="fiestas" data-full="img/cumple-globos.webp" aria-label="Ampliar: Mesa de fiesta con globos con luces"><img src="img/cumple-globos.webp" width="578" height="578" loading="lazy" alt="Mesa de fiesta con globos con luces"></button>
+      <button type="button" data-cat="casamientos" data-full="img/centro-espejo.webp" aria-label="Ampliar: Centro de mesa sobre espejo, con flores y vela"><img src="img/centro-espejo.webp" width="578" height="578" loading="lazy" alt="Centro de mesa sobre espejo, con flores y vela"></button>
+      <button type="button" data-cat="fiestas" data-full="img/salon-led.webp" aria-label="Ampliar: Salón con luces azules y puertas en arco"><img src="img/salon-led.webp" width="578" height="578" loading="lazy" alt="Salón con luces azules y puertas en arco"></button>
+      <button type="button" data-cat="casamientos" data-full="img/baul-candelabro.webp" aria-label="Ampliar: Baúl antiguo con candelabro dorado y flores"><img src="img/baul-candelabro.webp" width="578" height="578" loading="lazy" alt="Baúl antiguo con candelabro dorado y flores"></button>
+      <button type="button" data-cat="lugar" data-full="img/patio-larga.webp" aria-label="Ampliar: Patio con mesa larga y puertas vidriadas al salón"><img src="img/patio-larga.webp" width="578" height="578" loading="lazy" alt="Patio con mesa larga y puertas vidriadas al salón"></button>
+      <button type="button" data-cat="fiestas" data-full="img/juegos-ninos.webp" aria-label="Ampliar: Rincón de juegos para chicos"><img src="img/juegos-ninos.webp" width="578" height="578" loading="lazy" alt="Rincón de juegos para chicos"></button>
+      <button type="button" data-cat="casamientos" data-full="img/espejo-dorado.webp" aria-label="Ampliar: Espejo dorado sobre la pared de ladrillo con ramas en flor"><img src="img/espejo-dorado.webp" width="578" height="578" loading="lazy" alt="Espejo dorado sobre la pared de ladrillo con ramas en flor"></button>
+      <button type="button" class="ancha" data-cat="lugar" data-full="img/salon.webp" aria-label="Ampliar: Salón principal con araña, espejo dorado y pantalla"><img src="img/salon-sm.webp" width="640" height="426" loading="lazy" alt="Salón principal con araña, espejo dorado y pantalla"></button>
+      <button type="button" data-cat="fiestas" data-full="img/rincon-dj.webp" aria-label="Ampliar: Rincón del DJ con discos y lámparas de globo"><img src="img/rincon-dj.webp" width="578" height="578" loading="lazy" alt="Rincón del DJ con discos y lámparas de globo"></button>
+      <button type="button" data-cat="casamientos" data-full="img/flores.webp" aria-label="Ampliar: Flores de la ambientación"><img src="img/flores.webp" width="578" height="578" loading="lazy" alt="Flores de la ambientación"></button>
+      <button type="button" data-cat="lugar" data-full="img/patio-arana.webp" aria-label="Ampliar: Mesa en el patio con araña y puertas vidriadas"><img src="img/patio-arana.webp" width="578" height="578" loading="lazy" alt="Mesa en el patio con araña y puertas vidriadas"></button>
+      <button type="button" data-cat="casamientos" data-full="img/centro-bandeja.webp" aria-label="Ampliar: Centro de mesa en bandeja, con copas, flores y vela"><img src="img/centro-bandeja.webp" width="578" height="578" loading="lazy" alt="Centro de mesa en bandeja, con copas, flores y vela"></button>
+      <button type="button" data-cat="fiestas" data-full="img/barra-dj.webp" aria-label="Ampliar: Barra del DJ con bandeja de vinilos"><img src="img/barra-dj.webp" width="578" height="578" loading="lazy" alt="Barra del DJ con bandeja de vinilos"></button>
+      <button type="button" data-cat="lugar" data-full="img/mesas-escalera.webp" aria-label="Ampliar: Mesas armadas junto a la escalera de hierro"><img src="img/mesas-escalera.webp" width="578" height="578" loading="lazy" alt="Mesas armadas junto a la escalera de hierro"></button>
+      <button type="button" data-cat="lugar" data-full="img/fachada.webp" aria-label="Ampliar: Fachada del PH de noche, con reja de hierro y ventana en arco"><img src="img/fachada.webp" width="578" height="578" loading="lazy" alt="Fachada del PH de noche, con reja de hierro y ventana en arco"></button>
+      <button type="button" class="ancha" data-cat="lugar" data-full="img/patio-noche.webp" aria-label="Ampliar: El patio de noche visto desde la escalera"><img src="img/patio-noche-sm.webp" width="640" height="426" loading="lazy" alt="El patio de noche visto desde la escalera"></button>
+      <button type="button" data-cat="lugar" data-full="img/salon-vidrio.webp" aria-label="Ampliar: El salón iluminado visto desde el patio"><img src="img/salon-vidrio.webp" width="578" height="578" loading="lazy" alt="El salón iluminado visto desde el patio"></button>
+      <button type="button" data-cat="lugar" data-full="img/patio-puertas-noche.webp" aria-label="Ampliar: Las puertas del salón abiertas al patio de noche"><img src="img/patio-puertas-noche.webp" width="578" height="578" loading="lazy" alt="Las puertas del salón abiertas al patio de noche"></button>
+      <button type="button" data-cat="lugar" data-full="img/puerta-salon.webp" aria-label="Ampliar: Puerta doble de madera y vidrio hacia el salón"><img src="img/puerta-salon.webp" width="578" height="578" loading="lazy" alt="Puerta doble de madera y vidrio hacia el salón"></button>
+      <button type="button" data-cat="lugar" data-full="img/pista.webp" aria-label="Ampliar: Pista con piso de madera y paredes de ladrillo"><img src="img/pista.webp" width="578" height="578" loading="lazy" alt="Pista con piso de madera y paredes de ladrillo"></button>
+      <button type="button" data-cat="lugar" data-full="img/puertas-redondas.webp" aria-label="Ampliar: Puertas de madera con vidrios redondos y aplique de bronce"><img src="img/puertas-redondas.webp" width="578" height="578" loading="lazy" alt="Puertas de madera con vidrios redondos y aplique de bronce"></button>
+      <button type="button" data-cat="lugar" data-full="img/zaguan.webp" aria-label="Ampliar: Zaguán con baranda de hierro"><img src="img/zaguan.webp" width="578" height="578" loading="lazy" alt="Zaguán con baranda de hierro"></button>
+      <button type="button" data-cat="lugar" data-full="img/bano.webp" aria-label="Ampliar: Baño con mesada de mármol y flores"><img src="img/bano.webp" width="578" height="578" loading="lazy" alt="Baño con mesada de mármol y flores"></button>
+    </div>
+    <p class="galeria-nota">Fotos de la web de PH Eventos.</p>
+  </div>
+</section>
+
+<dialog class="visor" id="visor" aria-label="Foto ampliada">
+  <figure>
+    <img id="visor-img" src="data:," alt="">
+    <figcaption><span id="visor-txt"></span><span id="visor-num"></span></figcaption>
+  </figure>
+  <div class="ctrl">
+    <button type="button" id="visor-prev" aria-label="Foto anterior">←</button>
+    <button type="button" id="visor-cerrar" aria-label="Cerrar">✕</button>
+    <button type="button" id="visor-next" aria-label="Foto siguiente">→</button>
+  </div>
+</dialog>
+
+<section class="seccion" id="opiniones" aria-labelledby="t-opiniones" style="padding-top:0">
+  <div class="contenedor">
+    <p class="etiqueta revelar">Libro de firmas</p>
+    <h2 class="titulo revelar" id="t-opiniones">Lo que escriben después de la fiesta</h2>
+    <div class="libro">
+      <div class="puntaje revelar">
+        <b>4,9</b>
+        <div><span class="estrellas" aria-label="4,9 de 5 estrellas">★★★★★</span><small>265 opiniones en Google</small></div>
+      </div>
+      <div class="hojas">
+        <figure class="firma revelar">
+          <blockquote>“Contratamos a PH eventos para festejar nuestra boda, hicimos la ceremonia y luego la fiesta. […] La barra de tragos 10 puntos, la música un lujo, tienen parlantes y equipamiento de excelente calidad y un buen DJ aparte la decoración estaba impecable.”</blockquote>
+          <figcaption><b>Giuliano</b><span>Casamiento · reseña en Google</span></figcaption>
+        </figure>
+        <figure class="firma revelar">
+          <blockquote>“Realizamos nuestro casamiento en PH eventos y la verdad salió todo increíble!! Muy buena la comida, la atención, la buena predisposición, la bebida. […] Fue una boda soñada!”</blockquote>
+          <figcaption><b>Maria Pia</b><span>Casamiento · reseña en Google</span></figcaption>
+        </figure>
+        <figure class="firma revelar">
+          <blockquote>“Ese día todo salió increíble, el ambiente fue súper cálido y familiar, que era una de las cosas que buscábamos. Destaco la buena atención, la comida espectacular, la iluminación, las decoraciones […]”</blockquote>
+          <figcaption><b>Priscila</b><span>Casamiento · reseña en Google</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <a class="ver-google" href="https://www.google.com/maps/place/Ph+Eventos/@-34.6309499,-58.4257278,15z/data=!4m5!3m4!1s0x0:0xb72bddd637e0c8dc!8m2!3d-34.6309499!4d-58.4257278" target="_blank" rel="noopener">Ver las 265 opiniones en Google →</a>
+  </div>
+</section>
+
+<section class="seccion presupuesto" id="presupuesto" aria-labelledby="t-pres">
+  <div class="contenedor pres-grid">
+    <div>
+      <p class="etiqueta revelar">Presupuesto</p>
+      <h2 class="titulo revelar" id="t-pres">Solicitá hoy tu presupuesto y festejemos juntos</h2>
+      <p class="intro revelar">Completá los datos de tu evento y se abre WhatsApp con el mensaje listo para mandar.</p>
+      <ol class="pasos revelar">
+        <li><span>Contanos qué festejás, cuándo y para cuántos.</span></li>
+        <li><span>Mandás el mensaje por WhatsApp.</span></li>
+        <li><span>Coordinan con vos la visita al PH.</span></li>
+      </ol>
+    </div>
+    <form class="form revelar" id="form-pres" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="f-tipo">Tipo de evento</label>
+        <select id="f-tipo" name="tipo" required>
+          <option value="">Elegí una opción</option>
+          <option>Casamiento</option>
+          <option>Cumpleaños</option>
+          <option>Cumpleaños infantil</option>
+          <option>Otro evento</option>
+        </select>
+      </div>
+      <div class="dos">
+        <div class="campo">
+          <label for="f-fecha">Fecha</label>
+          <input id="f-fecha" name="fecha" type="date">
+          <span class="ayuda">Si todavía no la tenés, dejala vacía.</span>
+        </div>
+        <div class="campo">
+          <label for="f-inv">Invitados</label>
+          <input id="f-inv" name="invitados" type="number" inputmode="numeric" min="1" max="500" placeholder="Ej. 50">
+        </div>
+      </div>
+      <fieldset class="campo" id="f-ceremonia" hidden>
+        <legend>¿Hacen la ceremonia en el PH?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="ceremonia" value="Sí, ceremonia y fiesta en el PH"> Sí</label>
+          <label><input type="radio" name="ceremonia" value="No, solo la fiesta"> No, solo la fiesta</label>
+          <label><input type="radio" name="ceremonia" value="Todavía no sé"> Todavía no sé</label>
+        </div>
+      </fieldset>
+      <p class="ayuda" id="f-error" role="alert" hidden>Completá tu nombre y el tipo de evento.</p>
+      <button class="btn btn-wa" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="seccion" id="visita" aria-labelledby="t-visita">
+  <div class="contenedor">
+    <p class="etiqueta revelar">Visitá el PH</p>
+    <h2 class="titulo revelar" id="t-visita">Vení a conocerlo en Boedo</h2>
+    <div class="contacto-grid">
+      <a class="c-card revelar" href="https://wa.me/541149937802?text=Hola%20PH%20Eventos%2C%20quiero%20coordinar%20una%20visita%20al%20PH." target="_blank" rel="noopener">
+        <h3>WhatsApp</h3>
+        <p>Coordiná tu visita o pedí info.</p>
+        <strong>11 4993-7802</strong>
+      </a>
+      <a class="c-card revelar" href="tel:+541149937802">
+        <h3>Teléfono</h3>
+        <p>Horario de visitas: <span class="marca-confirmar" style="color:var(--ladrillo);border-color:var(--ladrillo)">A CONFIRMAR</span></p>
+        <strong>(11) 4993-7802</strong>
+      </a>
+      <a class="c-card revelar" href="mailto:info@pheventos.com.ar">
+        <h3>Mail</h3>
+        <p>Para presupuestos y consultas.</p>
+        <strong>info@pheventos.com.ar</strong>
+      </a>
+      <div class="c-card revelar">
+        <h3>Redes</h3>
+        <p>Fotos de los últimos eventos.</p>
+        <div class="redes">
+          <a href="https://www.instagram.com/pheventos_/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/pheventos.info/" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+      <div class="c-mapa revelar">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13131.761045231473!2d-58.4257278!3d-34.6309499!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xb72bddd637e0c8dc!2sPh+Eventos!5e0!3m2!1ses-419!2sar!4v1565639248748!5m2!1ses-419!2sar" loading="lazy" title="Mapa de PH Eventos en Av. La Plata 1362, Boedo" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="c-dir">
+          <h3>PH Eventos</h3>
+          <p>Av. La Plata 1362, Boedo, CABA</p>
+          <a href="https://www.google.com/maps/place/Ph+Eventos/@-34.6309499,-58.4257278,15z/data=!4m5!3m4!1s0x0:0xb72bddd637e0c8dc!8m2!3d-34.6309499!4d-58.4257278" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <img src="img/logo-ph.webp" alt="PH Eventos" width="784" height="252" loading="lazy">
+    <p>Av. La Plata 1362, Boedo, CABA · <a href="tel:+541149937802">(11) 4993-7802</a> · <a href="mailto:info@pheventos.com.ar">info@pheventos.com.ar</a></p>
+    <p>Demo de muestra, no es el sitio oficial.</p>
+  </div>
+</footer>
+
+<nav class="barra-celu" aria-label="Contacto rápido">
+  <a href="tel:+541149937802"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Llamar</a>
+  <a class="wa" href="https://wa.me/541149937802?text=Hola%20PH%20Eventos%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20evento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+  <a class="pres" href="#presupuesto">Pedí presupuesto</a>
+</nav>
+
+<script>
+(() => {
+  const WA = '541149937802';
+  const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Aparecer al bajar
+  const revelables = document.querySelectorAll('.revelar');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    revelables.forEach(el => io.observe(el));
+  } else revelables.forEach(el => el.classList.add('visto'));
+
+  // Plano: marca el ambiente en el que estás
+  const centros = { zaguan:[110,57], salon:[76,150], dj:[76,262], patio:[176,220], terraza:[110,470] };
+  const pin = document.getElementById('pin');
+  const enlaces = document.querySelectorAll('.plano a.amb, .tira a');
+  function marcar(id) {
+    enlaces.forEach(a => a.setAttribute('aria-current', a.dataset.room === id ? 'true' : 'false'));
+    const c = centros[id];
+    if (pin && c) pin.setAttribute('transform', `translate(${c[0]} ${c[1]})`);
+  }
+  const ambientes = document.querySelectorAll('.ambiente');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) marcar(e.target.dataset.room);
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ambientes.forEach(a => obs.observe(a));
+  }
+  marcar('zaguan');
+  if (!reducir && pin) pin.style.transition = 'transform .6s cubic-bezier(.3,.7,.2,1)';
+
+  // Tour 360: carga el recorrido de Google solo cuando lo piden
+  const tb = document.getElementById('tour-boton');
+  tb.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = tb.dataset.src;
+    f.title = 'Tour virtual 360° de PH Eventos en Google Maps';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    document.getElementById('tour-caja').append(f);
+    tb.remove();
+    f.focus();
+  });
+
+  // Galería: resaltar por ocasión
+  const fotos = [...document.querySelectorAll('#galeria-grid button')];
+  const filtros = document.querySelectorAll('.filtros button');
+  let actual = 'todo';
+  filtros.forEach(b => b.addEventListener('click', () => {
+    actual = b.dataset.filtro;
+    filtros.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    fotos.forEach(f => {
+      const ok = actual === 'todo' || f.dataset.cat === actual;
+      f.classList.toggle('atenuada', !ok);
+      f.tabIndex = ok ? 0 : -1;
+      f.setAttribute('aria-hidden', ok ? 'false' : 'true');
+    });
+  }));
+
+  // Visor con <dialog>
+  const visor = document.getElementById('visor'), vImg = document.getElementById('visor-img'),
+        vTxt = document.getElementById('visor-txt'), vNum = document.getElementById('visor-num');
+  let lista = [], i = 0, origen = null;
+  function pintar() {
+    const b = lista[i], im = b.querySelector('img');
+    vImg.src = b.dataset.full; vImg.alt = im.alt; vTxt.textContent = im.alt;
+    vNum.textContent = `${i + 1} / ${lista.length}`;
+  }
+  fotos.forEach(b => b.addEventListener('click', () => {
+    lista = fotos.filter(f => !f.classList.contains('atenuada'));
+    i = Math.max(0, lista.indexOf(b)); origen = b; pintar(); visor.showModal();
+  }));
+  const mover = d => { i = (i + d + lista.length) % lista.length; pintar(); };
+  document.getElementById('visor-prev').onclick = () => mover(-1);
+  document.getElementById('visor-next').onclick = () => mover(1);
+  document.getElementById('visor-cerrar').onclick = () => visor.close();
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+  visor.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mover(1); if (e.key === 'ArrowLeft') mover(-1); });
+  visor.addEventListener('close', () => origen && origen.focus());
+
+  // Formulario de presupuesto → WhatsApp
+  const form = document.getElementById('form-pres'), tipo = document.getElementById('f-tipo'),
+        cer = document.getElementById('f-ceremonia'), err = document.getElementById('f-error'),
+        fecha = document.getElementById('f-fecha');
+  const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  fecha.min = hoy.toISOString().slice(0, 10);
+  tipo.addEventListener('change', () => { cer.hidden = tipo.value !== 'Casamiento'; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form), nombre = (d.get('nombre') || '').trim();
+    if (!nombre || !d.get('tipo')) { err.hidden = false; (nombre ? tipo : form.nombre).focus(); return; }
+    err.hidden = true;
+    const l = [`Hola PH Eventos, soy ${nombre}. Quiero pedir un presupuesto.`, `• Evento: ${d.get('tipo')}`];
+    if (d.get('fecha')) { const [a, m, di] = d.get('fecha').split('-'); l.push(`• Fecha: ${di}/${m}/${a}`); }
+    else l.push('• Fecha: a definir');
+    if (d.get('invitados')) l.push(`• Invitados: ${d.get('invitados')}`);
+    if (d.get('tipo') === 'Casamiento' && d.get('ceremonia')) l.push(`• Ceremonia: ${d.get('ceremonia')}`);
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(l.join('\n'))}`, '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>
