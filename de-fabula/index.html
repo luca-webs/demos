@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De Fábula · Salón de fiestas infantiles y familiares en Boedo</title>
+<meta name="description" content="De Fábula, salón de fiestas infantiles, teens y familiares en Av. La Plata 1295, Boedo. Inflables, toro mecánico, pared de escalar y pista de carreras gigante. 4,4 en Google con más de 700 reseñas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7B2FB0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&amp;family=Fredoka:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cancha-futbol.webp" imagesrcset="img/cancha-futbol-sm.webp 480w, img/cancha-futbol.webp 800w" imagesizes="(max-width: 760px) 92vw, 46vw" fetchpriority="high">
+<style>
+:root{
+  --papel:#FFF8EE;
+  --papel-2:#FBEFDD;
+  --lila:#EBDDF6;
+  --lila-2:#D8C2EC;
+  --violeta:#7B2FB0;
+  --violeta-claro:#B35BD4;
+  --violeta-sombra:#4E1A73;
+  --amarillo-sombra:#C58A06;
+  --tinta:#2A1A3D;
+  --tinta-suave:#5A4870;
+  --amarillo:#FFC53D;
+  --naranja:#F2803A;
+  --rosa:#E45A9B;
+  --verde:#3E9E6E;
+  --sombra:0 1px 0 rgba(42,26,61,.08), 0 18px 40px -18px rgba(42,26,61,.35);
+  --radio:18px;
+  --display:"Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --texto:"Andika", "Trebuchet MS", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;color:var(--tinta);font-family:var(--texto);font-size:1.06rem;line-height:1.6;
+  background-color:var(--lila);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(123,47,176,.10) 1px, transparent 1.5px),
+    linear-gradient(180deg, var(--lila) 0%, #F3E9FA 40%, var(--lila) 100%);
+  background-size:22px 22px, 100% 100%;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--violeta)}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:6px}
+.solo-lector{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;padding:0;margin:-1px}
+.saltar{position:absolute;left:1rem;top:-4rem;background:var(--tinta);color:#fff;padding:.6rem 1rem;border-radius:10px;z-index:100}
+.saltar:focus{top:1rem}
+.envoltura{width:min(1160px, 100% - 2.4rem);margin-inline:auto}
+
+/* aviso de demo */
+.aviso{margin:0;background:var(--tinta);color:#F3E9FA;text-align:center;font-size:.86rem;padding:.45rem 1rem}
+.aviso strong{color:var(--amarillo)}
+
+/* cabecera */
+.cabecera{position:sticky;top:0;z-index:40;background:rgba(255,248,238,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:2px dashed var(--lila-2)}
+.cabecera .envoltura{display:flex;align-items:center;gap:1rem;min-height:66px}
+.marca{display:flex;align-items:center;gap:.45rem;text-decoration:none;color:var(--violeta);font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1}
+.marca svg{width:30px;height:30px;flex:none}
+.marca span{display:block}
+.marca small{display:block;font-family:var(--texto);font-weight:400;font-size:.72rem;color:var(--tinta-suave);letter-spacing:.02em}
+.nav{margin-left:auto;display:flex;gap:.2rem}
+.nav a{font-family:var(--display);font-weight:500;text-decoration:none;color:var(--tinta);padding:.45rem .7rem;border-radius:999px;font-size:.98rem}
+.nav a:hover{background:var(--lila)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:.95rem 1.4rem;transition:transform .2s ease, box-shadow .2s ease, background-color .2s ease}
+.boton svg{width:20px;height:20px;flex:none}
+.boton-principal{background:var(--violeta);color:#fff;box-shadow:0 6px 0 var(--violeta-sombra)}
+.boton-principal:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--violeta-sombra)}
+.boton-principal:active{transform:translateY(4px);box-shadow:0 2px 0 var(--violeta-sombra)}
+.boton-amarillo{background:var(--amarillo);color:var(--tinta);box-shadow:0 6px 0 var(--amarillo-sombra)}
+.boton-amarillo:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--amarillo-sombra)}
+.boton-amarillo:active{transform:translateY(4px);box-shadow:0 2px 0 var(--amarillo-sombra)}
+.boton-suave{background:#fff;color:var(--violeta);box-shadow:inset 0 0 0 2px var(--lila-2)}
+.boton-suave:hover{background:var(--lila)}
+.cabecera .boton{padding:.7rem 1.05rem;font-size:.98rem}
+@media (max-width:900px){.nav{display:none}.cabecera .boton{margin-left:auto}}
+
+/* PORTADA: libro abierto */
+.portada{padding:2.2rem 0 3rem;position:relative;overflow:hidden}
+.libro{position:relative;display:grid;grid-template-columns:1fr 1fr;perspective:2200px;filter:drop-shadow(0 30px 30px rgba(42,26,61,.25))}
+.libro::before{content:"";position:absolute;inset:14px -10px -14px -10px;background:var(--violeta);border-radius:26px;z-index:-1}
+.libro::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:46px;transform:translateX(-50%);background:linear-gradient(90deg, transparent, rgba(42,26,61,.18) 45%, rgba(42,26,61,.28) 50%, rgba(42,26,61,.18) 55%, transparent);pointer-events:none;z-index:3}
+.pagina{background:var(--papel);position:relative;padding:clamp(1.6rem,3.5vw,3.2rem)}
+.pagina::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg, transparent 0 31px, rgba(123,47,176,.05) 31px 32px);pointer-events:none;border-radius:inherit}
+.pagina-izq{border-radius:22px 6px 6px 22px;background:linear-gradient(90deg, var(--papel) 85%, var(--papel-2))}
+.pagina-der{border-radius:6px 22px 22px 6px;background:linear-gradient(270deg, var(--papel) 85%, var(--papel-2));transform-origin:left center;transform-style:preserve-3d;display:flex;flex-direction:column;justify-content:center}
+.volanta{font-family:var(--display);font-weight:600;color:var(--naranja);text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;margin:0 0 .8rem;display:flex;align-items:center;gap:.5rem}
+.volanta::before{content:"";width:28px;height:3px;background:currentColor;border-radius:3px}
+.portada h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:700;color:var(--tinta)}
+.portada h1 em{font-style:normal;color:var(--violeta);display:block}
+.cinta{display:inline-block;margin:1rem 0 1.1rem;background:var(--amarillo);font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,2.4vw,1.55rem);padding:.35rem 1.3rem .35rem 1rem;transform:rotate(-2deg);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);color:var(--tinta)}
+.bajada{max-width:34ch;color:var(--tinta-suave);margin:0 0 1.6rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem 1rem}
+.lamina{position:relative;margin:0;border-radius:14px;overflow:hidden;box-shadow:0 0 0 8px #fff, 0 0 0 10px var(--lila-2), var(--sombra);transform:rotate(1.2deg)}
+.lamina img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pie-lamina{font-family:var(--display);font-size:.9rem;color:var(--tinta-suave);margin:1.2rem 0 0;text-align:center}
+.numero-pagina{position:absolute;bottom:.9rem;font-family:var(--display);font-size:.85rem;color:var(--tinta-suave)}
+.pagina-izq .numero-pagina{left:1.4rem}
+.pagina-der .numero-pagina{right:1.4rem}
+.sello{position:absolute;z-index:5;top:-26px;right:clamp(10px,3vw,40px);width:132px;height:132px;border-radius:50%;background:var(--naranja);color:#fff;display:grid;place-content:center;text-align:center;font-family:var(--display);line-height:1.05;transform:rotate(10deg);box-shadow:0 10px 24px -8px rgba(42,26,61,.5);text-decoration:none;transition:transform .3s ease}
+.sello:hover{transform:rotate(0deg) scale(1.05)}
+.sello::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(255,255,255,.75)}
+.sello b{font-size:2.3rem;font-weight:700}
+.sello b span{color:var(--amarillo);font-size:1.4rem;vertical-align:.4em}
+.sello small{font-size:.74rem;font-weight:500;display:block;max-width:12ch;margin-inline:auto}
+.marcapaginas{position:absolute;top:-12px;right:22%;width:34px;height:120px;background:var(--rosa);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:4}
+.astro{position:absolute;color:var(--amarillo);pointer-events:none}
+.astro svg{width:100%;height:100%}
+.astro-1{width:42px;height:42px;left:3%;top:30px}
+.astro-2{width:30px;height:30px;right:4%;bottom:26px;color:#fff}
+.astro-3{width:54px;height:54px;left:46%;bottom:6px;color:var(--violeta-claro)}
+
+@media (max-width:760px){
+  .libro{grid-template-columns:1fr}
+  .libro::after{display:none}
+  .pagina-izq{border-radius:22px 22px 6px 6px;padding-top:6.4rem}
+  .pagina-der{border-radius:6px 6px 22px 22px;transform-origin:center top}
+  .sello{width:108px;height:108px;top:-30px;right:8px}
+  .sello b{font-size:1.9rem}
+  .marcapaginas{right:auto;left:20px;height:80px}
+  .numero-pagina{display:none}
+}
+
+/* contratapa: reseñas */
+.contratapa{padding:1rem 0 4rem}
+.contratapa-encabezado{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.contratapa h2{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.citas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.cita{margin:0;background:#fff;border-radius:var(--radio);padding:1.6rem 1.5rem 1.3rem;position:relative;box-shadow:var(--sombra)}
+.cita:nth-child(1){transform:rotate(-1.2deg)}
+.cita:nth-child(2){transform:rotate(.8deg) translateY(10px)}
+.cita:nth-child(3){transform:rotate(-.5deg)}
+.cita::before{content:"\201C";position:absolute;top:-.35em;left:.25em;font-family:var(--display);font-weight:700;font-size:5rem;color:var(--amarillo);line-height:1}
+.cita blockquote{margin:0}
+.cita p{margin:.4rem 0 0}
+.cita figcaption{margin-top:1rem;display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600}
+.estrellas{color:var(--naranja);letter-spacing:.1em;font-size:.95rem}
+@media (max-width:860px){.citas{grid-template-columns:1fr}.cita:nth-child(n){transform:none}}
+
+/* capítulos */
+.capitulo{padding:4.5rem 0}
+.capitulo-encabezado{margin-bottom:2.2rem;max-width:720px}
+.numero-capitulo{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--display);font-weight:600;color:var(--violeta);background:#fff;padding:.3rem .9rem .3rem .4rem;border-radius:999px;box-shadow:inset 0 0 0 2px var(--lila-2);font-size:.92rem;margin-bottom:1rem}
+.numero-capitulo i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--violeta);color:#fff;display:grid;place-content:center;font-size:.9rem}
+.capitulo h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.capitulo h2 .subrayado{background:linear-gradient(transparent 62%, var(--amarillo) 62%, var(--amarillo) 90%, transparent 90%) no-repeat;background-size:100% 100%}
+.js .capitulo h2 .subrayado{background-size:0% 100%;transition:background-size .9s cubic-bezier(.2,.8,.2,1) .2s}
+.js .visto .capitulo h2 .subrayado,.js .capitulo.visto h2 .subrayado{background-size:100% 100%}
+.capitulo-encabezado p{color:var(--tinta-suave);margin:.8rem 0 0}
+
+/* capítulo 1: edades con cintas y hoja que pasa */
+.cuaderno{display:grid;grid-template-columns:auto 1fr;gap:0;align-items:start}
+.cintas{display:flex;flex-direction:column;gap:.55rem;padding-top:1.4rem;position:relative;z-index:2}
+.cinta-edad{appearance:none;border:0;cursor:pointer;text-align:left;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--tinta);background:#fff;padding:.85rem 1.6rem .85rem 1.1rem;border-radius:14px 0 0 14px;min-width:210px;box-shadow:inset -6px 0 0 var(--c);transition:transform .25s ease, background-color .25s ease, color .25s ease;display:flex;flex-direction:column;line-height:1.15}
+.cinta-edad small{font-family:var(--texto);font-weight:400;font-size:.8rem;color:var(--tinta-suave)}
+.cinta-edad:hover{transform:translateX(-6px)}
+.cinta-edad[aria-selected="true"]{background:var(--c);color:#fff;transform:translateX(10px);box-shadow:none}
+.cinta-edad[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+.hojas{perspective:1800px}
+.hoja{background:var(--papel);border-radius:6px 22px 22px 6px;box-shadow:var(--sombra), -10px 0 0 -4px var(--lila-2);display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;transform-origin:left center;min-height:420px}
+.hoja[hidden]{display:none}
+.hoja.pasando{animation:pasarHoja .75s cubic-bezier(.25,.8,.25,1) both}
+@keyframes pasarHoja{
+  0%{transform:rotateY(-88deg);opacity:.2;filter:brightness(.85)}
+  60%{opacity:1}
+  100%{transform:rotateY(0);opacity:1;filter:none}
+}
+.hoja-foto{position:relative;margin:0}
+.hoja-foto img{width:100%;height:100%;object-fit:cover;min-height:260px}
+.hoja-foto figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(255,248,238,.94);border-radius:999px;padding:.3rem .9rem;font-family:var(--display);font-size:.85rem}
+.hoja-texto{padding:clamp(1.4rem,3vw,2.4rem)}
+.hoja-texto h3{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--c)}
+.hoja-texto .edad{font-family:var(--display);font-weight:500;color:var(--tinta-suave);margin:.2rem 0 1rem}
+.capitular::first-letter{float:left;font-family:var(--display);font-weight:700;font-size:3.6em;line-height:.8;margin:.08em .12em 0 0;color:var(--c);padding:.1em .12em;background:var(--lila);border-radius:10px}
+.fichas{list-style:none;padding:0;margin:1.2rem 0 1.4rem;display:flex;flex-wrap:wrap;gap:.45rem}
+.fichas li{font-family:var(--display);font-size:.88rem;font-weight:500;background:#fff;border-radius:999px;padding:.3rem .8rem;box-shadow:inset 0 0 0 2px var(--lila-2)}
+.texto-fuente{font-size:.82rem;color:var(--tinta-suave);margin:0 0 1rem}
+@media (max-width:860px){
+  .cuaderno{grid-template-columns:1fr}
+  .cintas{flex-direction:row;overflow-x:auto;padding:0 0 .2rem;gap:.4rem;scrollbar-width:none}
+  .cintas::-webkit-scrollbar{display:none}
+  .cinta-edad{min-width:auto;flex:none;border-radius:14px 14px 0 0;padding:.75rem 1rem 1rem;box-shadow:inset 0 -6px 0 var(--c)}
+  .cinta-edad:hover{transform:translateY(-3px)}
+  .cinta-edad[aria-selected="true"]{transform:translateY(6px)}
+  .hoja{grid-template-columns:1fr;border-radius:6px 6px 22px 22px;transform-origin:center top;min-height:0}
+  .hoja-foto img{aspect-ratio:16/9;min-height:0;height:auto}
+  @keyframes pasarHoja{0%{transform:rotateX(70deg);opacity:.2}100%{transform:none;opacity:1}}
+}
+
+/* capítulo 2: índice de juegos */
+.capitulo-juegos{background:var(--papel);border-block:2px dashed var(--lila-2)}
+.indice{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.marco{position:sticky;top:90px;margin:0;background:#fff;padding:12px 12px 14px;border-radius:20px;box-shadow:var(--sombra);transform:rotate(-1deg);z-index:2}
+.marco-foto{position:relative;border-radius:12px;overflow:hidden;background:var(--lila)}
+.marco-foto img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:opacity .35s ease, transform .6s ease}
+.marco-foto img.cambiando{opacity:0;transform:scale(1.03)}
+.marco figcaption{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .3rem 0;font-family:var(--display);font-weight:600;font-size:1.15rem}
+.ver-grande{appearance:none;border:0;background:var(--lila);color:var(--violeta);font-family:var(--display);font-weight:600;font-size:.88rem;border-radius:999px;padding:.45rem .9rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.ver-grande svg{width:16px;height:16px}
+.ver-grande:hover{background:var(--lila-2)}
+.lista-indice{list-style:none;margin:0;padding:0;counter-reset:juego}
+.lista-indice li{counter-increment:juego}
+.entrada{appearance:none;width:100%;background:transparent;border:0;cursor:pointer;display:flex;align-items:baseline;gap:.6rem;padding:.72rem .4rem;font-family:var(--display);font-size:clamp(1.08rem,2vw,1.3rem);font-weight:500;color:var(--tinta);text-align:left;border-radius:12px;transition:background-color .2s ease, padding .25s ease}
+.entrada::before{content:counter(juego, decimal-leading-zero);font-size:.8rem;font-weight:600;color:var(--violeta-claro);width:1.8em;flex:none}
+.entrada .puntos{flex:1;border-bottom:3px dotted var(--lila-2);transform:translateY(-.25em);min-width:2rem}
+.entrada .tipo{font-family:var(--texto);font-size:.82rem;color:var(--tinta-suave);flex:none}
+.entrada .nuevo{font-size:.72rem;font-weight:700;background:var(--naranja);color:#fff;border-radius:999px;padding:.12rem .5rem;flex:none;align-self:center}
+.entrada:hover,.entrada[aria-pressed="true"]{background:var(--lila);padding-left:.9rem}
+.entrada[aria-pressed="true"] .puntos{border-color:var(--violeta)}
+.indice-nota{margin:1.2rem 0 0;font-size:.86rem;color:var(--tinta-suave)}
+@media (max-width:860px){
+  .indice{grid-template-columns:1fr}
+  .marco{top:72px;transform:none;padding:8px 8px 10px}
+  .marco-foto img{aspect-ratio:16/9}
+  .marco figcaption{font-size:1rem;padding-top:.55rem}
+}
+
+/* lightbox */
+.lightbox{border:0;padding:0;background:transparent;max-width:min(980px,94vw);width:100%}
+.lightbox::backdrop{background:rgba(42,26,61,.78)}
+.lightbox figure{margin:0;background:var(--papel);padding:10px;border-radius:18px}
+.lightbox img{width:100%;border-radius:10px}
+.lightbox figcaption{font-family:var(--display);font-weight:600;padding:.7rem .4rem .2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.cerrar{appearance:none;border:0;background:var(--violeta);color:#fff;border-radius:999px;font-family:var(--display);font-weight:600;padding:.5rem 1rem;cursor:pointer}
+
+/* capítulo 3: estante de temáticas */
+.estante-zona{display:grid;grid-template-columns:1.4fr 1fr;gap:2.5rem;align-items:end}
+.estante{position:relative;padding:0 0 22px}
+.estante::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:22px;background:linear-gradient(#A56B3F,#7C4A27);border-radius:6px;box-shadow:0 12px 18px -10px rgba(42,26,61,.5)}
+.lomos{list-style:none;margin:0;padding:0 .4rem;display:flex;align-items:flex-end;gap:5px;overflow-x:auto;scrollbar-width:thin;min-height:250px;padding-top:30px}
+.lomo{flex:none;width:var(--w,46px);height:var(--h,200px);background:var(--c);color:#fff;border-radius:6px 6px 3px 3px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-weight:600;font-size:1rem;letter-spacing:.02em;box-shadow:inset 4px 0 0 rgba(255,255,255,.25), inset -5px 0 0 rgba(0,0,0,.15);transition:transform .3s cubic-bezier(.2,.9,.3,1.3);position:relative;white-space:nowrap;padding:.8rem 0}
+.lomo::before,.lomo::after{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,255,255,.55)}
+.lomo::before{top:14px}
+.lomo::after{bottom:14px}
+.lomo:hover{transform:rotate(180deg) translateY(16px)}
+.lomo.oscuro{color:var(--tinta)}
+.lomo.inclinado{transform:rotate(186deg);transform-origin:bottom left;margin-left:10px}
+.estante-nota{margin:.9rem 0 0;font-size:.86rem;color:var(--tinta-suave)}
+.extras h3{font-size:1.5rem;margin-bottom:1rem}
+.stickers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.sticker{background:#fff;border-radius:20px;padding:1.1rem 1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;font-family:var(--display);font-weight:600;font-size:1.08rem;box-shadow:var(--sombra);border:3px solid #fff;outline:2px dashed var(--lila-2);outline-offset:-9px;transition:transform .25s ease}
+.sticker:nth-child(odd){transform:rotate(-1.5deg)}
+.sticker:nth-child(even){transform:rotate(1.5deg)}
+.sticker:hover{transform:rotate(0) scale(1.03)}
+.sticker svg{width:38px;height:38px;color:var(--violeta)}
+.estante-zona>*{min-width:0}
+@media (max-width:860px){.estante-zona{grid-template-columns:minmax(0,1fr)}}
+
+/* promo */
+.promo{padding:1rem 0 4.5rem}
+.promo-tarjeta{position:relative;background:var(--violeta);color:#fff;border-radius:28px;padding:clamp(1.8rem,4vw,3rem);display:grid;grid-template-columns:auto 1fr auto;gap:2rem;align-items:center;overflow:hidden}
+.promo-tarjeta::before{content:"";position:absolute;inset:0;background-image:conic-gradient(rgba(255,255,255,.07) 25%, transparent 0 50%, rgba(255,255,255,.07) 0 75%, transparent 0);background-size:36px 36px;-webkit-mask-image:linear-gradient(90deg, transparent 55%, #000);mask-image:linear-gradient(90deg, transparent 55%, #000)}
+.promo-tarjeta > *{position:relative}
+.reloj{width:96px;height:96px;border-radius:50%;background:var(--amarillo);display:grid;place-content:center;color:var(--tinta);box-shadow:0 0 0 8px rgba(255,255,255,.15)}
+.reloj svg{width:56px;height:56px}
+.promo h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+.promo p{margin:.5rem 0 0;color:#F0E2FA;max-width:52ch}
+.promo .destacado{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;background:rgba(255,255,255,.14);border-radius:999px;padding:.4rem .9rem;font-family:var(--display);font-weight:600;color:#fff}
+.promo .destacado svg{width:22px;height:22px;color:var(--amarillo)}
+@media (max-width:860px){.promo-tarjeta{grid-template-columns:1fr;gap:1.2rem}.reloj{width:72px;height:72px}.reloj svg{width:42px;height:42px}}
+
+/* capítulo 4: el cuento del cumple (formulario) */
+.capitulo-cuento{padding-bottom:5rem}
+.cuento-zona{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(1.5rem,3vw,2.8rem);align-items:start}
+.cuento{background:var(--papel);border-radius:24px;padding:clamp(1.5rem,3.6vw,2.8rem);box-shadow:var(--sombra);position:relative}
+.cuento::before{content:"";position:absolute;top:18px;bottom:18px;left:clamp(.8rem,2vw,1.3rem);border-left:2px solid rgba(228,90,155,.35)}
+.relato{font-size:clamp(1.12rem,2.1vw,1.32rem);line-height:2.35;margin:0;padding-left:clamp(.8rem,2vw,1.2rem)}
+.relato input,.relato select{font:inherit;font-family:var(--display);font-weight:600;color:var(--violeta);background:transparent;border:0;border-bottom:3px dashed var(--violeta-claro);border-radius:0;padding:0 .2rem;margin:0 .1rem;min-width:0;width:var(--ancho,9ch);transition:border-color .2s ease, background-color .2s ease;line-height:1.3}
+.relato select{width:auto;max-width:100%;cursor:pointer;padding-right:.2rem}
+.relato input::placeholder{color:#B9A6CC;font-weight:500}
+.relato input:focus,.relato select:focus{outline:none;border-bottom-style:solid;border-color:var(--naranja);background:rgba(255,197,61,.18)}
+.relato input:user-invalid{border-color:#C2264B}
+.relato input[type="number"]{--ancho:3.6ch;text-align:center}
+.relato input[type="date"]{--ancho:auto}
+.faltan{display:inline-block;font-family:var(--display);font-weight:600;font-size:.82em;background:var(--amarillo);color:var(--tinta);border-radius:999px;padding:0 .6rem;line-height:1.7;transform:rotate(-2deg)}
+.faltan:empty{display:none}
+.cuento-pie{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:1.8rem;padding-left:clamp(.8rem,2vw,1.2rem)}
+.cuento-pie p{margin:0;font-size:.86rem;color:var(--tinta-suave);max-width:36ch}
+.vista{position:sticky;top:90px}
+.vista h3{font-size:1.25rem;margin-bottom:.8rem}
+.telefono{background:#E9DFD2;border-radius:26px;padding:1rem;box-shadow:var(--sombra);background-image:radial-gradient(circle at 10px 10px, rgba(42,26,61,.05) 2px, transparent 2.5px);background-size:24px 24px}
+.telefono-cabeza{display:flex;align-items:center;gap:.6rem;background:#075E54;color:#fff;margin:-1rem -1rem 1rem;padding:.75rem 1rem;border-radius:26px 26px 0 0;font-family:var(--display);font-weight:600}
+.telefono-cabeza span{width:34px;height:34px;border-radius:50%;background:var(--violeta);display:grid;place-content:center;font-size:.8rem}
+.burbuja{background:#DCF8C6;border-radius:14px 14px 4px 14px;padding:.8rem .95rem;margin-left:12%;white-space:pre-line;font-size:.95rem;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.1);word-break:break-word}
+.vista-nota{font-size:.82rem;color:var(--tinta-suave);margin:.8rem 0 0}
+.cuento-zona>*{min-width:0}
+@media (max-width:900px){.cuento-zona{grid-template-columns:minmax(0,1fr)}.vista{position:static}}
+
+/* cómo llegar */
+.llegar{padding:4.5rem 0;background:var(--papel);border-top:2px dashed var(--lila-2)}
+.llegar-grilla{display:grid;grid-template-columns:1fr 1.25fr;gap:2rem;align-items:stretch}
+.datos{display:flex;flex-direction:column;gap:1.1rem}
+.dato{background:#fff;border-radius:18px;padding:1rem 1.2rem;box-shadow:inset 0 0 0 2px var(--lila);display:flex;gap:.9rem;align-items:flex-start}
+.dato svg{width:28px;height:28px;flex:none;color:var(--violeta);margin-top:.15rem}
+.dato h3{font-size:1.08rem;margin-bottom:.15rem}
+.dato p{margin:0;color:var(--tinta-suave)}
+.dato a{font-weight:700}
+.redes{display:flex;gap:.6rem;flex-wrap:wrap}
+.redes a{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none;font-family:var(--display);font-weight:600;color:var(--violeta);background:var(--lila);border-radius:999px;padding:.45rem .9rem}
+.redes svg{width:18px;height:18px;margin:0;color:currentColor}
+.mapa{border-radius:24px;overflow:hidden;box-shadow:var(--sombra);min-height:360px;background:var(--lila);border:8px solid #fff}
+.mapa iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+@media (max-width:860px){.llegar-grilla{grid-template-columns:1fr}}
+
+/* fin */
+.fin{padding:4rem 0 7rem;text-align:center;position:relative}
+.fin .palabra{font-family:var(--display);font-weight:700;font-size:clamp(4rem,14vw,9rem);color:var(--violeta);line-height:.9;margin:0;display:inline-flex;align-items:center;gap:.15em}
+.fin .palabra svg{width:.4em;height:.4em;color:var(--amarillo)}
+.fin p{margin:.8rem auto 0;max-width:46ch;color:var(--tinta-suave)}
+.fin .legal{font-size:.8rem;margin-top:2.2rem}
+
+/* botón fijo de WhatsApp */
+.wa-fijo{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:.55rem;background:#25D366;color:#0B3B1E;text-decoration:none;font-family:var(--display);font-weight:700;border-radius:999px;padding:.55rem 1.1rem .55rem .55rem;box-shadow:0 10px 24px -8px rgba(11,59,30,.55);transition:transform .2s ease}
+.wa-fijo:hover{transform:translateY(-3px)}
+.wa-fijo span.icono{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-content:center}
+.wa-fijo svg{width:26px;height:26px;color:#1DA851}
+@media (max-width:600px){.wa-fijo{padding:.5rem}.wa-fijo .texto-wa{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+
+/* aparición al scrollear */
+.js .revelar{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .revelar.visto{opacity:1;transform:none}
+
+/* portada: la página derecha se da vuelta al abrir */
+.js .pagina-der{animation:abrirLibro 1.25s cubic-bezier(.3,.7,.2,1) .15s both}
+@keyframes abrirLibro{
+  0%{transform:rotateY(-165deg);filter:brightness(.8)}
+  100%{transform:rotateY(0);filter:none}
+}
+@media (max-width:760px){
+  @keyframes abrirLibro{0%{transform:rotateX(-80deg);opacity:.3}100%{transform:none;opacity:1}}
+}
+.astro{animation:titilar 3.6s ease-in-out infinite}
+.astro-2{animation-delay:1.2s}
+.astro-3{animation-delay:2.1s}
+@keyframes titilar{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.45;transform:scale(.82) rotate(18deg)}}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .pagina-der{animation:fundido .5s ease both!important}
+  .hoja.pasando{animation:fundido .4s ease both!important}
+  .js .revelar{transform:none;transition:opacity .5s ease!important}
+  .astro{animation:none!important}
+  .lomo:hover,.sticker:hover,.boton:hover,.sello:hover{transform:none}
+  @keyframes fundido{from{opacity:0}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<p class="aviso"><strong>Demo de muestra:</strong> no es el sitio oficial de De Fábula.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l2.7 6.1 6.6.6-5 4.4 1.5 6.5L12 16l-5.8 3.4 1.5-6.5-5-4.4 6.6-.6z"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 2.5a9.5 9.5 0 1 0 6 15.9A8 8 0 0 1 15.5 2.5z"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.9 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm4.7 11.2L20 20M10.5 7.5v6M7.5 10.5h6"/></symbol>
+  </defs>
+</svg>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#contenido" aria-label="De Fábula, ir al inicio">
+      <svg aria-hidden="true"><use href="#i-estrella"/></svg>
+      <span>De Fábula<small>Fiestas para chicos y familias</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#edades">Edades</a>
+      <a href="#juegos">Juegos</a>
+      <a href="#tematicas">Temáticas</a>
+      <a href="#promos">Promos</a>
+      <a href="#llegar">Cómo llegar</a>
+    </nav>
+    <a class="boton boton-principal" href="#cuento">Reservá tu fecha</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- PORTADA -->
+  <section class="portada" aria-labelledby="titulo">
+    <span class="astro astro-1" aria-hidden="true"><svg><use href="#i-estrella"/></svg></span>
+    <span class="astro astro-3" aria-hidden="true"><svg><use href="#i-luna"/></svg></span>
+    <div class="envoltura">
+      <div class="libro">
+        <a class="sello" href="#familias" aria-label="4,4 estrellas en Google con más de 700 reseñas. Ver qué cuentan las familias">
+          <b>4,4<span aria-hidden="true">★</span></b>
+          <small>en Google · más de 700 reseñas</small>
+        </a>
+        <span class="marcapaginas" aria-hidden="true"></span>
+        <div class="pagina pagina-izq">
+          <p class="volanta">Salón de fiestas · Boedo</p>
+          <h1 id="titulo">Viví la experiencia <em>De Fábula</em></h1>
+          <p class="cinta">¡Vas a querer volver!</p>
+          <p class="bajada">Cumples infantiles, fiestas teens y celebraciones familiares en Av. La Plata 1295, con inflables, toro mecánico, pared de escalar y una pista de carreras gigante.</p>
+          <div class="acciones">
+            <a class="boton boton-principal" href="#cuento">Reservá tu fecha</a>
+            <a class="boton boton-suave" href="https://wa.me/5491123360082?text=Hola%20De%20F%C3%A1bula!%20Quer%C3%ADa%20consultar%20por%20una%20fecha%20para%20un%20cumple." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribinos</a>
+          </div>
+          <span class="numero-pagina" aria-hidden="true">— 1 —</span>
+        </div>
+        <div class="pagina pagina-der">
+          <figure class="lamina">
+            <img src="img/cancha-futbol.webp" srcset="img/cancha-futbol-sm.webp 480w, img/cancha-futbol.webp 800w" sizes="(max-width: 760px) 92vw, 46vw" width="800" height="500" alt="La cancha de fútbol inflable del salón De Fábula, con el avión colgado del techo y la estrella dorada" fetchpriority="high">
+          </figure>
+          <p class="pie-lamina">La cancha de fútbol inflable</p>
+          <span class="numero-pagina" aria-hidden="true">— 2 —</span>
+        </div>
+      </div>
+    </div>
+    <span class="astro astro-2" aria-hidden="true"><svg><use href="#i-estrella"/></svg></span>
+  </section>
+
+  <!-- CONTRATAPA: reseñas -->
+  <section class="contratapa revelar" id="familias" aria-labelledby="t-familias">
+    <div class="envoltura">
+      <div class="contratapa-encabezado">
+        <h2 id="t-familias">Lo que cuentan las familias</h2>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=De%20F%C3%A1bula%20Av.%20La%20Plata%201295%20Buenos%20Aires" target="_blank" rel="noopener">Leer las 713 reseñas en Google</a>
+      </div>
+      <div class="citas">
+        <figure class="cita">
+          <blockquote><p>Festejamos un cumple doble hace una semana y fue un éxito. Los chicos la pasaron súper, los animadores muy copados y la encargada un amor. Incluso contemplaron un menú sin tac que pedí para una nena.</p></blockquote>
+          <figcaption><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span> Yazmin</figcaption>
+        </figure>
+        <figure class="cita">
+          <blockquote><p>Festejamos el cumple 7 de mi hija, y recomiendo ampliamente este lugar! Los chicos estuvieron siempre muy entretenidos, desde la animación, los inflables, el toro mecánico, la pared de escalar…</p></blockquote>
+          <figcaption><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span> Francia</figcaption>
+        </figure>
+        <figure class="cita">
+          <blockquote><p>Excelente todo!!! Los animadores, el salón, los inflables y el toro mecánico! Los chicos super contentos!! Me armaron la decoración perfecta!!</p></blockquote>
+          <figcaption><span class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</span> Soledad</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 1: edades -->
+  <section class="capitulo revelar" id="edades" aria-labelledby="t-edades">
+    <div class="envoltura">
+      <div class="capitulo-encabezado">
+        <span class="numero-capitulo"><i>1</i>Capítulo uno</span>
+        <h2 id="t-edades"><span class="subrayado">¿Cuántos años cumple?</span></h2>
+        <p>Elegí la cinta y pasá la hoja: cada edad tiene su propia historia.</p>
+      </div>
+      <div class="cuaderno">
+        <div class="cintas" role="tablist" aria-label="Propuestas por edad">
+          <button class="cinta-edad" role="tab" id="tab-peques" aria-controls="hoja-peques" aria-selected="true" style="--c:#E45A9B">2 a 5 años<small>Los más peques</small></button>
+          <button class="cinta-edad" role="tab" id="tab-chicos" aria-controls="hoja-chicos" aria-selected="false" tabindex="-1" style="--c:#7B2FB0">5 a 9 años<small>Infantiles</small></button>
+          <button class="cinta-edad" role="tab" id="tab-teens" aria-controls="hoja-teens" aria-selected="false" tabindex="-1" style="--c:#D2651F">Teens 10 a 13<small>Fiestas teens</small></button>
+          <button class="cinta-edad" role="tab" id="tab-adultos" aria-controls="hoja-adultos" aria-selected="false" tabindex="-1" style="--c:#2F7E57">Adultos y familias<small>Comuniones, bautismos y más</small></button>
+        </div>
+        <div class="hojas">
+          <div class="hoja" role="tabpanel" id="hoja-peques" aria-labelledby="tab-peques" style="--c:#E45A9B" tabindex="0">
+            <figure class="hoja-foto">
+              <img src="img/peques.webp" srcset="img/peques-sm.webp 480w, img/peques.webp 950w" sizes="(max-width: 860px) 92vw, 34vw" width="950" height="400" loading="lazy" alt="Autitos a batería sobre la pista de carreras del salón">
+              <figcaption>La pista de carreras</figcaption>
+            </figure>
+            <div class="hoja-texto">
+              <h3>Los más peques</h3>
+              <p class="edad">De 2 a 5 años</p>
+              <p class="capitular">Proponemos diferentes historias para jugar, a partir de personajes que conocen los chicos o que surgen de nuestra propia fantasía, con recursos musicales, teatralizaciones, títeres, robots y atractivos juegos inflables.</p>
+              <ul class="fichas" aria-label="Qué incluye">
+                <li>Historias para jugar</li><li>Títeres</li><li>Teatralizaciones</li><li>Robots</li><li>Música</li><li>Inflables</li>
+              </ul>
+              <button class="boton boton-amarillo consultar-edad" type="button" data-grupo="2 a 5 años">Contar el cuento de este cumple</button>
+            </div>
+          </div>
+          <div class="hoja" role="tabpanel" id="hoja-chicos" aria-labelledby="tab-chicos" style="--c:#7B2FB0" tabindex="0" hidden>
+            <figure class="hoja-foto">
+              <img src="img/infantiles.webp" srcset="img/infantiles-sm.webp 480w, img/infantiles.webp 950w" sizes="(max-width: 860px) 92vw, 34vw" width="950" height="400" loading="lazy" alt="Inflable gigante con forma de robot, con luces de colores">
+              <figcaption>El inflable robot</figcaption>
+            </figure>
+            <div class="hoja-texto">
+              <h3>Infantiles</h3>
+              <p class="edad">De 5 a 9 años</p>
+              <p class="capitular">Cada cumpleaños lo pensamos como un encuentro lúdico entre nosotros, los chicos y los adultos que acompañan. Contamos con materiales de juego diferentes según la edad, música y luces para crear clima y bailar, gran variedad de juegos inflables y mecánicos y un excelente staff de animadores.</p>
+              <ul class="fichas" aria-label="Qué incluye">
+                <li>Animadores</li><li>Música y luces</li><li>Inflables</li><li>Juegos mecánicos</li><li>Juegos según la edad</li>
+              </ul>
+              <button class="boton boton-amarillo consultar-edad" type="button" data-grupo="5 a 9 años">Contar el cuento de este cumple</button>
+            </div>
+          </div>
+          <div class="hoja" role="tabpanel" id="hoja-teens" aria-labelledby="tab-teens" style="--c:#D2651F" tabindex="0" hidden>
+            <figure class="hoja-foto">
+              <img src="img/teens.webp" srcset="img/teens-sm.webp 480w, img/teens.webp 950w" sizes="(max-width: 860px) 92vw, 34vw" width="950" height="400" loading="lazy" alt="Toro mecánico sobre su colchón inflable, con el avión y la estrella del salón detrás" style="object-position:75% 50%">
+              <figcaption>El toro mecánico</figcaption>
+            </figure>
+            <div class="hoja-texto">
+              <h3>Fiestas teens</h3>
+              <p class="edad">De 10 a 13 años</p>
+              <p class="capitular">Tenemos una gran variedad de propuestas para fiestas teens: disco roller, toro mecánico, barra de tragos sin alcohol, karaoke, disco y videos musicales.</p>
+              <ul class="fichas" aria-label="Qué incluye">
+                <li>Disco roller</li><li>Toro mecánico</li><li>Tragos sin alcohol</li><li>Karaoke</li><li>Disco</li><li>Videos musicales</li>
+              </ul>
+              <button class="boton boton-amarillo consultar-edad" type="button" data-grupo="teens de 10 a 13">Contar el cuento de esta fiesta</button>
+            </div>
+          </div>
+          <div class="hoja" role="tabpanel" id="hoja-adultos" aria-labelledby="tab-adultos" style="--c:#2F7E57" tabindex="0" hidden>
+            <figure class="hoja-foto">
+              <img src="img/adultos.webp" srcset="img/adultos-sm.webp 480w, img/adultos.webp 950w" sizes="(max-width: 860px) 92vw, 34vw" width="950" height="400" loading="lazy" alt="Mesas largas con manteles blancos y sillas blancas, junto a la pared de ladrillo con estrellas">
+              <figcaption>El salón con mesas</figcaption>
+            </figure>
+            <div class="hoja-texto">
+              <h3>Adultos y familias</h3>
+              <p class="edad">Para todas las edades</p>
+              <p class="capitular">Somos especialistas en fiestas familiares: comuniones, bautismos, despedidas y más. También hacemos eventos corporativos con un encuentro recreativo para promover el intercambio y el acercamiento amistoso.</p>
+              <ul class="fichas" aria-label="Qué incluye">
+                <li>Comuniones</li><li>Bautismos</li><li>Despedidas</li><li>Eventos corporativos</li>
+              </ul>
+              <button class="boton boton-amarillo consultar-edad" type="button" data-grupo="adultos y familias">Contar el cuento de esta fiesta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 2: el salón y sus juegos -->
+  <section class="capitulo capitulo-juegos revelar" id="juegos" aria-labelledby="t-juegos">
+    <div class="envoltura">
+      <div class="capitulo-encabezado">
+        <span class="numero-capitulo"><i>2</i>Capítulo dos</span>
+        <h2 id="t-juegos"><span class="subrayado">El salón y sus juegos</span></h2>
+        <p>El índice de este libro: tocá cada juego y aparece en la ilustración.</p>
+      </div>
+      <div class="indice">
+        <figure class="marco">
+          <div class="marco-foto">
+            <img id="marco-img" src="img/castillo.webp" srcset="img/castillo-sm.webp 480w, img/castillo.webp 800w" sizes="(max-width: 860px) 92vw, 50vw" width="800" height="500" loading="lazy" alt="El castillo inflable con forma de robot gigante">
+          </div>
+          <figcaption><span id="marco-titulo">Castillo inflable</span><button class="ver-grande" type="button" id="ver-grande"><svg aria-hidden="true"><use href="#i-lupa"/></svg>Ver grande</button></figcaption>
+        </figure>
+        <div>
+          <ol class="lista-indice">
+            <li><button class="entrada" type="button" aria-pressed="true" data-img="castillo" data-alt="El castillo inflable con forma de robot gigante">Castillo inflable<span class="puntos" aria-hidden="true"></span><span class="tipo">inflable</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="peques" data-alt="Autitos a batería sobre la pista de carreras gigante" data-ancho="950" data-alto="400">Pista de carreras gigante<span class="puntos" aria-hidden="true"></span><span class="nuevo">¡nueva!</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="toro-mecanico" data-alt="El toro mecánico con el avión y la estrella dorada detrás">Toro mecánico<span class="puntos" aria-hidden="true"></span><span class="tipo">mecánico</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="escalador" data-alt="Pared de escalar inflable roja y azul, con un animador escalando">Escalador<span class="puntos" aria-hidden="true"></span><span class="tipo">inflable</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="cancha-futbol" data-alt="Cancha de fútbol inflable con arco">Cancha de fútbol<span class="puntos" aria-hidden="true"></span><span class="tipo">inflable</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="arco-futbol" data-alt="Arco de fútbol inflable con un animador atajando">Arco de fútbol<span class="puntos" aria-hidden="true"></span><span class="tipo">inflable</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="inflable" data-alt="Inflable rojo para pegarse a la pared">Inflable<span class="puntos" aria-hidden="true"></span><span class="tipo">inflable</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="metegol" data-alt="Metegol con jugadores rojos y azules">Metegol<span class="puntos" aria-hidden="true"></span><span class="tipo">juego</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="disco" data-alt="Bola de espejos y estrella gigante de la disco">Disco<span class="puntos" aria-hidden="true"></span><span class="tipo">luces y música</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="salon-defabula" data-alt="El salón De Fábula con sus inflables, el avión y las estrellas colgadas">Salón De Fábula<span class="puntos" aria-hidden="true"></span><span class="tipo">el salón</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="salon" data-alt="La pista del salón con luces de colores y las mesas al fondo">Salón<span class="puntos" aria-hidden="true"></span><span class="tipo">el salón</span></button></li>
+            <li><button class="entrada" type="button" aria-pressed="false" data-img="salon-mesas" data-alt="Mesas con sillas blancas y la pared de ladrillo con estrellas y lunas">Salón mesas<span class="puntos" aria-hidden="true"></span><span class="tipo">el salón</span></button></li>
+          </ol>
+          <p class="indice-nota">Fotos de la galería de su web. La pista de carreras es la novedad que anuncian en sus promos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-titulo">
+    <figure>
+      <img id="lightbox-img" src="img/castillo.webp" width="800" height="500" alt="">
+      <figcaption><span id="lightbox-titulo">Castillo inflable</span><button class="cerrar" type="button" id="cerrar-lightbox">Cerrar</button></figcaption>
+    </figure>
+  </dialog>
+
+  <!-- CAPÍTULO 3: temáticas y extras -->
+  <section class="capitulo revelar" id="tematicas" aria-labelledby="t-tematicas">
+    <div class="envoltura">
+      <div class="capitulo-encabezado">
+        <span class="numero-capitulo"><i>3</i>Capítulo tres</span>
+        <h2 id="t-tematicas"><span class="subrayado">Un estante de temáticas</span></h2>
+        <p>Cada fiesta puede tener su propio cuento. Estas son algunas de las temáticas que ofrecen.</p>
+      </div>
+      <div class="estante-zona">
+        <div>
+          <div class="estante">
+            <ul class="lomos" tabindex="0" aria-label="Temáticas, se puede deslizar">
+              <li class="lomo" style="--c:#7B2FB0;--h:215px">Superhéroes</li>
+              <li class="lomo" style="--c:#2A1A3D;--h:200px;--w:50px">Star Wars</li>
+              <li class="lomo oscuro" style="--c:#FFC53D;--h:228px">Dragon Ball Z</li>
+              <li class="lomo" style="--c:#3E9E6E;--h:236px;--w:44px">Plantas vs. Zombies</li>
+              <li class="lomo" style="--c:#D2651F;--h:190px">Halloween</li>
+              <li class="lomo" style="--c:#2B5BA8;--h:222px;--w:42px">Champions League</li>
+              <li class="lomo" style="--c:#C2264B;--h:196px">Angry Birds</li>
+              <li class="lomo" style="--c:#E45A9B;--h:176px;--w:40px">Cars</li>
+              <li class="lomo" style="--c:#4A2A6B;--h:210px">Monster High</li>
+              <li class="lomo oscuro" style="--c:#BFE3F2;--h:186px">Frozen</li>
+              <li class="lomo" style="--c:#B35BD4;--h:218px">Princesas</li>
+              <li class="lomo oscuro" style="--c:#F7A9C9;--h:182px;--w:42px">Circo</li>
+              <li class="lomo" style="--c:#8E2F7A;--h:204px">Fiestas Divas</li>
+              <li class="lomo" style="--c:#1F6F78;--h:192px">Piratas</li>
+              <li class="lomo inclinado oscuro" style="--c:#FFF8EE;--h:212px;--w:56px">¡y mucho más!</li>
+            </ul>
+          </div>
+          <p class="estante-nota">Lista tomada de su web: a confirmar cuáles siguen vigentes.</p>
+        </div>
+        <div class="extras">
+          <h3>Para completar la fiesta</h3>
+          <ul class="stickers">
+            <li class="sticker"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M6 24h28M8 24a12 12 0 0 1 24 0M20 12V9M5 29h30"/></svg>Catering</li>
+            <li class="sticker"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" d="M20 5l11 30H9z"/><path fill="currentColor" d="M18 17h4v3h-4zM16 24h8v3h-8z"/></svg>Cotillón</li>
+            <li class="sticker"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8c6 4 10 4 16 0s10-4 16 0M8 10l3 9 3-8M18 9l2 9 2-9M26 11l3 8 3-9"/></svg>Ambientaciones</li>
+            <li class="sticker"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M20 23v13M15 13a5 5 0 0 1 5-3"/></svg>Candy bar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMOS -->
+  <section class="promo revelar" id="promos" aria-labelledby="t-promos">
+    <div class="envoltura">
+      <div class="promo-tarjeta">
+        <div class="reloj" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3.5"/><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M24 12v12h8"/></svg>
+        </div>
+        <div>
+          <h2 id="t-promos">Promos De Fábula de mediodía</h2>
+          <p>Consultanos por nuestras promos para mediodías de lunes a viernes (días hábiles).</p>
+          <span class="destacado"><svg aria-hidden="true"><use href="#i-estrella"/></svg>¡Tenemos una nueva pista de carreras gigante!</span>
+        </div>
+        <a class="boton boton-amarillo" href="https://wa.me/5491123360082?text=Hola%20De%20F%C3%A1bula!%20Quer%C3%ADa%20consultar%20por%20las%20promos%20de%20mediod%C3%ADa%20de%20lunes%20a%20viernes." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Consultar la promo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 4: el cuento del cumple -->
+  <section class="capitulo capitulo-cuento revelar" aria-labelledby="t-cuento">
+    <div class="envoltura">
+      <div class="capitulo-encabezado">
+        <span class="numero-capitulo"><i>4</i>Capítulo cuatro</span>
+        <h2 id="t-cuento"><span class="subrayado">Escribí el cuento de tu cumple</span></h2>
+        <p>Completá los espacios y el cuento se convierte en tu consulta por WhatsApp.</p>
+      </div>
+      <div class="cuento-zona">
+        <form class="cuento" id="cuento" novalidate>
+          <p class="relato">
+            Había una vez
+            <label class="solo-lector" for="f-nombre">Tu nombre</label><input id="f-nombre" name="nombre" type="text" placeholder="tu nombre" autocomplete="given-name" required style="--ancho:10ch">
+            que quería festejar el cumple de
+            <label class="solo-lector" for="f-cumple">Nombre de quien cumple</label><input id="f-cumple" name="cumple" type="text" placeholder="quién cumple" style="--ancho:11ch">,
+            que cumple
+            <label class="solo-lector" for="f-edad">Edad que cumple</label><input id="f-edad" name="edad" type="number" min="1" max="99" inputmode="numeric" placeholder="?">
+            años. Le interesaba la propuesta para
+            <label class="solo-lector" for="f-grupo">Propuesta por edad</label><select id="f-grupo" name="grupo">
+              <option value="">elegir edad</option>
+              <option>2 a 5 años</option>
+              <option>5 a 9 años</option>
+              <option>teens de 10 a 13</option>
+              <option>adultos y familias</option>
+            </select>,
+            y la fiesta iba a ser el
+            <label class="solo-lector" for="f-fecha">Fecha de la fiesta</label><input id="f-fecha" name="fecha" type="date" required>
+            <span class="faltan" id="faltan" aria-live="polite"></span>
+            <label class="solo-lector" for="f-horario">Horario</label><select id="f-horario" name="horario">
+              <option value="">a la tarde o al mediodía</option>
+              <option>a la tarde</option>
+              <option>al mediodía (promo de lunes a viernes)</option>
+              <option>todavía no sé el horario</option>
+            </select>,
+            con unos
+            <label class="solo-lector" for="f-chicos">Cantidad de chicos</label><input id="f-chicos" name="chicos" type="number" min="1" max="300" inputmode="numeric" placeholder="?">
+            chicos y
+            <label class="solo-lector" for="f-adultos">Cantidad de adultos</label><input id="f-adultos" name="adultos" type="number" min="0" max="300" inputmode="numeric" placeholder="?">
+            adultos. La temática soñada era
+            <label class="solo-lector" for="f-tema">Temática</label><input id="f-tema" name="tema" type="text" list="lista-tematicas" placeholder="piratas, Frozen…" style="--ancho:13ch">.
+          </p>
+          <datalist id="lista-tematicas">
+            <option value="Superhéroes"></option><option value="Star Wars"></option><option value="Dragon Ball Z"></option><option value="Plantas vs. Zombies"></option><option value="Halloween"></option><option value="Champions League"></option><option value="Angry Birds"></option><option value="Cars"></option><option value="Monster High"></option><option value="Frozen"></option><option value="Princesas"></option><option value="Circo"></option><option value="Fiestas Divas"></option><option value="Piratas"></option>
+          </datalist>
+          <div class="cuento-pie">
+            <button class="boton boton-principal" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar el cuento por WhatsApp</button>
+            <p>Se abre WhatsApp con el mensaje listo para que lo mandes vos. Solo tu nombre y la fecha son obligatorios.</p>
+          </div>
+        </form>
+        <aside class="vista" aria-labelledby="t-vista">
+          <h3 id="t-vista">Así le llega a De Fábula</h3>
+          <div class="telefono">
+            <div class="telefono-cabeza"><span aria-hidden="true">DF</span>De Fábula</div>
+            <p class="burbuja" id="vista-mensaje">Hola De Fábula! Les escribo desde la web.</p>
+          </div>
+          <p class="vista-nota">Se actualiza mientras completás el cuento.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO LLEGAR -->
+  <section class="llegar revelar" id="llegar" aria-labelledby="t-llegar">
+    <div class="envoltura">
+      <div class="capitulo-encabezado">
+        <span class="numero-capitulo"><i>5</i>Dónde pasa el cuento</span>
+        <h2 id="t-llegar" style="font-size:clamp(2rem,4.6vw,3.3rem)">Cómo llegar</h2>
+      </div>
+      <div class="llegar-grilla">
+        <div class="datos">
+          <div class="dato">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <div><h3>Dirección</h3><p>Av. La Plata 1295, Boedo, Ciudad de Buenos Aires</p></div>
+          </div>
+          <div class="dato">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 4v5l3.5 2"/></svg>
+            <div><h3>Horario</h3><p>Todos los días de 10 a 20 h, según Google (a confirmar con el salón).</p></div>
+          </div>
+          <div class="dato">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg>
+            <div><h3>WhatsApp</h3><p><a href="https://wa.me/5491123360082?text=Hola%20De%20F%C3%A1bula!%20Quer%C3%ADa%20hacer%20una%20consulta." target="_blank" rel="noopener">11 2336-0082</a></p></div>
+          </div>
+          <div class="redes">
+            <a href="https://www.instagram.com/fiestasdefabula/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>Instagram</a>
+            <a href="https://www.facebook.com/FiestasDeFabula" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21.5v-8h2.7l.4-3.2h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4a22 22 0 0 0-2.5-.1c-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5v3.2h2.7v8z"/></svg>Facebook</a>
+          </div>
+        </div>
+        <div class="mapa">
+          <iframe src="https://www.google.com/maps?q=De%20F%C3%A1bula%2C%20Av.%20La%20Plata%201295%2C%20C1250%20Buenos%20Aires&amp;output=embed" title="Mapa de Google con la ubicación de De Fábula en Av. La Plata 1295, Boedo" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" aria-label="Final">
+    <div class="envoltura">
+      <p class="palabra"><svg aria-hidden="true"><use href="#i-estrella"/></svg>Fin<svg aria-hidden="true"><use href="#i-luna"/></svg></p>
+      <p>…y vivieron felices, con inflables, toro mecánico y torta. ¡Vas a querer volver!</p>
+      <p><a class="boton boton-principal" href="#cuento">Reservá tu fecha</a></p>
+      <p class="legal">Demo de muestra hecha para De Fábula. Fotos y textos tomados de salonfiestasdefabula.com.ar y de su perfil de Google; reseñas reales acortadas, con el nombre de pila.</p>
+    </div>
+  </section>
+</main>
+
+<a class="wa-fijo" href="https://wa.me/5491123360082?text=Hola%20De%20F%C3%A1bula!%20Quer%C3%ADa%20consultar%20por%20una%20fecha%20para%20un%20cumple." target="_blank" rel="noopener" aria-label="Escribir a De Fábula por WhatsApp"><span class="icono"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span class="texto-wa">Escribinos</span></a>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  doc.classList.add('js');
+  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA = '5491123360082';
+
+  /* aparición al scrollear */
+  var revelar = document.querySelectorAll('.revelar');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visto'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -12% 0px'});
+    revelar.forEach(function(el){ io.observe(el); });
+  } else { revelar.forEach(function(el){ el.classList.add('visto'); }); }
+
+  /* capítulo 1: cintas que pasan la hoja */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.cinta-edad'));
+  function elegir(tab, foco){
+    tabs.forEach(function(t){
+      var activo = t === tab;
+      t.setAttribute('aria-selected', activo ? 'true' : 'false');
+      t.tabIndex = activo ? 0 : -1;
+      var hoja = document.getElementById(t.getAttribute('aria-controls'));
+      if (activo){
+        hoja.hidden = false;
+        hoja.classList.remove('pasando');
+        void hoja.offsetWidth;
+        hoja.classList.add('pasando');
+      } else { hoja.hidden = true; }
+    });
+    if (foco) tab.focus();
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ if (t.getAttribute('aria-selected') !== 'true') elegir(t); });
+    t.addEventListener('keydown', function(ev){
+      var n = null;
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (ev.key === 'Home') n = tabs[0];
+      if (ev.key === 'End') n = tabs[tabs.length - 1];
+      if (n){ ev.preventDefault(); elegir(n, true); }
+    });
+  });
+
+  /* capítulo 2: índice que cambia la ilustración */
+  var marcoImg = document.getElementById('marco-img');
+  var marcoTitulo = document.getElementById('marco-titulo');
+  var entradas = Array.prototype.slice.call(document.querySelectorAll('.entrada'));
+  function nombreEntrada(b){ return b.childNodes[0].textContent.trim(); }
+  function mostrarJuego(b){
+    entradas.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    var base = 'img/' + b.dataset.img;
+    var ancho = b.dataset.ancho || '800';
+    var alto = b.dataset.alto || '500';
+    var cambiar = function(){
+      marcoImg.srcset = base + '-sm.webp 480w, ' + base + '.webp ' + ancho + 'w';
+      marcoImg.src = base + '.webp';
+      marcoImg.width = +ancho; marcoImg.height = +alto;
+      marcoImg.alt = b.dataset.alt;
+      marcoTitulo.textContent = nombreEntrada(b);
+      marcoImg.classList.remove('cambiando');
+    };
+    if (reducir){ cambiar(); return; }
+    marcoImg.classList.add('cambiando');
+    setTimeout(cambiar, 220);
+  }
+  entradas.forEach(function(b){
+    b.addEventListener('click', function(){ mostrarJuego(b); });
+    b.addEventListener('mouseenter', function(){ if (window.matchMedia('(hover: hover)').matches && b.getAttribute('aria-pressed') !== 'true') mostrarJuego(b); });
+  });
+
+  /* lightbox */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbTitulo = document.getElementById('lightbox-titulo');
+  document.getElementById('ver-grande').addEventListener('click', function(){
+    lbImg.src = marcoImg.src.replace('-sm.webp', '.webp');
+    lbImg.width = marcoImg.width; lbImg.height = marcoImg.height;
+    lbImg.alt = marcoImg.alt;
+    lbTitulo.textContent = marcoTitulo.textContent;
+    if (typeof lightbox.showModal === 'function') lightbox.showModal();
+  });
+  document.getElementById('cerrar-lightbox').addEventListener('click', function(){ lightbox.close(); });
+  lightbox.addEventListener('click', function(ev){ if (ev.target === lightbox) lightbox.close(); });
+
+  /* capítulo 4: el cuento del cumple → WhatsApp */
+  var form = document.getElementById('cuento');
+  var f = form.elements;
+  var faltan = document.getElementById('faltan');
+  var vista = document.getElementById('vista-mensaje');
+  var hoy = new Date(); hoy.setHours(0,0,0,0);
+  var pad = function(n){ return (n < 10 ? '0' : '') + n; };
+  f.fecha.min = hoy.getFullYear() + '-' + pad(hoy.getMonth() + 1) + '-' + pad(hoy.getDate());
+
+  function fechaLinda(v){
+    if (!v) return '';
+    var p = v.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function diasQueFaltan(v){
+    if (!v) return null;
+    var p = v.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return Math.round((d - hoy) / 86400000);
+  }
+  function armarMensaje(){
+    var v = function(n){ return (f[n].value || '').trim(); };
+    var l = ['Hola De Fábula! Les escribo desde la web.'];
+    var quien = v('cumple');
+    var intro = v('nombre') ? 'Soy ' + v('nombre') + ' y quiero' : 'Quiero';
+    if (quien || v('edad')){
+      intro += ' festejar el cumple' + (quien ? ' de ' + quien : '') + (v('edad') ? ' (' + v('edad') + ' años)' : '') + '.';
+    } else { intro += ' consultar por una fiesta.'; }
+    l.push(intro);
+    if (v('grupo')) l.push('Propuesta: ' + v('grupo'));
+    if (v('fecha')) l.push('Fecha: ' + fechaLinda(v('fecha')));
+    if (v('horario')) l.push('Horario: ' + v('horario'));
+    if (v('chicos') || v('adultos')){
+      var g = [];
+      if (v('chicos')) g.push(v('chicos') + ' chicos');
+      if (v('adultos')) g.push(v('adultos') + ' adultos');
+      l.push('Invitados: ' + g.join(' y '));
+    }
+    if (v('tema')) l.push('Temática: ' + v('tema'));
+    l.push('¿Me pasan disponibilidad y qué incluye?');
+    return l.join('\n');
+  }
+  function actualizar(){
+    var dias = diasQueFaltan(f.fecha.value);
+    if (dias === null || isNaN(dias)) faltan.textContent = '';
+    else if (dias < 0) faltan.textContent = 'esa fecha ya pasó';
+    else if (dias === 0) faltan.textContent = '¡es hoy!';
+    else if (dias === 1) faltan.textContent = '¡falta 1 día!';
+    else faltan.textContent = '¡faltan ' + dias + ' días!';
+    vista.textContent = armarMensaje();
+  }
+  form.addEventListener('input', actualizar);
+  form.addEventListener('change', actualizar);
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(armarMensaje());
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* botones "Contar el cuento" de cada edad */
+  document.querySelectorAll('.consultar-edad').forEach(function(b){
+    b.addEventListener('click', function(){
+      f.grupo.value = b.dataset.grupo;
+      actualizar();
+      document.getElementById('cuento').scrollIntoView({behavior: reducir ? 'auto' : 'smooth', block: 'start'});
+      setTimeout(function(){ f.nombre.focus({preventScroll:true}); }, reducir ? 0 : 500);
+    });
+  });
+  actualizar();
+})();
+</script>
+</body>
+</html>
