@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Helénico Spa · Tu spa en Barracas (demo)</title>
+<meta name="description" content="Spa y centro de estética en Barracas desde 2004. Masajes, faciales, corporales, medicina estética, sauna, hidromasaje y días de spa para regalar.">
+<meta name="theme-color" content="#0e4a3c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/rincon-buda.webp" imagesrcset="img/rincon-buda-sm.webp 297w, img/rincon-buda.webp 446w" imagesizes="(min-width: 900px) 420px, 88vw" fetchpriority="high">
+<style>
+/* Dirección "Teselas": el spa como un mosaico griego.
+   Mármol + verde del logo + teselas de terracota. Marcellus (letra de inscripción) + Commissioner. */
+:root{
+  --verde:#0e4a3c; --verde-hondo:#09332a; --verde-2:#176150;
+  --agua:#d6e8e1; --marmol:#f8f6f1; --piedra:#ece7dd; --veta:#d8d0c0;
+  --terracota:#a2452f; --terracota-hondo:#8a3a27; --borde:#bdb4a2; --tinta:#1c2925; --suave:#55645f;
+  --display:"Marcellus", "Times New Roman", serif;
+  --versal:var(--display);
+  --texto:"Commissioner", system-ui, sans-serif;
+  --radio:4px;
+  --meandro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cpath d='M0 2.5H22M0 21.5H22M3.5 21.5V6.5H17.5V17.5H8V10.5H13.5V14' fill='none' stroke='%230e4a3c' stroke-width='1.6'/%3E%3C/svg%3E");
+  --meandro-claro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='24' viewBox='0 0 22 24'%3E%3Cpath d='M0 2.5H22M0 21.5H22M3.5 21.5V6.5H17.5V17.5H8V10.5H13.5V14' fill='none' stroke='%23d6e8e1' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;font-family:var(--texto);font-weight:400;font-size:1.0625rem;line-height:1.65;color:var(--tinta);
+  background:var(--marmol);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 85% 10%, #efe9de 0, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 10% 60%, #f1ede5 0, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .46 0 0 0 -2.4 1.25'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23v)' opacity='.16'/%3E%3C/svg%3E");}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--verde)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0;color:var(--verde-hondo)}
+p{margin:0 0 1rem}
+.envase{width:min(72rem,100% - 2.5rem);margin-inline:auto}
+.versal{font-family:var(--display);letter-spacing:.14em;font-size:.875rem;color:var(--terracota);}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--terracota);outline-offset:3px}
+
+/* aviso de demo */
+.aviso{background:var(--verde-hondo);color:var(--agua);font-size:.875rem;text-align:center;padding:.4rem 1rem;letter-spacing:.02em}
+
+/* cabecera */
+.cabecera{position:sticky;top:0;z-index:20;background:rgb(248 246 241 / .92);backdrop-filter:blur(8px);border-bottom:1px solid var(--veta)}
+.cabecera .envase{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.55rem}
+.marca img{width:132px;height:auto}
+.menu{display:none;gap:1.6rem;font-size:.92rem}
+.menu a{text-decoration:none;color:var(--tinta)}
+.menu a:hover{color:var(--terracota)}
+@media (min-width:960px){.menu{display:flex}}
+
+/* botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.7rem 1.35rem;border-radius:var(--radio);
+  font:500 .98rem/1.2 var(--texto);text-decoration:none;cursor:pointer;border:1.5px solid var(--verde);transition:background .25s,color .25s,transform .25s}
+.boton.lleno{background:var(--verde);color:var(--marmol)}
+.boton.lleno:hover{background:var(--verde-hondo)}
+.boton.borde{background:transparent;color:var(--verde)}
+.boton.borde:hover{background:var(--agua)}
+.boton.chico{min-height:44px;padding:.5rem 1rem;font-size:.9rem}
+.boton svg{width:1.15rem;height:1.15rem;flex:none}
+
+/* banda de meandro */
+.meandro{height:24px;background:var(--meandro) repeat-x;background-size:22px 24px;opacity:.85}
+
+/* PORTADA "Teselas" */
+.portada{padding-block:2.5rem 3rem}
+.portada .envase{display:grid;gap:2.5rem;align-items:center}
+@media (min-width:900px){.portada .envase{grid-template-columns:1.15fr .85fr;gap:4rem}.portada{padding-block:4.5rem 4rem}}
+.portada .donde{display:flex;align-items:center;gap:.7rem;margin-bottom:1.2rem}
+.portada .donde::before{content:"";width:2.2rem;height:1px;background:var(--terracota)}
+.portada h1{font-size:clamp(2.9rem,9vw,5.6rem);letter-spacing:-.01em}
+.portada h1 em{font-style:normal;color:var(--terracota)}
+.portada .bajada{font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--suave);margin:1.3rem 0 2rem;max-width:30ch}
+.portada .acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.nota-google{display:flex;align-items:center;gap:.7rem;margin-top:2.2rem;font-size:.92rem;color:var(--suave)}
+.nota-google strong{font-family:var(--display);font-size:1.5rem;color:var(--verde-hondo);font-weight:400}
+.estrellas{color:#b5832a;letter-spacing:.12em}
+.cuadro{position:relative;justify-self:center;width:min(420px,100%);padding:12px;background:var(--marmol);border:1px solid var(--veta);box-shadow:0 30px 60px -35px rgb(9 51 42 / .55)}
+.cuadro::before{content:"";position:absolute;inset:-14px;border:1px solid var(--verde);opacity:.35;pointer-events:none}
+.foto-portada{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--piedra)}
+.foto-portada img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.teselas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(10,1fr);gap:2px;pointer-events:none}
+.teselas span{background:var(--piedra);animation:tesela .9s cubic-bezier(.6,0,.2,1) forwards;animation-delay:var(--d)}
+.teselas span:nth-child(3n){background:var(--veta)}
+.teselas span:nth-child(7n){background:var(--agua)}
+.teselas span:nth-child(11n){background:#d9b8a8}
+@keyframes tesela{to{opacity:0;transform:scale(.4) rotate(8deg)}}
+.cuadro figcaption{font-size:.875rem;color:var(--suave);padding-top:.6rem;text-align:center}
+
+/* secciones */
+.seccion{padding-block:4.5rem}
+@media (min-width:900px){.seccion{padding-block:6.5rem}}
+.titulo{display:grid;gap:.8rem;margin-bottom:2.8rem;max-width:44rem}
+.titulo h2{font-size:clamp(2.1rem,5.5vw,3.4rem)}
+.titulo p{color:var(--suave);margin:0}
+.teselado{height:10px;background:
+  repeating-linear-gradient(90deg,var(--verde) 0 10px,transparent 10px 13px,var(--terracota) 13px 23px,transparent 23px 26px,var(--veta) 26px 36px,transparent 36px 39px);
+  width:117px}
+
+/* opiniones */
+.opiniones{background:var(--verde-hondo);color:var(--agua)}
+.opiniones h2,.opiniones h3{color:var(--marmol)}
+.opiniones .titulo p{color:#a9c7bc}
+.opiniones .versal{color:#e6a78f}
+.puntaje{display:grid;gap:2rem;align-items:end;margin-bottom:3rem}
+@media (min-width:800px){.puntaje{grid-template-columns:auto 1fr}}
+.puntaje .numero{font-family:var(--display);font-size:clamp(5rem,16vw,8.5rem);line-height:.85;color:var(--marmol)}
+.barras{display:grid;gap:.35rem;max-width:26rem;font-size:.875rem}
+.barras div{display:grid;grid-template-columns:1.5rem 1fr 2.5rem;gap:.6rem;align-items:center}
+.barras i{display:block;height:8px;background:rgb(214 232 225 / .15);position:relative}
+.barras i::after{content:"";position:absolute;inset:0;width:var(--p);background:var(--agua)}
+.citas{display:grid;gap:1.2rem}
+@media (min-width:760px){.citas{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.citas{grid-template-columns:repeat(4,1fr)}}
+.cita{margin:0;padding:1.6rem 1.4rem 1.3rem;border:1px solid rgb(214 232 225 / .25);display:flex;flex-direction:column;gap:1rem;position:relative}
+.cita::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:6px;background:var(--meandro-claro) repeat-x;background-size:11px 12px;opacity:.6}
+.cita blockquote{margin:0;font-size:1rem;line-height:1.6}
+.cita figcaption{margin-top:auto;font-size:.875rem;color:#a9c7bc;display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.cita figcaption b{color:var(--marmol);font-weight:500}
+.opiniones .pie{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.opiniones .boton.borde{border-color:var(--agua);color:var(--agua)}
+.opiniones .boton.borde:hover{background:rgb(214 232 225 / .1)}
+
+/* 20 años */
+.historia .envase{display:grid;gap:3rem;align-items:center}
+@media (min-width:900px){.historia .envase{grid-template-columns:.9fr 1.1fr}}
+.medallon{position:relative;justify-self:center;width:min(360px,80vw);aspect-ratio:1;border-radius:50%;padding:14px;
+  background:repeating-conic-gradient(var(--verde) 0 4deg,var(--marmol) 4deg 6deg,var(--terracota) 6deg 10deg,var(--marmol) 10deg 12deg)}
+.medallon img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:6px solid var(--marmol)}
+.anio{font-family:var(--display);font-size:clamp(3.4rem,12vw,6.5rem);line-height:.9;color:transparent;-webkit-text-stroke:1.4px var(--verde);margin:.4rem 0 1rem;letter-spacing:.04em}
+.historia h2{font-size:clamp(2.1rem,5.5vw,3.3rem);margin-bottom:1.2rem}
+.lema{border-left:3px solid var(--terracota);padding:.2rem 0 .2rem 1.1rem;font-family:var(--display);font-size:1.25rem;color:var(--verde-hondo);margin:1.6rem 0}
+
+/* tratamientos */
+.carta{display:grid;gap:0;border-top:1px solid var(--veta)}
+.rubro{border-bottom:1px solid var(--veta)}
+.rubro summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2rem 1fr auto;align-items:center;gap:1rem;padding:1.4rem .2rem;min-height:64px}
+.rubro summary::-webkit-details-marker{display:none}
+.letra{font-family:var(--display);font-size:2.4rem;color:var(--terracota);line-height:1;text-align:center}
+.rubro h3{font-size:clamp(1.5rem,3.6vw,2.1rem)}
+.rubro .cuenta{font-size:.875rem;color:var(--suave);display:block;font-family:var(--texto);margin-top:.25rem}
+.signo{width:2.4rem;height:2.4rem;border:1px solid var(--verde);display:grid;place-items:center;transition:transform .3s,background .3s}
+.signo::before{content:"+";font-size:1.4rem;line-height:1;color:var(--verde)}
+.rubro[open] .signo{transform:rotate(45deg);background:var(--agua)}
+.rubro .cuerpo{padding:0 0 1.8rem 4.2rem}
+@media (max-width:600px){.rubro .cuerpo{padding-left:.2rem}}
+.rubro .cuerpo > p{color:var(--suave);max-width:42rem}
+.lista{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.3rem;padding:0;list-style:none}
+.lista li{padding:.4rem .8rem;background:var(--marmol);border:1px solid var(--veta);font-size:.92rem}
+.lista li small{color:var(--suave)}
+
+/* El spa: tres teselas grandes */
+.circuito{display:grid;gap:1rem;margin:0 0 1.4rem}
+@media (min-width:700px){.circuito{grid-template-columns:repeat(3,1fr)}}
+.pieza{background:var(--marmol);border:1px solid var(--veta);display:flex;flex-direction:column}
+.pieza img{aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+.pieza .sin-foto{aspect-ratio:4/3;display:grid;place-items:center;background:
+  repeating-linear-gradient(0deg,transparent 0 17px,var(--marmol) 17px 19px),
+  repeating-linear-gradient(90deg,var(--agua) 0 17px,var(--marmol) 17px 19px);color:var(--verde-hondo);font-family:var(--display);font-size:1.6rem}
+.pieza div{padding:1rem 1.1rem 1.2rem}
+.pieza h4{font:400 1.3rem var(--display);margin:0 0 .3rem;color:var(--verde-hondo)}
+.pieza p{font-size:.93rem;color:var(--suave);margin:0}
+
+/* días de spa */
+.dias{background:var(--piedra)}
+.incluye{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.9rem;color:var(--suave);margin:-1.4rem 0 2.4rem}
+.incluye span::before{content:"◆ ";color:var(--terracota);font-size:.875rem}
+.mosaico{display:grid;gap:1rem}
+@media (min-width:700px){.mosaico{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1050px){.mosaico{grid-template-columns:repeat(3,1fr)}}
+.dia{background:var(--marmol);border:1px solid var(--veta);padding:1.4rem 1.3rem 1.2rem;display:flex;flex-direction:column;gap:.7rem;position:relative}
+.dia::after{content:"";position:absolute;top:10px;right:10px;width:9px;height:9px;background:var(--verde);box-shadow:-12px 0 0 var(--terracota),0 12px 0 var(--veta)}
+.dia h3{font-size:1.5rem;padding-right:2rem}
+.dia .datos{display:flex;flex-wrap:wrap;gap:.4rem}
+.dato{font-size:.875rem;padding:.2rem .55rem;background:var(--agua);color:var(--verde-hondo)}
+.dato.conf{background:transparent;border:1px dashed var(--terracota);color:var(--terracota)}
+.dia p{font-size:.95rem;color:var(--suave);margin:0}
+.dia .botones{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.6rem}
+.dia.foto{padding:0;overflow:hidden}
+.dia.foto img{width:100%;aspect-ratio:16/11;object-fit:cover;height:auto}
+.dia.foto .adentro{padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+@media (min-width:1050px){.dia.foto{grid-row:span 2}.dia.foto img{aspect-ratio:4/5}}
+
+/* regalos: la tarjeta en vivo */
+.regalo .envase{display:grid;gap:3rem;align-items:start}
+@media (min-width:960px){.regalo .envase{grid-template-columns:1fr 1fr;gap:4.5rem}}
+.campos{display:grid;gap:1.1rem}
+.campo{display:grid;gap:.35rem}
+.campo label,.campo legend{font-size:.88rem;font-weight:500}
+.campo input,.campo select,.campo textarea{font:inherit;font-size:1rem;padding:.75rem .85rem;border:1px solid var(--borde);border-radius:var(--radio);background:#fff;color:var(--tinta);min-height:48px;width:100%}
+.campo textarea{min-height:5.5rem;resize:vertical}
+.campo small{color:var(--suave);font-size:.875rem}
+.par{display:grid;gap:1.1rem}
+@media (min-width:560px){.par{grid-template-columns:1fr 1fr}}
+.tarjeta-wrap{position:sticky;top:6rem}
+.tarjeta{aspect-ratio:1.6;max-width:30rem;width:100%;margin-inline:auto;background:var(--verde);color:var(--agua);padding:14px;
+  box-shadow:0 35px 60px -30px rgb(9 51 42 / .7);transform:rotate(-2deg);transition:transform .5s}
+.tarjeta:hover{transform:rotate(0)}
+.tarjeta .marco{height:100%;border:1px solid rgb(214 232 225 / .5);padding:1.2rem 1.4rem;display:grid;grid-template-rows:auto 1fr auto;position:relative;
+  background:var(--verde)}
+.tarjeta .marco::before,.tarjeta .marco::after{content:"";position:absolute;left:0;right:0;height:12px;background:var(--meandro-claro) repeat-x;background-size:11px 12px;opacity:.55}
+.tarjeta .marco::before{top:6px}.tarjeta .marco::after{bottom:6px}
+.t-cabeza{display:flex;justify-content:space-between;align-items:center;padding-top:.6rem;font-family:var(--display);letter-spacing:.16em;font-size:.875rem;}
+.t-cabeza svg{width:28px;height:28px}
+.t-centro{align-self:center}
+.t-para{font-family:var(--display);font-size:clamp(1.6rem,4.5vw,2.3rem);color:var(--marmol);line-height:1.05}
+.t-que{font-size:.95rem;margin-top:.4rem}
+.t-msj{font-size:.875rem;font-style:italic;margin-top:.5rem;opacity:.85;min-height:1.2em}
+.t-pie{display:flex;justify-content:space-between;font-size:.875rem;padding-bottom:.6rem;opacity:.85}
+.tarjeta-nota{text-align:center;font-size:.875rem;color:var(--suave);margin-top:1.4rem}
+
+/* galería */
+.galeria{display:grid;gap:.7rem;grid-template-columns:repeat(2,1fr)}
+@media (min-width:800px){.galeria{grid-template-columns:repeat(4,1fr);grid-auto-rows:13rem}}
+.galeria button{all:unset;cursor:zoom-in;display:block;overflow:hidden;position:relative;background:var(--piedra)}
+.galeria button:focus-visible{outline:3px solid var(--terracota);outline-offset:3px}
+.galeria img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transition:transform .6s}
+@media (min-width:800px){.galeria img{aspect-ratio:auto}.g1{grid-row:span 2}.g4{grid-row:span 2}.g2{grid-column:span 1}}
+.galeria button:hover img{transform:scale(1.05)}
+.galeria span{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .8rem .6rem;font-size:.875rem;color:#fff;background:linear-gradient(transparent,rgb(9 51 42 / .85))}
+dialog#visor{border:0;padding:0;background:none;max-width:94vw;max-height:92vh;overflow:visible}
+dialog#visor img{max-width:94vw;max-height:84vh;width:auto;border:10px solid var(--marmol)}
+dialog#visor p{color:var(--marmol);text-align:center;margin:.6rem 0 0;font-size:.9rem}
+dialog#visor::backdrop{background:rgb(9 51 42 / .88)}
+#cerrar-visor{position:absolute;top:-.6rem;right:-.6rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--marmol);color:var(--verde-hondo);font-size:1.6rem;cursor:pointer}
+
+/* turno */
+.turno{background:var(--verde);color:var(--agua)}
+.turno h2{color:var(--marmol)}
+.turno .titulo p{color:#b9d5cb}
+.turno .versal{color:#efb49e}
+.turno form{background:var(--meandro) repeat-x 0 12px / 22px 24px,var(--marmol);color:var(--tinta);padding:calc(clamp(1.3rem,4vw,2.4rem) + 30px) clamp(1.3rem,4vw,2.4rem) clamp(1.3rem,4vw,2.4rem);max-width:46rem}
+.turno fieldset{border:0;margin:0;padding:0}
+.radios{display:flex;flex-wrap:wrap;gap:.6rem}
+.radios label{display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem;border:1px solid var(--borde);border-radius:var(--radio);min-height:46px;cursor:pointer;font-weight:400}
+.radios input{width:1.1rem;height:1.1rem;accent-color:var(--verde);min-height:0}
+.aviso-dia{color:var(--terracota);font-size:.875rem;min-height:1.2em}
+.turno .enviar{margin-top:.6rem}
+
+/* contacto */
+.contacto .envase{display:grid;gap:2rem}
+@media (min-width:900px){.contacto .envase{grid-template-columns:.8fr 1.2fr;gap:3rem}}
+.ficha{display:grid;gap:1.6rem;align-content:start}
+.ficha h3{font-size:1.2rem;margin-bottom:.4rem}
+.horario{width:100%;border-collapse:collapse;font-size:.95rem}
+.horario td{padding:.4rem 0;border-bottom:1px dotted var(--veta)}
+.horario td:last-child{text-align:right}
+.redes{display:flex;flex-wrap:wrap;gap:.6rem}
+.mapa{position:relative;min-height:22rem;border:12px solid var(--marmol);outline:1px solid var(--veta);box-shadow:0 20px 50px -35px rgb(9 51 42 / .6)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* pie */
+.pie-pagina{background:var(--verde-hondo);color:#a9c7bc;padding:3rem 0 7rem;font-size:.88rem}
+.pie-pagina .envase{display:grid;gap:1.2rem}
+.pie-pagina img{width:150px;filter:brightness(0) invert(.92) sepia(.15) hue-rotate(110deg)}
+.pie-pagina a{color:var(--agua)}
+
+/* botón fijo */
+.escribinos{position:fixed;right:1rem;bottom:1rem;z-index:30;display:flex;align-items:center;gap:.55rem;padding:.8rem 1.15rem .8rem .9rem;min-height:52px;
+  background:var(--terracota);color:#fff;text-decoration:none;font-weight:500;border-radius:999px;box-shadow:0 12px 28px -10px rgb(9 51 42 / .6)}
+.escribinos svg{width:1.4rem;height:1.4rem}
+.escribinos:hover{background:var(--terracota-hondo)}
+
+
+/* retoque: plano, sin sombras ni lineas, texto en tinta plena */
+body{background-image:none}
+h1,h2{text-wrap:balance}
+.portada .bajada,.titulo p,.nota-google,.incluye,.rubro .cuerpo > p,.pieza p,.dia p{color:var(--tinta)}
+.cabecera{background:var(--marmol);backdrop-filter:none;border-bottom:0}
+.cuadro,.tarjeta,.mapa,.escribinos{box-shadow:none}
+.cuadro{border:0;padding:0;background:none}
+.cuadro::before,.cuadro figcaption{display:none}
+.boton.borde{border-color:transparent;background:var(--agua);color:var(--verde-hondo)}
+.boton.borde:hover{background:#c4ddd4}
+.opiniones .boton.borde{background:rgb(214 232 225 / .16);border-color:transparent;color:var(--marmol)}
+.cita{border:0;background:rgb(214 232 225 / .08)}
+.cita::before{display:none}
+.carta,.rubro{border:0}
+.rubro{background:var(--piedra);margin-bottom:.6rem;padding-inline:1rem}
+.signo{border:0;background:var(--agua)}
+.lista li,.pieza,.dia{border:0}
+.lista li{background:var(--marmol)}
+.tarjeta .marco,.mapa{border:0;outline:0}
+.radios label{border:0;background:var(--piedra)}
+.horario td{border-bottom:0}
+.lema{border-left:0;padding-left:0}
+.anio{color:var(--verde);-webkit-text-stroke:0}
+.galeria span{background:rgb(9 51 42 / .78);padding:.5rem .8rem}
+.pieza .sin-foto{background:var(--agua)}
+@media (max-width:600px){.rubro{padding-inline:.6rem}.rubro summary{grid-template-columns:2.2rem 1fr auto;gap:.6rem}}
+
+/* aparición suave (solo con JS) */
+.js .sube{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .sube.visto{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .teselas{display:none}
+  .js .sube{opacity:1;transform:none}
+  .tarjeta{transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<p class="aviso">Demo de muestra, no es el sitio oficial de Helénico Spa.</p>
+
+<header class="cabecera">
+  <div class="envase">
+    <a class="marca" href="#inicio" aria-label="Helénico Spa, inicio"><img src="img/logo.png" alt="Helénico Spa" width="446" height="185"></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#dias-de-spa">Días de spa</a>
+      <a href="#regalar">Regalar</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="boton lleno chico" href="#turno">Pedí tu turno</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- PORTADA -->
+<section class="portada" aria-labelledby="t-portada">
+  <div class="envase">
+    <div>
+      <h1 id="t-portada">Tu spa en Barracas</h1>
+      <p class="bajada">Lo que necesitás para sentirte bien, en Isabel la Católica 622.</p>
+      <div class="acciones">
+        <a class="boton lleno" href="#turno">Pedí tu turno</a>
+        <a class="boton borde" href="#regalar">Regalá un día de spa</a>
+      </div>
+      <p class="nota-google"><strong>4,7</strong><span>en Google con 248 reseñas</span></p>
+    </div>
+    <figure class="cuadro">
+      <div class="foto-portada">
+        <img src="img/rincon-buda.webp" srcset="img/rincon-buda-sm.webp 297w, img/rincon-buda.webp 446w" sizes="(min-width: 900px) 420px, 88vw"
+             width="446" height="796" fetchpriority="high" alt="Rincón del spa con fuente de Buda, plantas, una vela y el piso de mosaicos">
+        <div class="teselas" aria-hidden="true"></div>
+      </div>
+      <figcaption>Un pequeño lugar de paz</figcaption>
+    </figure>
+  </div>
+</section>
+<div class="meandro" role="presentation"></div>
+
+<!-- OPINIONES -->
+<section class="seccion opiniones" id="opiniones" aria-labelledby="t-opiniones">
+  <div class="envase">
+    <div class="titulo sube">
+      <h2 id="t-opiniones">4,7 en Google con 248 reseñas</h2>
+    </div>
+    <div class="puntaje sube">
+      <p class="numero" aria-hidden="true">4,7</p>
+      <div class="barras" role="img" aria-label="Reseñas en Google: 200 de 5 estrellas, 31 de 4, 8 de 3, 3 de 2 y 6 de 1">
+        <div><span>5</span><i style="--p:81%"></i><span>200</span></div>
+        <div><span>4</span><i style="--p:12.5%"></i><span>31</span></div>
+        <div><span>3</span><i style="--p:3.2%"></i><span>8</span></div>
+        <div><span>2</span><i style="--p:1.2%"></i><span>3</span></div>
+        <div><span>1</span><i style="--p:2.4%"></i><span>6</span></div>
+      </div>
+    </div>
+    <div class="citas">
+      <figure class="cita sube">
+        <blockquote>“Hicimos con mi pareja el día de spa enamorados y nos encantó. Las mujeres que trabajan en el lugar son super atentas y amables. El lugar es muy bello y tiene una onda zen ideal para relajarse…”</blockquote>
+        <figcaption><b>Mayra</b><span>Opinión de Google</span></figcaption>
+      </figure>
+      <figure class="cita sube">
+        <blockquote>“Un spa completisimo, super profesional la atención de las personas que trabajan alli. Da gusto ir, tiene espacios muy comodos tanto de atención como de espera. Muy recomendable.”</blockquote>
+        <figcaption><b>Pablo</b><span>Opinión de Google</span></figcaption>
+      </figure>
+      <figure class="cita sube">
+        <blockquote>“Excelente todo, desde la planificación genial que hicieron para las tres, desde la recepción, atención, el ambiente y todo el personal que es excelente… por una tarde espectacular.”</blockquote>
+        <figcaption><b>Andrea</b><span>Opinión de Google</span></figcaption>
+      </figure>
+      <figure class="cita sube">
+        <blockquote>“Excelente atención del staff, el lugar precioso y el tecito muy rico.” <br>“Todo combinado con calidad y calidez humana!”</blockquote>
+        <figcaption><b>Frases destacadas</b><span>Opinión de Google</span></figcaption>
+      </figure>
+    </div>
+    <div class="pie">
+      <a class="boton borde" href="https://www.google.com/maps/search/?api=1&amp;query=Helenico+Spa+Isabel+la+Catolica+622+Barracas" target="_blank" rel="noopener">Ver todas en Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- 20 AÑOS -->
+<section class="seccion historia" aria-labelledby="t-historia">
+  <div class="envase">
+    <div class="medallon sube">
+      <img src="img/recepcion-sm.webp" srcset="img/recepcion-sm.webp 297w, img/recepcion.webp 446w" sizes="360px" width="297" height="530" loading="lazy"
+           alt="Sala de espera de Helénico con un Buda, una lámpara, plantas y girasoles">
+    </div>
+    <div class="sube">
+      <p class="anio" aria-hidden="true">MMIV</p>
+      <h2>Más de 20 años en Barracas</h2>
+      <p>En 2004 Helénico abrió sus puertas en Barracas. Es un lugar pensado para cuidar la salud uniendo cuerpo y mente, con tratamientos no invasivos y resultados que se ven.</p>
+      <p>Lo que más destacan quienes vienen es la cercanía con cada persona que entra al spa.</p>
+      <p class="lema">“Que en Helénico cada uno de nuestros clientes se encuentre con su belleza, tanto interior como exterior.”</p>
+      <p>Las soluciones más efectivas son las inteligentes, no las instantáneas, y están hechas a la medida de cada persona.</p>
+    </div>
+  </div>
+</section>
+<div class="meandro" role="presentation"></div>
+
+<!-- TRATAMIENTOS -->
+<section class="seccion" id="tratamientos" aria-labelledby="t-tratamientos">
+  <div class="envase">
+    <div class="titulo sube">
+      <div class="teselado" aria-hidden="true"></div>
+      <h2 id="t-tratamientos">Tratamientos</h2>
+      <p>Cinco capítulos, como en una carta griega. Abrí el que te interese y consultanos por WhatsApp.</p>
+    </div>
+
+    <div class="carta">
+      <details class="rubro" open>
+        <summary><span class="letra" aria-hidden="true">Α</span><h3>Masajes<span class="cuenta">12 tipos de masaje</span></h3><span class="signo" aria-hidden="true"></span></summary>
+        <div class="cuerpo">
+          <p>Para soltar tensiones, descansar o recuperarte después del deporte.</p>
+          <ul class="lista">
+            <li>Integral descontracturante <small>· 50 min</small></li><li>Masaje de 90 minutos</li><li>Cervicales</li><li>Piedras calientes</li>
+            <li>Ayurveda</li><li>A 4 manos</li><li>Con exfoliación corporal</li><li>Detox</li><li>Deportivos</li>
+            <li>Drenaje linfático manual</li><li>Reflexología</li><li>Tailandés</li>
+          </ul>
+          <a class="boton borde chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por un masaje.">Consultar por masajes</a>
+        </div>
+      </details>
+
+      <details class="rubro">
+        <summary><span class="letra" aria-hidden="true">Β</span><h3>Faciales<span class="cuenta">17 tratamientos</span></h3><span class="signo" aria-hidden="true"></span></summary>
+        <div class="cuerpo">
+          <p>Limpiezas, hidratación y aparatología para la piel de tu cara.</p>
+          <ul class="lista">
+            <li>Limpieza facial profunda</li><li>Limpieza facial</li><li>Punta de diamante</li><li>HydraFacial</li><li>Mesoterapia</li>
+            <li>Mesolifting</li><li>Plasma rico en plaquetas</li><li>Electroporación</li><li>Peptonas</li><li>Peeling ultrasónico</li>
+            <li>Microneedling</li><li>Microblading</li><li>BB Glow</li><li>BB Lips</li><li>Luz pulsada intensa</li><li>Ultrasonido</li><li>Radiofrecuencia</li>
+          </ul>
+          <a class="boton borde chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por un tratamiento facial.">Consultar por faciales</a>
+        </div>
+      </details>
+
+      <details class="rubro">
+        <summary><span class="letra" aria-hidden="true">Γ</span><h3>Corporales<span class="cuenta">16 tratamientos</span></h3><span class="signo" aria-hidden="true"></span></summary>
+        <div class="cuerpo">
+          <p>Para celulitis, adiposidad localizada, flacidez, estrías y depilación definitiva.</p>
+          <ul class="lista">
+            <li>Adiposidad localizada</li><li>Celulitis</li><li>Flacidez</li><li>Tratamiento para estrías</li><li>Termolipólisis</li><li>Criolipólisis</li>
+            <li>Ultracavitación</li><li>Ultrasonido</li><li>Radiofrecuencia</li><li>VelaSlim</li><li>Presoterapia</li><li>Ondas rusas</li>
+            <li>Peeling e hidratación manual</li><li>Mesoterapia virtual</li><li>Corporales terapéuticos</li><li>Depilación definitiva <small>· luz pulsada</small></li>
+          </ul>
+          <a class="boton borde chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por un tratamiento corporal.">Consultar por corporales</a>
+        </div>
+      </details>
+
+      <details class="rubro">
+        <summary><span class="letra" aria-hidden="true">Δ</span><h3>Medicina estética<span class="cuenta">6 tratamientos</span></h3><span class="signo" aria-hidden="true"></span></summary>
+        <div class="cuerpo">
+          <p>Tratamientos médicos para la cara y el cuerpo.</p>
+          <ul class="lista">
+            <li>Plasma rico en plaquetas</li><li>Mesoterapia facial</li><li>Mesoterapia corporal</li><li>Infiltraciones <small>· fosfatidilcolina</small></li><li>Mesolifting</li><li>HIFU</li>
+          </ul>
+          <a class="boton borde chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por medicina estética.">Consultar por medicina estética</a>
+        </div>
+      </details>
+
+      <details class="rubro" id="el-spa">
+        <summary><span class="letra" aria-hidden="true">Ε</span><h3>El spa<span class="cuenta">Sauna, hidromasaje y ozono</span></h3><span class="signo" aria-hidden="true"></span></summary>
+        <div class="cuerpo">
+          <div class="circuito">
+            <article class="pieza">
+              <img src="img/sauna-sm.webp" srcset="img/sauna-sm.webp 297w, img/sauna.webp 446w" sizes="(min-width:700px) 30vw, 90vw" width="297" height="530" loading="lazy" alt="Sauna de madera con luces azules">
+              <div><h4>Sauna</h4><p>Ayuda a eliminar toxinas, bajar el estrés, mejorar la circulación y aliviar los músculos.</p></div>
+            </article>
+            <article class="pieza">
+              <img src="img/hidromasaje-sm.webp" srcset="img/hidromasaje-sm.webp 297w, img/hidromasaje.webp 446w" sizes="(min-width:700px) 30vw, 90vw" width="297" height="530" loading="lazy" alt="Bañera de hidromasaje y camilla con luz azul y una vela">
+              <div><h4>Hidromasaje</h4><p>Agua y burbujas para relajarte, sola o como parte de un día de spa.</p></div>
+            </article>
+            <article class="pieza">
+              <div class="sin-foto" aria-hidden="true">O₃</div>
+              <div><h4>Cabina de ozono</h4><p>Baño de oxígeno activo en sesiones de 30 minutos. Oxigena los tejidos y acompaña tratamientos de celulitis y drenaje.</p></div>
+            </article>
+          </div>
+          <a class="boton borde chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por sauna, hidromasaje o cabina de ozono.">Consultar por el spa</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- DÍAS DE SPA -->
+<section class="seccion dias" id="dias-de-spa" aria-labelledby="t-dias">
+  <div class="envase">
+    <div class="titulo sube">
+      <h2 id="t-dias">Días de spa</h2>
+      <p>Pedí el detalle y el valor de cada uno por WhatsApp. También armamos días de spa a medida. Contenido y duraciones a confirmar con el spa.</p>
+    </div>
+    <p class="incluye"><span>Blanquería</span><span>WiFi</span><span>Sala de relax con infusiones</span><span>Ducha opcional</span></p>
+
+    <div class="mosaico">
+      <article class="dia foto sube">
+        <img src="img/mesa-mosaico-sm.webp" srcset="img/mesa-mosaico-sm.webp 297w, img/mesa-mosaico.webp 446w" sizes="(min-width:1050px) 32vw, (min-width:700px) 46vw, 90vw" width="297" height="530" loading="lazy" alt="Mesa de mosaico con champagne, frutillas y una vela, con hamacas atrás">
+        <div class="adentro">
+          <h3>Día de Spa Golden</h3>
+          <div class="datos"><span class="dato">2 h 30 aprox.</span></div>
+          <p>Cepillado, ozono, masaje corporal, hidroterapia, máscara facial, champagne y frutillas.</p>
+          <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el Día de Spa Golden.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Día de Spa Golden">Regalarlo</button></div>
+        </div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Enamorados</h3>
+        <div class="datos"><span class="dato">Para dos</span><span class="dato">2 h 30 aprox.</span></div>
+        <p>Ozono, jacuzzi con hidromasaje, masaje relajante, spa facial y break.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Enamorados.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Día de spa Enamorados">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Helénico Luxury</h3>
+        <div class="datos"><span class="dato">3 h 30 aprox.</span></div>
+        <p>Drenaje linfático, cepillado y máscara corporal, masaje antiestrés, limpieza facial profunda, spa de manos y pies, hidromasaje con aceites esenciales y break.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Helénico Luxury.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Helénico Luxury">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Helénico Ayurvédico</h3>
+        <div class="datos"><span class="dato">2 h 30 aprox.</span></div>
+        <p>Sauna, presoterapia, masaje ayurveda y brunch de frutas.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Helénico Ayurvédico.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Helénico Ayurvédico">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Helénico Serenidad</h3>
+        <div class="datos"><span class="dato">3 h aprox.</span></div>
+        <p>Sauna, hidromasaje con ozono, cepillado, limpieza de cutis, envolturas de vitamina C y reflexología.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Helénico Serenidad.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Helénico Serenidad">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Armonía</h3>
+        <div class="datos"><span class="dato">3 h aprox.</span></div>
+        <p>Exfoliación y máscara corporal, masaje con aceites esenciales, exfoliación facial, bruma de ácido hialurónico, máscara antiage, presoterapia de piernas y baño de oxígeno activo.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Armonía.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Día de spa Armonía">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Urban</h3>
+        <div class="datos"><span class="dato">2 h aprox.</span></div>
+        <p>Hidroterapia, masaje descontracturante de 50 minutos, spa facial y break.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Urban.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Día de spa Urban">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Helénico Express</h3>
+        <div class="datos"><span class="dato">2 h aprox.</span></div>
+        <p>Masaje de rostro y manos, masaje corporal, spa facial y snack.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Helénico Express.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Helénico Express">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Ritual de Amistad</h3>
+        <div class="datos"><span class="dato">Para dos</span><span class="dato">2 h aprox.</span></div>
+        <p>Masaje californiano y facial.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el Ritual de Amistad.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Ritual de Amistad">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Friends Forever</h3>
+        <div class="datos"><span class="dato">Para dos</span><span class="dato">3 h aprox.</span></div>
+        <p>Masaje descontracturante, spa facial e hidroterapia.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el día de spa Friends Forever.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Día de spa Friends Forever">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Mini Day Spa para 3 o 4</h3>
+        <div class="datos"><span class="dato">Para 3 o 4</span><span class="dato">2 h aprox.</span></div>
+        <p>Un día de spa para compartir en grupo chico.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el Mini Day Spa para 3 o 4 personas.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Mini Day Spa en grupo">Regalarlo</button></div>
+      </article>
+
+      <article class="dia sube">
+        <h3>Day Spa Kids</h3>
+        <div class="datos"><span class="dato">Hasta 3 chicas</span><span class="dato">Hasta 16 años</span></div>
+        <p>Una tarde de spa para las más chicas.</p>
+        <div class="botones"><a class="boton lleno chico" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero consultar por el Day Spa Kids.">Consultar</a><button class="boton borde chico regalarlo" type="button" data-regalo="Day Spa Kids">Regalarlo</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="meandro" role="presentation"></div>
+
+<!-- REGALAR: tarjeta en vivo -->
+<section class="seccion regalo" id="regalar" aria-labelledby="t-regalar">
+  <div class="envase">
+    <div>
+      <div class="titulo sube">
+        <h2 id="t-regalar">Regalá un día de spa</h2>
+        <p>Elegí qué regalar, escribí para quién y mirá cómo queda la tarjeta. Te pasamos el valor y cómo pagar por WhatsApp.</p>
+      </div>
+      <form class="campos" id="form-regalo" novalidate>
+        <div class="campo">
+          <label for="r-que">¿Qué querés regalar?</label>
+          <select id="r-que" name="que">
+            <option>Gift card por el monto que elijas</option>
+            <optgroup label="Días de spa">
+              <option>Día de Spa Golden</option><option>Día de spa Enamorados</option><option>Helénico Luxury</option>
+              <option>Helénico Ayurvédico</option><option>Helénico Serenidad</option><option>Día de spa Armonía</option>
+              <option>Día de spa Urban</option><option>Helénico Express</option><option>Ritual de Amistad</option>
+              <option>Día de spa Friends Forever</option><option>Mini Day Spa en grupo</option><option>Day Spa Kids</option>
+            </optgroup>
+            <optgroup label="Otros">
+              <option>Un masaje</option><option>Un tratamiento facial</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="par">
+          <div class="campo"><label for="r-para">Para</label><input id="r-para" name="para" maxlength="28" autocomplete="off" placeholder="Ej.: Sofi"></div>
+          <div class="campo"><label for="r-de">De parte de</label><input id="r-de" name="de" maxlength="28" autocomplete="name" placeholder="Tu nombre"></div>
+        </div>
+        <div class="campo">
+          <label for="r-msj">Mensaje para la tarjeta <small>(opcional)</small></label>
+          <textarea id="r-msj" name="msj" maxlength="120" placeholder="Ej.: ¡Feliz cumple! Te merecés una tarde para vos."></textarea>
+          <small id="r-cuenta">0 de 120 letras</small>
+        </div>
+        <button class="boton lleno" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Pedir este regalo por WhatsApp
+        </button>
+      </form>
+    </div>
+
+    <div class="tarjeta-wrap">
+      <div class="tarjeta" id="tarjeta" aria-live="polite" aria-label="Vista previa de la tarjeta de regalo">
+        <div class="marco">
+          <div class="t-cabeza"><span>Helénico spa</span>
+            <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 20m0 0a2 2 0 0 1 2 2 4 4 0 0 1-4 4 6 6 0 0 1-6-6 8 8 0 0 1 8-8 10 10 0 0 1 10 10 12 12 0 0 1-12 12" fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(0 -4)"/></svg>
+          </div>
+          <div class="t-centro">
+            <p class="t-para" id="t-para">Para vos</p>
+            <p class="t-que" id="t-que">Gift card por el monto que elijas</p>
+            <p class="t-msj" id="t-msj"></p>
+          </div>
+          <div class="t-pie"><span id="t-de">Con cariño</span><span>Barracas · desde 2004</span></div>
+        </div>
+      </div>
+      <p class="tarjeta-nota">Vista previa de ejemplo. El diseño final de la tarjeta lo confirma el spa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="seccion" id="lugar" aria-labelledby="t-lugar" style="padding-top:0">
+  <div class="envase">
+    <div class="titulo sube">
+      <div class="teselado" aria-hidden="true"></div>
+      <h2 id="t-lugar">Un pequeño lugar de paz</h2>
+      <p>Así es por dentro. Tocá una foto para verla grande.</p>
+    </div>
+    <div class="galeria">
+      <button class="g1" type="button" data-full="img/ganesha-flores.webp"><img src="img/ganesha-flores-sm.webp" width="297" height="530" loading="lazy" alt="Estatua de Ganesha con flores blancas en una bandeja dorada"><span>Detalles que te reciben</span></button>
+      <button class="g2" type="button" data-full="img/recepcion.webp"><img src="img/recepcion-sm.webp" width="297" height="530" loading="lazy" alt="Sala de espera con Buda, plantas y girasoles"><span>Sala de espera</span></button>
+      <button class="g3" type="button" data-full="img/sauna.webp"><img src="img/sauna-sm.webp" width="297" height="530" loading="lazy" alt="Sauna de madera con luces azules"><span>Sauna</span></button>
+      <button class="g4" type="button" data-full="img/mesa-mosaico.webp"><img src="img/mesa-mosaico-sm.webp" width="297" height="530" loading="lazy" alt="Mesa de mosaico con champagne y frutillas"><span>Día de spa</span></button>
+      <button class="g5" type="button" data-full="img/hidromasaje.webp"><img src="img/hidromasaje-sm.webp" width="297" height="530" loading="lazy" alt="Sala de hidromasaje con luz azul"><span>Hidromasaje</span></button>
+      <button class="g6" type="button" data-full="img/rincon-buda.webp"><img src="img/rincon-buda-sm.webp" width="297" height="530" loading="lazy" alt="Fuente de Buda con plantas y vela"><span>Rincón de relax</span></button>
+    </div>
+  </div>
+  <dialog id="visor" aria-label="Foto ampliada">
+    <img id="visor-img" alt="">
+    <p id="visor-txt"></p>
+    <button id="cerrar-visor" type="button" aria-label="Cerrar foto">×</button>
+  </dialog>
+</section>
+
+<!-- TURNO -->
+<section class="seccion turno" id="turno" aria-labelledby="t-turno">
+  <div class="envase">
+    <div class="titulo">
+      <h2 id="t-turno">Pedí tu turno</h2>
+      <p>Completá y se abre WhatsApp con tu pedido escrito. Te confirmamos el horario por ahí.</p>
+    </div>
+    <form id="form-turno" class="campos" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" autocomplete="given-name" required>
+      </div>
+      <div class="campo">
+        <label for="f-servicio">¿Qué querés hacer?</label>
+        <select id="f-servicio" name="servicio" required>
+          <option value="">Elegí una opción</option>
+          <optgroup label="Masajes"><option>Masaje descontracturante</option><option>Masaje de piedras calientes</option><option>Drenaje linfático manual</option><option>Otro masaje</option></optgroup>
+          <optgroup label="Faciales"><option>Limpieza facial profunda</option><option>HydraFacial</option><option>Otro tratamiento facial</option></optgroup>
+          <optgroup label="Corporales"><option>Tratamiento corporal</option><option>Depilación definitiva</option></optgroup>
+          <optgroup label="Medicina estética"><option>Consulta de medicina estética</option></optgroup>
+          <optgroup label="El spa"><option>Sauna</option><option>Hidromasaje</option><option>Cabina de ozono</option></optgroup>
+          <optgroup label="Días de spa"><option>Un día de spa</option></optgroup>
+          <option>Todavía no sé, quiero que me asesoren</option>
+        </select>
+      </div>
+      <div class="par">
+        <div class="campo">
+          <label for="f-dia">Día que te queda bien</label>
+          <input id="f-dia" name="dia" type="date">
+          <span class="aviso-dia" id="aviso-dia" aria-live="polite"></span>
+        </div>
+        <div class="campo">
+          <label for="f-hora">Horario</label>
+          <select id="f-hora" name="hora">
+            <option>Me da igual</option><option>A la mañana (9 a 12)</option><option>Al mediodía (12 a 15)</option><option>A la tarde (15 a 18)</option><option>Últimos turnos (18 a 20)</option>
+          </select>
+        </div>
+      </div>
+      <fieldset class="campo">
+        <legend>¿Es para regalar?</legend>
+        <div class="radios">
+          <label><input type="radio" name="regalo" value="no" checked> No, es para mí</label>
+          <label><input type="radio" name="regalo" value="si"> Sí, es un regalo</label>
+        </div>
+      </fieldset>
+      <p class="aviso-dia" id="error-turno" aria-live="assertive"></p>
+      <button class="boton lleno enviar" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="seccion contacto" id="contacto" aria-labelledby="t-contacto">
+  <div class="envase">
+    <div class="ficha">
+      <div class="titulo" style="margin-bottom:0">
+        <div class="teselado" aria-hidden="true"></div>
+        <h2 id="t-contacto">Cómo llegar</h2>
+        <p>Isabel la Católica 622, Barracas, CABA.</p>
+      </div>
+      <div>
+        <h3>Horarios</h3>
+        <table class="horario">
+          <tr><td>Lunes a sábado</td><td>9 a 20 h</td></tr>
+          <tr><td>Domingo</td><td>Cerrado</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p style="margin:0">WhatsApp: <a href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero hacer una consulta.">11 3458-6762</a><br>
+        Teléfono: <a href="tel:+5491160524249">11 6052-4249</a><br>
+        Mail: <a href="mailto:veronica@helenicospa.com.ar">veronica@helenicospa.com.ar</a></p>
+      </div>
+      <div class="redes">
+        <a class="boton borde chico" href="https://www.instagram.com/helenicospa/" target="_blank" rel="noopener">Instagram</a>
+        <a class="boton borde chico" href="https://www.facebook.com/helenico.spa.1" target="_blank" rel="noopener">Facebook</a>
+        <a class="boton lleno chico" href="https://www.google.com/maps/search/?api=1&amp;query=Helenico+Spa+Isabel+la+Catolica+622+Barracas" target="_blank" rel="noopener">Abrir en Google Maps</a>
+      </div>
+    </div>
+    <div class="mapa">
+      <iframe src="https://maps.google.com/maps?q=Helenico%20Spa%2C%20Isabel%20la%20Cat%C3%B3lica%20622%2C%20Barracas%2C%20CABA&amp;z=16&amp;output=embed"
+        loading="lazy" title="Mapa de Helénico Spa en Isabel la Católica 622, Barracas" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie-pagina">
+  <div class="envase">
+    <img src="img/logo.png" alt="Helénico Spa" width="446" height="185" loading="lazy">
+    <p style="margin:0">Helénico Spa · Centro de bienestar y estética en Barracas desde 2004.</p>
+    <p style="margin:0">Demo de muestra, no es el sitio oficial. Las opiniones son de Google y las fotos son de la web del spa.</p>
+  </div>
+</footer>
+
+<a class="escribinos" href="https://wa.me/5491134586762" data-msg="Hola Helénico, quiero hacer una consulta.">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  Escribinos
+</a>
+
+<script>
+(() => {
+  const WA = 'https://wa.me/5491134586762';
+  const abrirWA = msg => window.open(WA + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Links con mensaje precargado
+  document.querySelectorAll('a[data-msg]').forEach(a => {
+    a.href = WA + '?text=' + encodeURIComponent(a.dataset.msg);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Portada: las teselas se van sacando y aparece la foto
+  const teselas = document.querySelector('.teselas');
+  if (teselas && !quieto) {
+    const n = 80, orden = [...Array(n).keys()].sort(() => Math.random() - .5);
+    orden.forEach((pos, i) => {
+      const s = document.createElement('span');
+      s.style.setProperty('--d', (150 + i * 14) + 'ms');
+      s.style.gridArea = `${Math.floor(pos / 8) + 1} / ${pos % 8 + 1}`;
+      teselas.append(s);
+    });
+    setTimeout(() => teselas.remove(), 150 + n * 14 + 1000);
+  } else if (teselas) { teselas.remove(); }
+
+  // Aparición suave al bajar
+  const subir = document.querySelectorAll('.sube');
+  if ('IntersectionObserver' in window && !quieto) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    subir.forEach(el => io.observe(el));
+  } else { subir.forEach(el => el.classList.add('visto')); }
+
+  // Galería con <dialog>
+  const visor = document.getElementById('visor'), vImg = document.getElementById('visor-img'), vTxt = document.getElementById('visor-txt');
+  document.querySelectorAll('.galeria button').forEach(b => b.addEventListener('click', () => {
+    const im = b.querySelector('img');
+    vImg.src = b.dataset.full; vImg.alt = im.alt; vTxt.textContent = b.querySelector('span').textContent;
+    visor.showModal();
+  }));
+  document.getElementById('cerrar-visor').addEventListener('click', () => visor.close());
+  visor.addEventListener('click', e => { if (e.target === visor) visor.close(); });
+
+  // Tarjeta de regalo en vivo
+  const fr = document.getElementById('form-regalo');
+  const rQue = document.getElementById('r-que'), rPara = document.getElementById('r-para'), rDe = document.getElementById('r-de'), rMsj = document.getElementById('r-msj');
+  const pintar = () => {
+    document.getElementById('t-para').textContent = rPara.value.trim() ? 'Para ' + rPara.value.trim() : 'Para vos';
+    document.getElementById('t-que').textContent = rQue.value;
+    document.getElementById('t-msj').textContent = rMsj.value.trim() ? '“' + rMsj.value.trim() + '”' : '';
+    document.getElementById('t-de').textContent = rDe.value.trim() ? 'De ' + rDe.value.trim() : 'Con cariño';
+    document.getElementById('r-cuenta').textContent = rMsj.value.length + ' de 120 letras';
+  };
+  fr.addEventListener('input', pintar); pintar();
+  fr.addEventListener('submit', e => {
+    e.preventDefault();
+    let m = 'Hola Helénico, quiero regalar: ' + rQue.value + '.';
+    if (rPara.value.trim()) m += '\nPara: ' + rPara.value.trim();
+    if (rDe.value.trim()) m += '\nDe parte de: ' + rDe.value.trim();
+    if (rMsj.value.trim()) m += '\nMensaje para la tarjeta: ' + rMsj.value.trim();
+    m += '\n¿Me pasan el valor y cómo se paga?';
+    abrirWA(m);
+  });
+  document.querySelectorAll('.regalarlo').forEach(b => b.addEventListener('click', () => {
+    rQue.value = b.dataset.regalo; pintar();
+    document.getElementById('regalar').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' });
+    setTimeout(() => rPara.focus({ preventScroll: true }), quieto ? 0 : 600);
+  }));
+
+  // Turno
+  const dia = document.getElementById('f-dia'), avisoDia = document.getElementById('aviso-dia');
+  const hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  dia.min = hoy.toISOString().slice(0, 10);
+  dia.addEventListener('change', () => {
+    const d = dia.value ? new Date(dia.value + 'T12:00') : null;
+    avisoDia.textContent = d && d.getDay() === 0 ? 'Los domingos el spa está cerrado. Elegí otro día.' : '';
+  });
+  document.getElementById('form-turno').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, err = document.getElementById('error-turno');
+    const nombre = f.nombre.value.trim(), servicio = f.servicio.value;
+    if (!nombre || !servicio) { err.textContent = 'Completá tu nombre y qué querés hacer.'; (nombre ? f.servicio : f.nombre).focus(); return; }
+    err.textContent = '';
+    let m = 'Hola Helénico, soy ' + nombre + '. Quiero pedir turno para: ' + servicio + '.';
+    if (f.dia.value) {
+      const d = new Date(f.dia.value + 'T12:00');
+      m += '\nDía: ' + d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+    m += '\nHorario: ' + f.hora.value;
+    if (f.regalo.value === 'si') m += '\nEs para regalar.';
+    abrirWA(m);
+  });
+})();
+</script>
+</body>
+</html>
