@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>El Nuevo Ozono · Salón de fiestas en Parque Chacabuco · Dos salones en uno</title>
+<meta name="description" content="Salón de fiestas El Nuevo Ozono, Doblas 1957, Parque Chacabuco. Planta baja para fiestas sociales (hasta 100 sentados) y primer piso infantil con pelotero laberinto (hasta 60 chicos). 15 años en el mismo edificio.">
+<meta name="theme-color" content="#070a24">
+<link rel="icon" href="img/logo-ozono-sm.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Unbounded:wght@500;700;800&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --noche:#070a24; --noche-2:#0d1447; --cobalto:#1f3cff; --cobalto-2:#4f7bff;
+  --rosa:#ff4fd8; --oro:#f5c84c; --hielo:#e9ecff; --hielo-2:#b9c1f2;
+  --papel:#fbf7ee; --tinta:#151733; --tinta-2:#4a4d6e;
+  --amarillo:#ffcf26; --rojo:#ee3b34; --verde:#1f9d55; --celeste:#2ea7f0; --violeta:#7c4dff;
+  --led:#ffb627;
+  --f-display:"Unbounded", "Arial Black", sans-serif;
+  --f-texto:"Onest", system-ui, sans-serif;
+  --f-led:"VT323", ui-monospace, monospace;
+  --radio:18px;
+  --sombra:0 18px 50px -20px rgba(7,10,36,.55);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.envoltura{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.visualmente-oculto{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:1rem;top:-4rem;background:var(--oro);color:var(--noche);padding:.6rem 1rem;border-radius:10px;z-index:100;font-weight:700}
+.saltar:focus{top:1rem}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+
+/* aviso demo */
+.aviso-demo{background:var(--oro);color:var(--noche);font-size:.85rem;font-weight:600;text-align:center;padding:.45rem 1rem}
+
+/* encabezado */
+.cabecera{position:sticky;top:0;z-index:40;background:rgba(7,10,36,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--hielo);border-bottom:1px solid rgba(79,123,255,.25)}
+.cabecera__fila{display:flex;align-items:center;gap:1rem;min-height:68px}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.marca img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,79,216,.55),0 0 18px rgba(79,123,255,.6)}
+.marca span{font-family:var(--f-display);font-weight:700;font-size:.95rem;letter-spacing:.02em;line-height:1.1}
+.marca small{display:block;font-family:var(--f-texto);font-weight:500;font-size:.72rem;color:var(--hielo-2);letter-spacing:.04em}
+.nav{margin-left:auto;display:none;gap:1.4rem;font-size:.92rem}
+.nav a{text-decoration:none;color:var(--hielo-2)}
+.nav a:hover{color:#fff}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.7rem 1.25rem;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:var(--f-texto);font-size:1rem;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.boton:hover{transform:translateY(-2px)}
+.boton--rosa{background:var(--rosa);color:var(--noche);box-shadow:0 0 0 0 rgba(255,79,216,.6)}
+.boton--rosa:hover{box-shadow:0 10px 30px -8px rgba(255,79,216,.8)}
+.boton--amarillo{background:var(--amarillo);color:var(--tinta)}
+.boton--borde{background:transparent;color:inherit;border:2px solid currentColor}
+.cabecera .boton{margin-left:auto;min-height:40px;padding:.5rem 1rem;font-size:.9rem}
+@media (min-width:960px){.nav{display:flex}.cabecera .boton{margin-left:0}}
+
+/* ===== portada: el edificio en corte ===== */
+.portada{background:radial-gradient(120% 80% at 80% 100%,#16207a 0%,var(--noche) 60%);color:var(--hielo);padding:2rem 0 2.6rem;position:relative;overflow:hidden}
+.estrellas{position:absolute;inset:0;pointer-events:none}
+.estrellas i{position:absolute;width:6px;height:6px;background:var(--oro);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:.0;animation:titila 4s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.9;transform:scale(1.15)}}
+.portada__intro{position:relative;margin-bottom:1.6rem;max-width:60rem}
+.antetitulo{font-family:var(--f-led);font-size:1.35rem;letter-spacing:.06em;color:var(--led);margin:0 0 .4rem;text-transform:uppercase}
+.portada h1{font-size:clamp(1.9rem,4.5vw,3.3rem);font-weight:800;text-wrap:balance}
+.portada h1 em{font-style:normal;background:linear-gradient(90deg,var(--cobalto-2),var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.portada__bajada{color:var(--hielo-2);max-width:40rem;margin-top:1rem;font-size:1.08rem}
+.portada__cuerpo{position:relative;display:grid;gap:1rem}
+@media (min-width:900px){.portada__cuerpo{grid-template-columns:150px 1fr;gap:1.4rem;align-items:stretch}}
+
+/* botonera del ascensor */
+.botonera{background:linear-gradient(160deg,#2b2f55,#12152f 60%,#1d2147);border:1px solid rgba(185,193,242,.25);border-radius:22px;padding:1rem;display:flex;align-items:center;gap:1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),var(--sombra)}
+@media (min-width:900px){.botonera{flex-direction:column;justify-content:center;padding:1.4rem 1rem}}
+.display{background:#140a00;border-radius:10px;padding:.3rem .7rem;font-family:var(--f-led);color:var(--led);text-shadow:0 0 8px rgba(255,182,39,.8);font-size:2.4rem;line-height:1;min-width:4.6rem;text-align:center;border:1px solid #3a2400;box-shadow:inset 0 0 12px rgba(0,0,0,.8)}
+.display small{display:block;font-size:.95rem;letter-spacing:.08em;color:#c98a14;text-shadow:none}
+.display__flecha{display:inline-block;transition:transform .4s ease}
+.display[data-dir="baja"] .display__flecha{transform:rotate(180deg)}
+.botones{display:flex;gap:.8rem}
+@media (min-width:900px){.botones{flex-direction:column}}
+.btn-piso{width:62px;height:62px;border-radius:50%;border:3px solid #9aa3d8;background:radial-gradient(circle at 35% 30%,#4b5187,#1a1d3d 70%);color:#fff;font-family:var(--f-display);font-weight:700;font-size:1rem;cursor:pointer;transition:box-shadow .3s ease,border-color .3s ease,transform .15s ease}
+.btn-piso:active{transform:scale(.94)}
+.btn-piso[aria-pressed="true"]{border-color:var(--led);box-shadow:0 0 0 4px rgba(255,182,39,.25),0 0 24px rgba(255,182,39,.75);color:var(--led)}
+.botonera__ayuda{font-size:.8rem;color:var(--hielo-2);line-height:1.3;margin:0;max-width:11rem}
+@media (min-width:900px){.botonera__ayuda{text-align:center}}
+
+/* edificio */
+.edificio{--r1:1fr;--r2:1fr;display:grid;grid-template-rows:var(--r1) 18px var(--r2);min-height:min(78vh,680px);border-radius:var(--radio);overflow:visible;position:relative;transition:grid-template-rows .7s cubic-bezier(.65,.05,.25,1)}
+.edificio[data-piso="1"]{--r1:2.2fr;--r2:1fr}
+.edificio[data-piso="pb"]{--r1:1fr;--r2:2.2fr}
+.piso{position:relative;display:block;overflow:hidden;text-decoration:none;color:#fff;min-height:170px;isolation:isolate}
+.piso--1{border-radius:var(--radio) var(--radio) 4px 4px}
+.piso--pb{border-radius:4px 4px var(--radio) var(--radio)}
+.piso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s ease,filter .6s ease}
+.piso--1 img{object-position:50% 55%}
+.piso--pb img{object-position:50% 30%}
+.piso::after{content:"";position:absolute;inset:0;z-index:-1}
+.piso--1::after{background:linear-gradient(100deg,rgba(255,207,38,.82) 0%,rgba(255,207,38,.25) 42%,rgba(0,0,0,0) 70%)}
+.piso--pb::after{background:linear-gradient(100deg,rgba(7,10,36,.9) 0%,rgba(7,10,36,.45) 45%,rgba(7,10,36,.05) 75%)}
+.edificio[data-piso="1"] .piso--pb img,.edificio[data-piso="pb"] .piso--1 img{filter:saturate(.35) brightness(.6)}
+.piso:hover img{transform:scale(1.04)}
+.piso__txt{position:absolute;left:clamp(.8rem,3vw,2rem);bottom:clamp(.8rem,3vw,1.8rem);right:auto;max-width:min(30rem,calc(100% - 1.6rem));padding:.8rem 1rem;border-radius:14px}
+.piso--1 .piso__txt{color:var(--tinta);background:rgba(255,207,38,.93)}
+.piso--pb .piso__txt{background:rgba(7,10,36,.78)}
+.edificio[data-piso="1"] .piso--pb .piso__txt p,.edificio[data-piso="pb"] .piso--1 .piso__txt p{display:none}
+@media (max-width:559px){.piso__txt p{display:none}.piso__txt h2{font-size:1.25rem}}
+.piso__n{font-family:var(--f-led);font-size:1.3rem;letter-spacing:.08em;display:inline-block;padding:.05rem .55rem;border-radius:6px;margin-bottom:.4rem}
+.piso--1 .piso__n{background:var(--tinta);color:var(--amarillo)}
+.piso--pb .piso__n{background:var(--rosa);color:var(--noche)}
+.piso__txt h2{font-size:clamp(1.3rem,3vw,2.1rem);font-weight:800}
+.piso__txt p{margin:.4rem 0 0;font-size:.98rem;font-weight:500;max-width:26rem}
+.piso__ir{display:inline-block;margin-top:.6rem;font-weight:700;border-bottom:2px solid currentColor}
+.losa{position:relative;background:repeating-linear-gradient(90deg,#2a2f5c 0 14px,#1b1f45 14px 28px);border-block:2px solid #4f5699;display:flex;align-items:center;padding-left:1rem;font-family:var(--f-led);font-size:.95rem;color:#9aa3d8;letter-spacing:.12em;z-index:3}
+.losa span{white-space:nowrap;overflow:hidden}
+.planeta{position:absolute;right:clamp(.6rem,6vw,4rem);top:50%;width:clamp(86px,13vw,150px);aspect-ratio:1;transform:translateY(-50%);z-index:4;filter:drop-shadow(0 10px 25px rgba(31,60,255,.65))}
+.planeta img{width:100%;height:100%;border-radius:50%;animation:flota 6s ease-in-out infinite}
+.planeta::before{content:"";position:absolute;left:-28%;right:-28%;top:40%;height:26%;border:3px solid var(--rosa);border-radius:50%;transform:rotate(-14deg);box-shadow:0 0 14px var(--rosa),inset 0 0 10px var(--rosa);z-index:2;clip-path:polygon(0 50%,100% 50%,100% 100%,0 100%)}
+.planeta::after{content:"";position:absolute;left:-28%;right:-28%;top:40%;height:26%;border:3px solid var(--rosa);border-radius:50%;transform:rotate(-14deg);opacity:.55;z-index:-1}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* animación de entrada: la losa se abre */
+.js .edificio .piso--1{animation:abreArriba 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.js .edificio .piso--pb{animation:abreAbajo 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.js .planeta{animation:aparece .8s .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes abreArriba{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes abreAbajo{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes aparece{from{opacity:0;transform:translateY(-50%) scale(.4)}to{opacity:1;transform:translateY(-50%) scale(1)}}
+.portada__acciones{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+
+/* cartel LED */
+.cartel{background:#120900;color:var(--led);font-family:var(--f-led);font-size:1.6rem;letter-spacing:.06em;border-block:3px solid #2c1a00;overflow:hidden;white-space:nowrap;text-shadow:0 0 8px rgba(255,182,39,.7)}
+.cartel__pista{display:inline-flex;gap:3rem;padding:.55rem 0;animation:corre 38s linear infinite}
+.cartel__pista span::before{content:"✦";margin-right:3rem;color:var(--rosa);text-shadow:0 0 8px var(--rosa)}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* secciones comunes */
+.seccion{padding:clamp(3.5rem,8vw,6.5rem) 0;position:relative}
+.rotulo{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-led);font-size:1.3rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem}
+.rotulo b{font-weight:400;padding:.05rem .5rem;border-radius:6px}
+.seccion h2{font-size:clamp(1.8rem,4.4vw,3.1rem);font-weight:800}
+.bajada{font-size:1.1rem;max-width:40rem;margin-top:1rem}
+
+/* planta baja: de noche */
+.pb{background:var(--noche);color:var(--hielo);overflow:hidden}
+.pb .rotulo{color:var(--rosa)}
+.pb .rotulo b{background:var(--rosa);color:var(--noche)}
+.pb .bajada{color:var(--hielo-2)}
+.pb__grilla{display:grid;gap:2rem;margin-top:2.4rem}
+@media (min-width:900px){.pb__grilla{grid-template-columns:1.15fr .85fr;align-items:start}}
+.neon-marco{position:relative;border-radius:var(--radio);overflow:hidden;border:2px solid rgba(255,79,216,.15);transition:border-color .4s ease,box-shadow .4s ease}
+.neon-marco img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:brightness(.25) saturate(.1);transition:filter 1.2s ease}
+.neon-marco.prendido{border-color:var(--rosa);box-shadow:0 0 0 1px var(--rosa),0 0 40px -6px var(--rosa)}
+.neon-marco.prendido img{filter:none;animation:parpadeo 1.1s steps(1,end)}
+@keyframes parpadeo{0%{filter:brightness(.25)}15%{filter:brightness(1)}22%{filter:brightness(.35)}30%{filter:brightness(1.05)}38%{filter:brightness(.5)}50%,100%{filter:none}}
+.neon-marco figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(7,10,36,.8);padding:.35rem .8rem;border-radius:999px;font-size:.85rem}
+.interruptor{margin-top:1rem;display:inline-flex;align-items:center;gap:.7rem;background:transparent;border:1px solid rgba(185,193,242,.35);color:var(--hielo);padding:.5rem .9rem .5rem .6rem;border-radius:999px;font:inherit;font-size:.92rem;cursor:pointer}
+.interruptor__palanca{width:42px;height:24px;border-radius:99px;background:#2a2f5c;position:relative;transition:background .3s}
+.interruptor__palanca::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s}
+.interruptor[aria-pressed="true"] .interruptor__palanca{background:var(--rosa)}
+.interruptor[aria-pressed="true"] .interruptor__palanca::after{transform:translateX(18px)}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:0}
+.dato{border:1px solid rgba(79,123,255,.35);border-radius:14px;padding:.9rem 1rem;background:linear-gradient(180deg,rgba(31,60,255,.12),rgba(31,60,255,0))}
+.dato dt{font-family:var(--f-display);font-weight:800;font-size:1.6rem;color:#fff;line-height:1.1}
+.dato dd{margin:.2rem 0 0;font-size:.9rem;color:var(--hielo-2)}
+.lista-neon{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.15rem}
+.lista-neon li{padding:.6rem 0 .6rem 1.8rem;position:relative;border-bottom:1px dashed rgba(185,193,242,.2)}
+.lista-neon li::before{content:"";position:absolute;left:0;top:1.05rem;width:12px;height:12px;border-radius:50%;border:2px solid var(--rosa);box-shadow:0 0 8px var(--rosa)}
+.ocasiones{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem;padding:0;list-style:none}
+.ocasiones li{border:1px solid rgba(255,79,216,.5);color:#ffd1f5;padding:.3rem .8rem;border-radius:999px;font-size:.9rem}
+.ambientes{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:2.6rem;list-style:none;padding:0}
+@media (min-width:760px){.ambientes{grid-template-columns:repeat(4,1fr)}}
+.ambientes li{position:relative;border-radius:14px;overflow:hidden}
+.ambientes img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s ease}
+.ambientes li:hover img{transform:scale(1.06)}
+.ambientes span{position:absolute;left:.6rem;bottom:.6rem;right:.6rem;font-size:.85rem;font-weight:600;background:rgba(7,10,36,.78);padding:.3rem .6rem;border-radius:8px;color:#fff}
+
+/* primer piso: de día, piso de goma eva */
+.p1{background-color:var(--papel);overflow:hidden}
+.p1::before{content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;background:
+  conic-gradient(from 0deg at 50% 50%,var(--amarillo) 0 25%,var(--verde) 0 50%,var(--celeste) 0 75%,var(--rojo) 0 100%);background-size:180px 180px;
+  -webkit-mask-image:radial-gradient(circle at 50% 0,transparent 9px,#000 10px);-webkit-mask-size:90px 90px;mask-image:radial-gradient(circle at 50% 0,transparent 9px,#000 10px);mask-size:90px 90px}
+.p1 .envoltura{position:relative}
+.p1 .rotulo{color:var(--tinta)}
+.p1 .rotulo b{background:var(--tinta);color:var(--amarillo)}
+.p1 .bajada{color:var(--tinta-2)}
+.edades{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.edad{background:#fff;border:3px solid var(--tinta);border-radius:16px;padding:.7rem 1rem;box-shadow:5px 5px 0 var(--tinta)}
+.edad strong{display:block;font-family:var(--f-display);font-size:1.15rem}
+.edad span{font-size:.9rem;color:var(--tinta-2)}
+.juegos{display:grid;gap:2rem;margin-top:2.6rem}
+@media (min-width:900px){.juegos{grid-template-columns:.95fr 1.05fr;align-items:start}}
+/* arcade */
+.arcade{background:linear-gradient(180deg,#232657,#121433);border-radius:26px 26px 14px 14px;padding:1rem 1rem 1.2rem;box-shadow:0 30px 60px -30px rgba(21,23,51,.8);color:#fff;max-width:520px;margin-inline:auto;width:100%}
+@media (min-width:900px){.arcade{position:sticky;top:96px}}
+.arcade__marquesina{background:var(--cobalto);border-radius:12px;text-align:center;padding:.5rem;font-family:var(--f-display);font-weight:800;font-size:1rem;letter-spacing:.04em;box-shadow:0 0 22px rgba(79,123,255,.7)}
+.arcade__marquesina small{display:block;font-family:var(--f-texto);font-weight:600;font-size:.78rem;letter-spacing:.12em;color:#cdd5ff}
+.pantalla{margin-top:.9rem;position:relative;border-radius:16px;overflow:hidden;background:#000;border:10px solid #090a1c;aspect-ratio:4/3}
+.pantalla img{width:100%;height:100%;object-fit:cover;transition:opacity .25s ease}
+.pantalla::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 4px),radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(0,0,0,.55));}
+.pantalla.cambia img{opacity:0}
+.pantalla.cambia::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-radial-gradient(circle at 30% 40%,#fff 0 1px,#555 1px 2px,#111 2px 3px);opacity:.5;animation:ruido .25s steps(3) both}
+@keyframes ruido{from{transform:translate(0,0)}to{transform:translate(-8px,6px)}}
+.pantalla__leyenda{position:absolute;left:.7rem;right:.7rem;bottom:.6rem;z-index:2;font-family:var(--f-led);font-size:1.4rem;color:var(--led);text-shadow:0 0 6px #000,0 0 10px rgba(255,182,39,.8);line-height:1.05}
+.arcade__panel{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding:.6rem 1rem;background:#0b0c22;border-radius:12px}
+.palanca{width:22px;height:22px;border-radius:50%;background:var(--rojo);box-shadow:0 6px 0 -2px #7a1410,0 0 0 6px #23264f}
+.puntos{display:flex;gap:.5rem}
+.puntos i{width:16px;height:16px;border-radius:50%;background:var(--amarillo)}
+.puntos i:nth-child(2){background:var(--verde)}.puntos i:nth-child(3){background:var(--celeste)}
+.arcade__nota{font-family:var(--f-led);font-size:1.05rem;color:#9aa3d8;letter-spacing:.06em}
+/* baldosas de juegos */
+.baldosas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+@media (min-width:560px){.baldosas{grid-template-columns:repeat(3,1fr)}}
+.baldosa{width:100%;height:100%;min-height:118px;border:0;border-radius:14px;padding:.9rem .8rem;text-align:left;font:inherit;font-weight:700;font-size:.95rem;line-height:1.25;cursor:pointer;color:var(--tinta);position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:.5rem;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);transition:transform .2s ease,box-shadow .2s ease}
+.baldosa::before{content:"";position:absolute;top:-1px;left:50%;width:26px;height:13px;margin-left:-13px;background:var(--papel);border-radius:0 0 13px 13px}
+.baldosa:hover{transform:translateY(-3px) rotate(-1deg)}
+.baldosa[aria-pressed="true"]{box-shadow:inset 0 -6px 0 rgba(0,0,0,.12),0 0 0 3px var(--tinta),6px 6px 0 var(--tinta)}
+.baldosa small{font-family:var(--f-led);font-size:1.1rem;font-weight:400;letter-spacing:.06em;opacity:.8}
+.b-am{background:var(--amarillo)}.b-ve{background:#4fd08a}.b-ce{background:#7cc9f7}.b-ro{background:#ff8a84}.b-vi{background:#b9a2ff}
+.aviso-dos{margin-top:2.4rem;display:flex;gap:1rem;align-items:center;background:var(--tinta);color:#fff;border-radius:18px;padding:1.1rem 1.3rem}
+.aviso-dos svg{flex:none}
+.aviso-dos p{margin:0}
+
+/* el edificio: 15 años */
+.edif{background:linear-gradient(180deg,var(--papel) 0 50%,var(--noche) 50% 100%)}
+.edif__caja{background:var(--cobalto);color:#fff;border-radius:28px;padding:clamp(1.6rem,5vw,3.2rem);display:grid;gap:2rem;box-shadow:0 40px 80px -40px rgba(31,60,255,.8);position:relative;overflow:hidden}
+@media (min-width:900px){.edif__caja{grid-template-columns:1fr 1fr;align-items:center}}
+.edif__caja::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-200px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+.quince{font-family:var(--f-led);font-size:clamp(6rem,18vw,11rem);line-height:.8;color:var(--amarillo);text-shadow:0 0 22px rgba(255,207,38,.6)}
+.edif h2{font-size:clamp(1.6rem,3.6vw,2.5rem)}
+.edif p{color:#dde3ff}
+.corte{width:100%;max-width:440px;margin-inline:auto}
+.corte .luz-1{animation:luz1 4s ease-in-out infinite}
+.corte .luz-pb{animation:luzpb 4s ease-in-out infinite}
+@keyframes luz1{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes luzpb{0%,100%{opacity:.55}50%{opacity:1}}
+.estadisticas{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin:1.4rem 0 0}
+.estadisticas div{background:rgba(7,10,36,.3);border-radius:12px;padding:.7rem .9rem}
+.estadisticas dt{font-family:var(--f-display);font-weight:800;font-size:1.3rem}
+.estadisticas dd{margin:0;font-size:.88rem;color:#cdd5ff}
+
+/* opiniones en escalera */
+.opiniones{background:var(--noche);color:var(--hielo)}
+.opiniones__top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem}
+.opiniones .rotulo{color:var(--led)}
+.nota{display:flex;align-items:center;gap:1rem}
+.nota__num{font-family:var(--f-display);font-weight:800;font-size:3.4rem;line-height:1;color:#fff}
+.nota__estrellas{color:var(--oro);letter-spacing:.15em;font-size:1.2rem}
+.nota a{color:var(--hielo-2);font-size:.95rem}
+.escalera{list-style:none;padding:0;margin:3rem 0 0;display:grid;gap:1.2rem}
+@media (min-width:900px){.escalera{grid-template-columns:repeat(3,1fr);align-items:end;padding-top:6rem}.escalera li:nth-child(2){transform:translateY(-3rem)}.escalera li:nth-child(3){transform:translateY(-6rem)}}
+.cita{background:linear-gradient(180deg,#121a5c,#0b1040);border:1px solid rgba(79,123,255,.35);border-radius:20px;padding:1.4rem 1.4rem 1.2rem;position:relative;height:100%}
+.cita::after{content:"";position:absolute;left:1.4rem;right:1.4rem;bottom:-8px;height:8px;background:repeating-linear-gradient(90deg,#2a2f5c 0 14px,#1b1f45 14px 28px);border-radius:0 0 6px 6px}
+.cita blockquote{margin:0;font-size:1rem;color:#e9ecff}
+.cita blockquote p{margin:0}
+.cita footer{margin-top:1rem;display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--hielo-2)}
+.cita footer strong{color:#fff}
+.cita .tag{font-family:var(--f-led);font-size:1.05rem;color:var(--rosa);letter-spacing:.05em}
+
+/* galería en dos carriles */
+.galeria{background:linear-gradient(180deg,var(--noche),#0b1140);color:var(--hielo);overflow:hidden;padding-bottom:4rem}
+.galeria .rotulo{color:var(--led)}
+.carril{margin-top:1.6rem;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.carril__titulo{font-family:var(--f-led);font-size:1.2rem;letter-spacing:.08em;margin:2rem 0 0;color:var(--hielo-2)}
+.carril ul{list-style:none;margin:0;padding:0;display:flex;gap:.8rem;width:max-content;animation:corre 60s linear infinite}
+.carril--pb ul{animation-direction:reverse;animation-duration:70s}
+.carril:hover ul,.carril:focus-within ul{animation-play-state:paused}
+.carril button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;display:block}
+.carril img{height:210px;width:auto;object-fit:cover}
+@media (min-width:760px){.carril img{height:260px}}
+.galeria__nota{font-size:.85rem;color:var(--hielo-2);margin-top:1.4rem}
+dialog.visor{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh}
+dialog.visor::backdrop{background:rgba(7,10,36,.9)}
+.visor img{max-height:84vh;width:auto;border-radius:14px;margin-inline:auto}
+.visor p{color:#fff;text-align:center;margin:.6rem 0 0}
+.visor__cerrar{position:absolute;top:.5rem;right:.5rem;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--noche);font-size:1.4rem;cursor:pointer}
+
+/* presupuesto: ¿qué piso te toca? */
+.presu{background:var(--papel)}
+.presu__grilla{display:grid;gap:2rem;margin-top:2.4rem}
+@media (min-width:960px){.presu__grilla{grid-template-columns:1.1fr .9fr;align-items:start}}
+.form{background:#fff;border:3px solid var(--tinta);border-radius:22px;padding:clamp(1.2rem,3vw,2rem);box-shadow:8px 8px 0 var(--tinta)}
+.form fieldset{border:0;margin:0 0 1.4rem;padding:0}
+.form legend{font-weight:700;margin-bottom:.6rem;font-size:1.02rem}
+.grupo-piso{margin-bottom:.9rem}
+.grupo-piso__t{font-family:var(--f-led);font-size:1.15rem;letter-spacing:.06em;margin:0 0 .4rem;color:var(--tinta-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;padding:.45rem .85rem;border-radius:999px;border:2px solid var(--tinta);font-size:.92rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s;background:#fff}
+.chip input:checked+span{background:var(--tinta);color:#fff}
+.chip--pb input:checked+span{background:var(--noche);color:var(--rosa);border-color:var(--noche)}
+.chip--1 input:checked+span{background:var(--amarillo);color:var(--tinta)}
+.chip input:focus-visible+span{outline:3px solid var(--cobalto);outline-offset:2px}
+.campo{display:grid;gap:.35rem;margin-bottom:1.1rem}
+.campo label{font-weight:700;font-size:.98rem}
+.campo input,.campo textarea{font:inherit;padding:.75rem .9rem;border-radius:12px;border:2px solid #c9c6d8;background:#fff;color:var(--tinta);width:100%}
+.campo input:focus,.campo textarea:focus{border-color:var(--cobalto);outline:none;box-shadow:0 0 0 3px rgba(31,60,255,.2)}
+.campo__ayuda{font-size:.85rem;color:var(--tinta-2)}
+.fila{display:grid;gap:0 1rem}
+@media (min-width:560px){.fila{grid-template-columns:1fr 1fr}}
+.cantidad{display:flex;align-items:center;gap:.8rem}
+.cantidad input[type=range]{flex:1;accent-color:var(--cobalto);padding:0;border:0}
+.cantidad input[type=number]{width:6.5rem}
+.error{color:#b3261e;font-weight:600;font-size:.92rem;min-height:1.4em;margin:.2rem 0 .6rem}
+.boleto{background:var(--noche);color:var(--hielo);border-radius:22px;padding:1.4rem;position:relative}
+@media (min-width:960px){.boleto{position:sticky;top:96px}}
+.boleto__top{display:flex;align-items:center;gap:1rem}
+.boleto__piso{font-family:var(--f-led);font-size:3rem;line-height:1;color:var(--led);background:#140a00;border-radius:10px;padding:.2rem .7rem;min-width:4.4rem;text-align:center;text-shadow:0 0 8px rgba(255,182,39,.8)}
+.boleto__dest{font-size:.95rem;color:var(--hielo-2)}
+.boleto__dest strong{display:block;color:#fff;font-size:1.05rem}
+.lugares{margin-top:1.3rem}
+.lugares__t{display:flex;justify-content:space-between;font-size:.9rem;color:var(--hielo-2);margin-bottom:.5rem}
+.lugares__grilla{display:grid;grid-template-columns:repeat(20,1fr);gap:4px}
+.lugares__grilla i{aspect-ratio:1;border-radius:50%;background:#262b5e;transition:background .25s ease,box-shadow .25s ease}
+.lugares__grilla i.lleno{background:var(--cobalto-2);box-shadow:0 0 6px rgba(79,123,255,.9)}
+.boleto[data-piso="1"] .lugares__grilla i.lleno{background:var(--amarillo);box-shadow:0 0 6px rgba(255,207,38,.9)}
+.lugares__aviso{font-size:.88rem;margin:.6rem 0 0;min-height:2.6em;color:var(--hielo-2)}
+.lugares__aviso.pasado{color:#ffb4ab}
+.burbuja{margin-top:1rem;background:#e7ffd9;color:#1b2b14;border-radius:16px 16px 16px 4px;padding:.8rem 1rem;font-size:.92rem;white-space:pre-line;max-height:15rem;overflow:auto}
+.boleto .boton{width:100%;margin-top:1rem}
+
+/* contacto */
+.contacto{background:var(--noche);color:var(--hielo)}
+.contacto .rotulo{color:var(--rosa)}
+.contacto__grilla{display:grid;gap:1.4rem;margin-top:2rem}
+@media (min-width:900px){.contacto__grilla{grid-template-columns:1fr 1.1fr}}
+.tarjetas{display:grid;gap:.9rem}
+.tarjeta{display:flex;gap:1rem;align-items:center;padding:1rem 1.1rem;border-radius:16px;text-decoration:none;border:1px solid rgba(185,193,242,.25);background:rgba(255,255,255,.03);transition:border-color .2s,transform .2s}
+.tarjeta:hover{border-color:var(--rosa);transform:translateX(4px)}
+.tarjeta__piso{font-family:var(--f-led);font-size:1.6rem;min-width:3.2rem;text-align:center;border-radius:8px;padding:.1rem .4rem}
+.t-pb{background:var(--rosa);color:var(--noche)}.t-1{background:var(--amarillo);color:var(--tinta)}.t-otro{background:#262b5e;color:var(--hielo)}
+.tarjeta strong{display:block;color:#fff}
+.tarjeta span{font-size:.9rem;color:var(--hielo-2)}
+.mapa{border-radius:18px;overflow:hidden;border:2px solid rgba(79,123,255,.4);min-height:320px}
+.mapa iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
+.pie{background:#04061a;color:var(--hielo-2);font-size:.88rem;padding:2rem 0 7rem}
+.pie p{margin:.3rem 0}
+
+/* ascensor fijo */
+.ascensor{position:fixed;right:1rem;bottom:1rem;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+.ascensor__panel{display:none;flex-direction:column;gap:.5rem;background:#12152f;border:1px solid rgba(185,193,242,.3);padding:.7rem;border-radius:18px;box-shadow:var(--sombra)}
+.ascensor[data-abierto="true"] .ascensor__panel{display:flex}
+.ascensor__panel a{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff;padding:.55rem .8rem;border-radius:12px;font-weight:600;font-size:.95rem}
+.ascensor__panel a:hover{background:rgba(255,255,255,.08)}
+.ascensor__panel b{font-family:var(--f-led);font-weight:400;font-size:1.3rem;min-width:2.4rem;text-align:center;border-radius:6px;padding:0 .3rem}
+.ascensor__btn{display:flex;align-items:center;gap:.7rem;border:0;cursor:pointer;background:var(--rosa);color:var(--noche);font:inherit;font-weight:800;padding:.45rem 1.1rem .45rem .45rem;border-radius:999px;box-shadow:0 10px 30px -8px rgba(255,79,216,.9);min-height:52px}
+.ascensor__led{font-family:var(--f-led);font-weight:400;font-size:1.5rem;background:#140a00;color:var(--led);border-radius:999px;min-width:3rem;padding:.15rem .55rem;text-align:center;text-shadow:0 0 6px rgba(255,182,39,.8)}
+@media (max-width:559px){.ascensor{left:1rem;right:1rem;align-items:stretch}.ascensor__btn{justify-content:center}}
+
+/* aparición al bajar */
+.js .sube{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .sube.visto{opacity:1;transform:none}
+
+/* movimiento reducido: todo pasa a un fundido suave */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .edificio .piso--1,.js .edificio .piso--pb,.js .planeta{animation:fundido .6s ease both!important}
+  @keyframes fundido{from{opacity:0}to{opacity:1}}
+  .edificio,.edificio .piso img{transition:none}
+  .estrellas{display:none}
+  .js .sube{transform:none;transition:opacity .6s ease!important}
+  .cartel__pista,.carril ul{animation:none!important}
+  .cartel{white-space:normal}.cartel__pista{flex-wrap:wrap;gap:.4rem 1.5rem;padding:.55rem 1.25rem}.cartel__pista span::before{margin-right:.6rem}
+  .carril{overflow-x:auto}
+  .dup{display:none}
+  .neon-marco.prendido img{animation:none}
+  .planeta img{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido</a>
+<p class="aviso-demo">Demo de muestra para El Nuevo Ozono · no es la web oficial del salón</p>
+
+<header class="cabecera">
+  <div class="envoltura cabecera__fila">
+    <a class="marca" href="#arriba" aria-label="El Nuevo Ozono, ir al inicio">
+      <img src="img/logo-ozono-sm.webp" width="160" height="160" alt="">
+      <span>El Nuevo Ozono<small>Fiestas y eventos</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#planta-baja">Planta baja</a>
+      <a href="#primer-piso">Primer piso</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="boton boton--rosa" href="#presupuesto">Pedí presupuesto</a>
+  </div>
+</header>
+
+<main id="principal">
+  <!-- Portada: el edificio en corte -->
+  <section class="portada" id="arriba" data-piso="ambos" aria-labelledby="titulo-portada">
+    <div class="estrellas" aria-hidden="true"></div>
+    <div class="envoltura">
+      <div class="portada__intro">
+        <p class="antetitulo">Salón de fiestas · Doblas 1957 · Parque Chacabuco</p>
+        <h1 id="titulo-portada">No somos un salón…<br>somos <em>dos salones en uno</em>.</h1>
+        <p class="portada__bajada">Dos espacios de 180 m², uno arriba del otro: la planta baja para tus fiestas sociales y el primer piso, con pelotero laberinto gigante, para los cumples de los chicos. Elegí a qué piso subís.</p>
+      </div>
+
+      <div class="portada__cuerpo">
+        <div class="botonera" role="group" aria-label="Elegí un piso">
+          <div class="display" id="display" data-dir="sube" aria-live="polite">
+            <span class="display__flecha" aria-hidden="true">▲</span> <span id="display-piso">PB·1</span>
+            <small id="display-txt">2 PISOS</small>
+          </div>
+          <div class="botones">
+            <button type="button" class="btn-piso" data-ir="1" aria-pressed="false" aria-controls="edificio">1</button>
+            <button type="button" class="btn-piso" data-ir="pb" aria-pressed="false" aria-controls="edificio">PB</button>
+          </div>
+          <p class="botonera__ayuda">Tocá un botón y el piso se agranda.</p>
+        </div>
+
+        <div class="edificio" id="edificio" data-piso="ambos">
+          <a class="piso piso--1" href="#primer-piso" data-piso="1">
+            <img src="img/p1-juegos.webp" srcset="img/p1-juegos-sm.webp 640w, img/p1-juegos.webp 823w" sizes="(min-width:900px) 70vw, 100vw" width="823" height="617" alt="Primer piso de El Nuevo Ozono: pelotero laberinto de colores, metegol, cama elástica y arcade" fetchpriority="high">
+            <div class="piso__txt">
+              <span class="piso__n">1º PISO</span>
+              <h2>Fiestas infantiles</h2>
+              <p>Pelotero laberinto de dos niveles, cama elástica, arcade retro y canchita. Hasta 60 chicos.</p>
+              <span class="piso__ir">Subir al primer piso</span>
+            </div>
+          </a>
+          <div class="losa" aria-hidden="true">
+            <span>180 M² ARRIBA · 180 M² ABAJO · SE PUEDEN INTEGRAR</span>
+            <div class="planeta"><img src="img/logo-ozono.webp" width="376" height="376" alt=""></div>
+          </div>
+          <a class="piso piso--pb" href="#planta-baja" data-piso="pb">
+            <img src="img/pb-pista-planetas.webp" srcset="img/pb-pista-planetas-sm.webp 640w, img/pb-pista-planetas.webp 1047w" sizes="(min-width:900px) 70vw, 100vw" width="1047" height="785" alt="Planta baja de El Nuevo Ozono: pista LED con bolas espejadas y anillos de neón en el techo" fetchpriority="high">
+            <div class="piso__txt">
+              <span class="piso__n">PLANTA BAJA</span>
+              <h2>Fiestas sociales</h2>
+              <p>Pista LED, sonido y luces, livings con puffs y patio. Hasta 100 invitados sentados.</p>
+              <span class="piso__ir">Bajar a la planta baja</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="portada__acciones">
+        <a class="boton boton--rosa" href="#presupuesto">Pedí tu presupuesto</a>
+        <a class="boton boton--borde" href="#opiniones">4,5 ★ en Google · 720 reseñas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- cartel LED -->
+  <div class="cartel">
+    <div class="cartel__pista">
+      <span>4,5 EN GOOGLE · 720 RESEÑAS</span><span>15 AÑOS EN EL MISMO EDIFICIO</span><span>2 SALONES DE 180 M²</span><span>HASTA 100 SENTADOS ABAJO</span><span>HASTA 60 CHICOS ARRIBA</span><span>DOBLAS 1957 · PARQUE CHACABUCO</span>
+      <span class="dup" aria-hidden="true">4,5 EN GOOGLE · 720 RESEÑAS</span><span class="dup" aria-hidden="true">15 AÑOS EN EL MISMO EDIFICIO</span><span class="dup" aria-hidden="true">2 SALONES DE 180 M²</span><span class="dup" aria-hidden="true">HASTA 100 SENTADOS ABAJO</span><span class="dup" aria-hidden="true">HASTA 60 CHICOS ARRIBA</span><span class="dup" aria-hidden="true">DOBLAS 1957 · PARQUE CHACABUCO</span>
+    </div>
+  </div>
+
+  <!-- Planta baja -->
+  <section class="seccion pb" id="planta-baja" data-piso="pb" aria-labelledby="titulo-pb">
+    <div class="envoltura">
+      <p class="rotulo"><b>PB</b> Planta baja · Fiestas sociales</p>
+      <h2 id="titulo-pb" class="sube">Moderno salón totalmente equipado, con pista de LED.</h2>
+      <p class="bajada sube">180 m² con sonido y luces de última generación, para que tu noche arranque cuando se apagan las luces de la sala.</p>
+
+      <div class="pb__grilla">
+        <div class="sube">
+          <figure class="neon-marco" id="neon" style="margin:0">
+            <img src="img/pb-pista-dj.webp" srcset="img/pb-pista-dj-sm.webp 640w, img/pb-pista-dj.webp 1035w" sizes="(min-width:900px) 55vw, 100vw" width="1035" height="785" loading="lazy" alt="Pista LED con líneas verdes de luz, cabina del DJ con tiras de colores y bolas espejadas con anillos de neón">
+            <figcaption>Pista LED y cabina del DJ</figcaption>
+          </figure>
+          <button type="button" class="interruptor" id="interruptor" aria-pressed="false">
+            <span class="interruptor__palanca" aria-hidden="true"></span><span id="interruptor-txt">Prendé las luces de la pista</span>
+          </button>
+        </div>
+        <div class="sube">
+          <dl class="datos">
+            <div class="dato"><dt>180 m²</dt><dd>de salón en planta baja</dd></div>
+            <div class="dato"><dt>100</dt><dd>invitados sentados como máximo</dd></div>
+          </dl>
+          <ul class="lista-neon">
+            <li>Sonido y luces de última generación, con pista de LED</li>
+            <li>Habitación o privado para los homenajeados</li>
+            <li>Sector de livings con puffs</li>
+            <li>Patio al aire libre, para fumadores o como jardín fotográfico</li>
+            <li>Toilette para personas con discapacidad y 2 toilettes más, para damas y caballeros, con 2 compartimientos cada uno</li>
+          </ul>
+          <ul class="ocasiones" aria-label="Eventos sociales">
+            <li>15 años</li><li>Bodas</li><li>Bautismos</li><li>Comuniones</li><li>Cumples de 1 y 2 años</li><li>Cumples de adultos</li><li>Egresaditos</li><li>Egresados</li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="ambientes">
+        <li class="sube"><img src="img/pb-livings-salon-sm.webp" width="640" height="480" loading="lazy" alt="Livings con puffs y mesas blanco y negro frente al salón"><span>Livings con puffs</span></li>
+        <li class="sube"><img src="img/pb-quince-trono-sm.webp" width="640" height="530" loading="lazy" alt="Sillón blanco para la quinceañera con globos plateados del número 15"><span>Armado para unos 15</span></li>
+        <li class="sube"><img src="img/pb-privado-sm.webp" width="480" height="640" loading="lazy" alt="Habitación privada con tocador, espejo y aire acondicionado"><span>Privado de homenajeados</span></li>
+        <li class="sube"><img src="img/pb-patio-dia-sm.webp" width="640" height="483" loading="lazy" alt="Patio al aire libre con un árbol en el centro, plantas y banco de madera"><span>Patio y jardín para fotos</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Primer piso -->
+  <section class="seccion p1" id="primer-piso" data-piso="1" aria-labelledby="titulo-p1">
+    <div class="envoltura">
+      <p class="rotulo"><b>1º</b> Primer piso · Fiestas infantiles</p>
+      <h2 id="titulo-p1" class="sube">Un pelotero laberinto gigante, de doble altura.</h2>
+      <p class="bajada sube">180 m² con atracciones para todas las edades. En total, arriba reciben hasta 60 chicos.</p>
+      <div class="edades sube">
+        <div class="edad"><strong>De 3 a 10 años</strong><span>Cumples infantiles</span></div>
+        <div class="edad"><strong>De 11 a 14 años</strong><span>Fiestas teen</span></div>
+      </div>
+
+      <div class="juegos">
+        <div class="arcade sube" aria-label="Pantalla con la foto del juego elegido" role="region">
+          <div class="arcade__marquesina">EL NUEVO OZONO<small>FIESTAS Y EVENTOS</small></div>
+          <div class="pantalla" id="pantalla">
+            <img id="pantalla-img" src="img/p1-laberinto-sm.webp" width="480" height="640" loading="lazy" alt="Pelotero laberinto con pasillos de red, bolsas para pegar y piso de goma eva de colores">
+            <p class="pantalla__leyenda" id="pantalla-txt" aria-live="polite">JUGADOR 1 &gt; PELOTERO LABERINTO</p>
+          </div>
+          <div class="arcade__panel" aria-hidden="true">
+            <i class="palanca"></i><span class="arcade__nota">ELEGÍ UN JUEGO</span><span class="puntos"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <ul class="baldosas" aria-label="Juegos del primer piso">
+          <li><button type="button" class="baldosa b-am" aria-pressed="true" data-img="p1-laberinto" data-w="480" data-h="640" data-alt="Pelotero laberinto con pasillos de red, bolsas para pegar y piso de goma eva de colores" data-nom="PELOTERO LABERINTO">Pelotero e inflable laberinto gigante, de dos niveles<small>01</small></button></li>
+          <li><button type="button" class="baldosa b-ve" aria-pressed="false" data-img="p1-juegos" data-w="640" data-h="480" data-alt="Plaza blanda con tobogán sobre piso de goma eva, metegol y pelotero al fondo" data-nom="PLAZA BLANDA">Plaza blanda<small>02</small></button></li>
+          <li><button type="button" class="baldosa b-ce" aria-pressed="false" data-img="p1-mini-tejo" data-w="480" data-h="548" data-alt="Mesa de mini tejo en el entrepiso, con vista al salón de juegos" data-nom="MINI TEJO">Mini tejo<small>03</small></button></li>
+          <li><button type="button" class="baldosa b-ro" aria-pressed="false" data-img="p1-arcade" data-w="480" data-h="575" data-alt="Dos chicos de espaldas jugando en el arcade con el cartel de El Nuevo Ozono" data-nom="ARCADE RETRO">Consola arcade multijuegos retro<small>04</small></button></li>
+          <li><button type="button" class="baldosa b-vi" aria-pressed="false" data-img="p1-canchita" data-w="480" data-h="640" data-alt="Canchita de césped sintético con arco y pelota" data-nom="CANCHITA">Canchita de césped sintético<small>05</small></button></li>
+          <li><button type="button" class="baldosa b-am" aria-pressed="false" data-img="p1-juegos" data-w="640" data-h="480" data-alt="Metegol azul en el salón de juegos del primer piso" data-nom="METEGOL PARA 6">Metegol para 6 jugadores<small>06</small></button></li>
+          <li><button type="button" class="baldosa b-ve" aria-pressed="false" data-img="p1-ping-pong-pool" data-w="480" data-h="640" data-alt="Mesa de pool y mesa de ping pong con la cama elástica al fondo" data-nom="POOL PROFESIONAL">Mesa de pool profesional<small>07</small></button></li>
+          <li><button type="button" class="baldosa b-ce" aria-pressed="false" data-img="p1-ping-pong-pool" data-w="480" data-h="640" data-alt="Mesa de ping pong y mesa de pool en el primer piso" data-nom="PING PONG">Mesa de ping pong profesional<small>08</small></button></li>
+          <li><button type="button" class="baldosa b-ro" aria-pressed="false" data-img="p1-cama-elastica" data-w="480" data-h="640" data-alt="Cama elástica con red, bajo un aro de luces y una bola espejada" data-nom="CAMA ELÁSTICA">Cama elástica<small>09</small></button></li>
+        </ul>
+      </div>
+
+      <div class="aviso-dos sube">
+        <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect x="5" y="4" width="36" height="38" rx="4" fill="none" stroke="#ffcf26" stroke-width="3"/><line x1="5" y1="23" x2="41" y2="23" stroke="#ffcf26" stroke-width="3"/><path d="M12 36h6v-5h6v-5h6" fill="none" stroke="#ff4fd8" stroke-width="3"/></svg>
+        <p><strong>En los eventos infantiles se usan los dos pisos a la vez:</strong> arriba juegan, abajo está el salón.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- El edificio: 15 años -->
+  <section class="seccion edif" id="edificio-15" data-piso="ambos" aria-labelledby="titulo-edif">
+    <div class="envoltura">
+      <div class="edif__caja sube">
+        <div>
+          <p class="quince" aria-hidden="true">15</p>
+          <h2 id="titulo-edif">15 años en el mismo edificio</h2>
+          <p style="margin-top:1rem">Somos un salón de fiestas multieventos con instalaciones renovadas, donde el buen trato, la comodidad y el confort de los invitados son la prioridad.</p>
+          <dl class="estadisticas">
+            <div><dt>2 pisos</dt><dd>que se pueden integrar</dd></div>
+            <div><dt>180 m²</dt><dd>cada uno</dd></div>
+            <div><dt>100</dt><dd>sentados en planta baja</dd></div>
+            <div><dt>60</dt><dd>chicos en el primer piso</dd></div>
+          </dl>
+        </div>
+        <svg class="corte" viewBox="0 0 440 360" role="img" aria-label="Dibujo del edificio en corte: primer piso con juegos y planta baja con la pista, unidos por la escalera">
+          <rect x="30" y="20" width="380" height="320" rx="10" fill="#0d1447" stroke="#b9c1f2" stroke-width="3"/>
+          <g class="luz-1"><rect x="44" y="34" width="352" height="134" rx="6" fill="#ffcf26"/>
+            <rect x="64" y="96" width="70" height="58" rx="4" fill="none" stroke="#151733" stroke-width="4"/><path d="M64 125h70M99 96v58" stroke="#151733" stroke-width="3"/>
+            <circle cx="180" cy="140" r="12" fill="#ee3b34"/><circle cx="206" cy="146" r="8" fill="#1f9d55"/><circle cx="226" cy="138" r="10" fill="#2ea7f0"/>
+            <ellipse cx="320" cy="146" rx="46" ry="10" fill="none" stroke="#151733" stroke-width="4"/><path d="M290 146l-8-40M350 146l8-40" stroke="#151733" stroke-width="3"/>
+            <text x="58" y="66" font-family="VT323, monospace" font-size="26" fill="#151733">1º PISO</text></g>
+          <rect x="30" y="170" width="380" height="16" fill="#2a2f5c"/>
+          <g class="luz-pb"><rect x="44" y="190" width="352" height="136" rx="6" fill="#070a24"/>
+            <path d="M80 318h280" stroke="#22e07a" stroke-width="3"/><path d="M100 300h240M120 284h200" stroke="#22e07a" stroke-width="2" opacity=".7"/>
+            <circle cx="180" cy="226" r="14" fill="#b9c1f2"/><ellipse cx="180" cy="226" rx="26" ry="7" fill="none" stroke="#ff4fd8" stroke-width="3"/>
+            <circle cx="270" cy="222" r="11" fill="#b9c1f2"/><ellipse cx="270" cy="222" rx="21" ry="6" fill="none" stroke="#ff4fd8" stroke-width="3"/>
+            <text x="58" y="226" font-family="VT323, monospace" font-size="26" fill="#ff4fd8">PB</text></g>
+          <path d="M370 326l-20-20h-14l-20-20h-14" fill="none" stroke="#f5c84c" stroke-width="4"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="seccion opiniones" id="opiniones" data-piso="ambos" aria-labelledby="titulo-op">
+    <div class="envoltura">
+      <div class="opiniones__top">
+        <div>
+          <p class="rotulo">Lo que dicen en Google</p>
+          <h2 id="titulo-op">Fiestas que se recomiendan.</h2>
+        </div>
+        <div class="nota">
+          <span class="nota__num">4,5</span>
+          <div><span class="nota__estrellas" aria-hidden="true">★★★★★</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=El%20Nuevo%20Ozono%20Doblas%201957" target="_blank" rel="noopener">720 reseñas en Google</a></div>
+        </div>
+      </div>
+      <ul class="escalera">
+        <li class="sube"><figure class="cita" style="margin:0">
+          <blockquote><p>“Fuimos a una fiesta de egresados y el lugar está muy bueno, muy completa la pista de baile. El lugar muy cuidado y limpio, el personal muy atento y amable en todo. […] Totalmente recomendable para eventos!”</p></blockquote>
+          <footer><span><strong>Emiliano</strong> · ★★★★★</span><span class="tag">EGRESADOS</span></footer></figure></li>
+        <li class="sube"><figure class="cita" style="margin:0">
+          <blockquote><p>“Hicimos una fiesta de egresados de 7mo. Desde momento que contratamos el salón, todo de 10. […] Los chicos también disfrutaron del primer piso y de los juegos. Lo recomiendo ampliamente.”</p></blockquote>
+          <footer><span><strong>Fernanda</strong> · ★★★★★</span><span class="tag">EGRESADOS DE 7º</span></footer></figure></li>
+        <li class="sube"><figure class="cita" style="margin:0">
+          <blockquote><p>“El salón es hermoso, muy cuidado y pensado para que los chicos disfruten al máximo. […] Los niños pudieron disfrutar libremente de los juegos y el pelotero durante toda la fiesta.”</p></blockquote>
+          <footer><span><strong>Romina</strong> · ★★★★★</span><span class="tag">CUMPLE INFANTIL</span></footer></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Galería en dos carriles -->
+  <section class="seccion galeria" id="fotos" data-piso="ambos" aria-labelledby="titulo-fotos">
+    <div class="envoltura">
+      <p class="rotulo">Fotos</p>
+      <h2 id="titulo-fotos">Un piso para cada fiesta.</h2>
+      <p class="carril__titulo">▲ PRIMER PISO</p>
+    </div>
+    <div class="carril carril--1">
+      <ul>
+        <li><button type="button" data-full="img/p1-juegos.webp" data-w="823" data-h="617"><img src="img/p1-juegos-sm.webp" width="640" height="480" loading="lazy" alt="Salón de juegos del primer piso con metegol, plaza blanda y pelotero"></button></li>
+        <li><button type="button" data-full="img/p1-laberinto.webp" data-w="589" data-h="785"><img src="img/p1-laberinto-sm.webp" width="480" height="640" loading="lazy" alt="Pasillo del pelotero laberinto con bolsas para pegar"></button></li>
+        <li><button type="button" data-full="img/p1-cama-elastica.webp" data-w="589" data-h="785"><img src="img/p1-cama-elastica-sm.webp" width="480" height="640" loading="lazy" alt="Cama elástica con red y luces en el techo"></button></li>
+        <li><button type="button" data-full="img/p1-arcade.webp" data-w="589" data-h="706"><img src="img/p1-arcade-sm.webp" width="480" height="575" loading="lazy" alt="Chicos jugando en el arcade de El Nuevo Ozono"></button></li>
+        <li><button type="button" data-full="img/p1-canchita.webp" data-w="589" data-h="785"><img src="img/p1-canchita-sm.webp" width="480" height="640" loading="lazy" alt="Canchita de césped sintético"></button></li>
+        <li><button type="button" data-full="img/p1-mini-tejo.webp" data-w="589" data-h="672"><img src="img/p1-mini-tejo-sm.webp" width="480" height="548" loading="lazy" alt="Mini tejo en el entrepiso"></button></li>
+        <li><button type="button" data-full="img/p1-ping-pong-pool.webp" data-w="589" data-h="785"><img src="img/p1-ping-pong-pool-sm.webp" width="480" height="640" loading="lazy" alt="Ping pong, pool y cama elástica"></button></li>
+        <li><button type="button" data-full="img/p1-laberinto-2.webp" data-w="589" data-h="785"><img src="img/p1-laberinto-2-sm.webp" width="480" height="640" loading="lazy" alt="Otro tramo del pelotero laberinto con tubos de colores"></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-juegos.webp" data-w="823" data-h="617"><img src="img/p1-juegos-sm.webp" width="640" height="480" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-laberinto.webp" data-w="589" data-h="785"><img src="img/p1-laberinto-sm.webp" width="480" height="640" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-cama-elastica.webp" data-w="589" data-h="785"><img src="img/p1-cama-elastica-sm.webp" width="480" height="640" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-arcade.webp" data-w="589" data-h="706"><img src="img/p1-arcade-sm.webp" width="480" height="575" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-canchita.webp" data-w="589" data-h="785"><img src="img/p1-canchita-sm.webp" width="480" height="640" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-mini-tejo.webp" data-w="589" data-h="672"><img src="img/p1-mini-tejo-sm.webp" width="480" height="548" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-ping-pong-pool.webp" data-w="589" data-h="785"><img src="img/p1-ping-pong-pool-sm.webp" width="480" height="640" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/p1-laberinto-2.webp" data-w="589" data-h="785"><img src="img/p1-laberinto-2-sm.webp" width="480" height="640" loading="lazy" alt=""></button></li>
+      </ul>
+    </div>
+    <div class="envoltura"><p class="carril__titulo">▼ PLANTA BAJA</p></div>
+    <div class="carril carril--pb">
+      <ul>
+        <li><button type="button" data-full="img/pb-panoramica.webp" data-w="1244" data-h="502"><img src="img/pb-panoramica-sm.webp" width="640" height="258" loading="lazy" alt="Vista panorámica del salón de planta baja con mesas armadas y la pista al fondo"></button></li>
+        <li><button type="button" data-full="img/fiesta-luces.webp" data-w="823" data-h="370"><img src="img/fiesta-luces-sm.webp" width="640" height="288" loading="lazy" alt="Luces, láser y bola espejada con anillo de neón durante una fiesta"></button></li>
+        <li><button type="button" data-full="img/pb-pista-planetas.webp" data-w="1047" data-h="785"><img src="img/pb-pista-planetas-sm.webp" width="640" height="480" loading="lazy" alt="Pista LED vista desde abajo, con bolas espejadas y anillos de neón"></button></li>
+        <li><button type="button" data-full="img/pb-livings-puffs.webp" data-w="1008" data-h="785"><img src="img/pb-livings-puffs-sm.webp" width="640" height="498" loading="lazy" alt="Sector de livings con puffs y luz azul"></button></li>
+        <li><button type="button" data-full="img/pb-mesas.webp" data-w="1047" data-h="785"><img src="img/pb-mesas-sm.webp" width="640" height="480" loading="lazy" alt="Mesas redondas con mantel negro y camino blanco"></button></li>
+        <li><button type="button" data-full="img/fiesta-ronda.webp" data-w="823" data-h="286"><img src="img/fiesta-ronda-sm.webp" width="640" height="222" loading="lazy" alt="Láser y luces de colores sobre la pista durante una fiesta"></button></li>
+        <li><button type="button" data-full="img/pb-livings-dj.webp" data-w="915" data-h="686"><img src="img/pb-livings-dj-sm.webp" width="640" height="480" loading="lazy" alt="Livings frente a la pista y la cabina del DJ"></button></li>
+        <li><button type="button" data-full="img/pb-patio-noche.webp" data-w="974" data-h="785"><img src="img/pb-patio-noche-sm.webp" width="640" height="516" loading="lazy" alt="Patio de noche, con el árbol iluminado y luz azul"></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/pb-panoramica.webp" data-w="1244" data-h="502"><img src="img/pb-panoramica-sm.webp" width="640" height="258" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/fiesta-luces.webp" data-w="823" data-h="370"><img src="img/fiesta-luces-sm.webp" width="640" height="288" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/pb-pista-planetas.webp" data-w="1047" data-h="785"><img src="img/pb-pista-planetas-sm.webp" width="640" height="480" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/pb-livings-puffs.webp" data-w="1008" data-h="785"><img src="img/pb-livings-puffs-sm.webp" width="640" height="498" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/pb-mesas.webp" data-w="1047" data-h="785"><img src="img/pb-mesas-sm.webp" width="640" height="480" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/fiesta-ronda.webp" data-w="823" data-h="286"><img src="img/fiesta-ronda-sm.webp" width="640" height="222" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/pb-livings-dj.webp" data-w="915" data-h="686"><img src="img/pb-livings-dj-sm.webp" width="640" height="480" loading="lazy" alt=""></button></li>
+        <li class="dup" aria-hidden="true"><button type="button" tabindex="-1" data-full="img/pb-patio-noche.webp" data-w="974" data-h="785"><img src="img/pb-patio-noche-sm.webp" width="640" height="516" loading="lazy" alt=""></button></li>
+      </ul>
+    </div>
+    <div class="envoltura"><p class="galeria__nota">Fotos de la web actual del salón. Tocá una para verla más grande; pasá el mouse para frenar el carril.</p></div>
+    <dialog class="visor" id="visor" aria-label="Foto ampliada">
+      <button type="button" class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar foto">×</button>
+      <img id="visor-img" src="img/pb-pista-planetas.webp" width="1047" height="785" alt="">
+      <p id="visor-txt"></p>
+    </dialog>
+  </section>
+
+  <!-- Presupuesto -->
+  <section class="seccion presu" id="presupuesto" data-piso="ambos" aria-labelledby="titulo-presu">
+    <div class="envoltura">
+      <p class="rotulo" style="color:var(--tinta)">Presupuesto por WhatsApp</p>
+      <h2 id="titulo-presu">¿Qué piso te toca?</h2>
+      <p class="bajada" style="color:var(--tinta-2)">Contanos el tipo de evento, la fecha y cuántos son. Según la fiesta, tu consulta va directo al WhatsApp de sociales o al de infantiles, y te mandan la propuesta.</p>
+
+      <div class="presu__grilla">
+        <form class="form" id="form" novalidate>
+          <fieldset>
+            <legend>¿Qué festejan?</legend>
+            <div class="grupo-piso">
+              <p class="grupo-piso__t">PB · SOCIALES</p>
+              <div class="chips">
+                <label class="chip chip--pb"><input type="radio" name="evento" value="15 años" data-piso="pb"><span>15 años</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Boda" data-piso="pb"><span>Boda</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Bautismo" data-piso="pb"><span>Bautismo</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Comunión" data-piso="pb"><span>Comunión</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Cumple de 1 o 2 años" data-piso="pb"><span>Cumple de 1 o 2 años</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Cumple de adulto" data-piso="pb"><span>Cumple de adulto</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Egresaditos" data-piso="pb"><span>Egresaditos</span></label>
+                <label class="chip chip--pb"><input type="radio" name="evento" value="Egresados" data-piso="pb"><span>Egresados</span></label>
+              </div>
+            </div>
+            <div class="grupo-piso">
+              <p class="grupo-piso__t">1º · INFANTILES (SE USAN LOS DOS PISOS)</p>
+              <div class="chips">
+                <label class="chip chip--1"><input type="radio" name="evento" value="Cumple infantil (3 a 10 años)" data-piso="1"><span>Cumple de 3 a 10 años</span></label>
+                <label class="chip chip--1"><input type="radio" name="evento" value="Fiesta teen (11 a 14 años)" data-piso="1"><span>Fiesta teen de 11 a 14</span></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="fila">
+            <div class="campo">
+              <label for="f-nombre">Tu nombre</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="campo">
+              <label for="f-fecha">Fecha que buscan</label>
+              <input id="f-fecha" name="fecha" type="date">
+              <span class="campo__ayuda">Si todavía no la tienen, dejala vacía.</span>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="f-cant" id="l-cant">Cantidad de invitados</label>
+            <div class="cantidad">
+              <input id="f-rango" type="range" min="1" max="140" value="50" aria-labelledby="l-cant">
+              <input id="f-cant" name="cantidad" type="number" min="1" max="400" value="50" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="f-msj">¿Algo más que quieras contar?</label>
+            <textarea id="f-msj" name="mensaje" rows="3" placeholder="Por ejemplo: el nombre de quien cumple o la temática"></textarea>
+          </div>
+
+          <p class="error" id="error" role="alert"></p>
+          <button class="boton boton--rosa" type="submit">Enviar por WhatsApp</button>
+        </form>
+
+        <aside class="boleto" id="boleto" data-piso="ninguno" aria-label="Vista previa de tu consulta">
+          <div class="boleto__top">
+            <span class="boleto__piso" id="b-piso">?</span>
+            <p class="boleto__dest" id="b-dest" style="margin:0"><strong>Elegí qué festejan</strong>y te decimos a qué piso y a qué WhatsApp va.</p>
+          </div>
+          <div class="lugares">
+            <div class="lugares__t"><span id="b-cap-t">Lugares</span><span id="b-cap-n">50</span></div>
+            <div class="lugares__grilla" id="b-grilla" aria-hidden="true"></div>
+            <p class="lugares__aviso" id="b-aviso" aria-live="polite"></p>
+          </div>
+          <p class="burbuja" id="b-msj">Hola! Quiero pedir presupuesto…</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="seccion contacto" id="contacto" data-piso="ambos" aria-labelledby="titulo-contacto">
+    <div class="envoltura">
+      <p class="rotulo">Contacto</p>
+      <h2 id="titulo-contacto">Doblas 1957, Parque Chacabuco.</h2>
+      <p class="bajada" style="color:var(--hielo-2)">Escribinos al WhatsApp de tu piso para coordinar una visita.</p>
+      <div class="contacto__grilla">
+        <div class="tarjetas">
+          <a class="tarjeta" href="https://wa.me/5491151774140?text=Hola%20El%20Nuevo%20Ozono!%20Quiero%20consultar%20por%20una%20fiesta%20social." target="_blank" rel="noopener"><span class="tarjeta__piso t-pb">PB</span><div><strong>Eventos sociales · 11 5177-4140</strong><span>15, bodas, bautismos, comuniones, cumples de 1 y 2 años, adultos y egresados</span></div></a>
+          <a class="tarjeta" href="https://wa.me/5491134135619?text=Hola%20El%20Nuevo%20Ozono!%20Quiero%20consultar%20por%20una%20fiesta%20infantil." target="_blank" rel="noopener"><span class="tarjeta__piso t-1">1º</span><div><strong>Fiestas infantiles · 11 3413-5619</strong><span>Cumples de 3 a 10 años y fiestas teen de 11 a 14</span></div></a>
+          <a class="tarjeta" href="mailto:elnuevoozono@gmail.com"><span class="tarjeta__piso t-otro">@</span><div><strong>elnuevoozono@gmail.com</strong><span>Mail</span></div></a>
+          <a class="tarjeta" href="https://www.instagram.com/elnuevoozono/" target="_blank" rel="noopener"><span class="tarjeta__piso t-otro">IG</span><div><strong>@elnuevoozono</strong><span>Instagram</span></div></a>
+          <a class="tarjeta" href="https://www.facebook.com/elnuevoozono/" target="_blank" rel="noopener"><span class="tarjeta__piso t-otro">FB</span><div><strong>/elnuevoozono</strong><span>Facebook</span></div></a>
+        </div>
+        <div class="mapa">
+          <iframe src="https://maps.google.com/maps?q=Doblas%201957%2C%20Parque%20Chacabuco%2C%20Ciudad%20de%20Buenos%20Aires&amp;z=16&amp;output=embed" loading="lazy" title="Mapa: El Nuevo Ozono, Doblas 1957, Parque Chacabuco" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <p><strong style="color:#fff">El Nuevo Ozono · Fiestas y eventos</strong> · Doblas 1957, Parque Chacabuco, Ciudad de Buenos Aires.</p>
+    <p>Demo de muestra hecha con la información y las fotos de la web actual del salón. No es la web oficial.</p>
+  </div>
+</footer>
+
+<div class="ascensor" id="ascensor" data-abierto="false">
+  <div class="ascensor__panel" id="ascensor-panel">
+    <a href="https://wa.me/5491151774140?text=Hola%20El%20Nuevo%20Ozono!%20Quiero%20consultar%20por%20una%20fiesta%20social." target="_blank" rel="noopener"><b class="t-pb">PB</b>Fiesta social</a>
+    <a href="https://wa.me/5491134135619?text=Hola%20El%20Nuevo%20Ozono!%20Quiero%20consultar%20por%20una%20fiesta%20infantil." target="_blank" rel="noopener"><b class="t-1">1º</b>Fiesta infantil</a>
+  </div>
+  <button type="button" class="ascensor__btn" id="ascensor-btn" aria-expanded="false" aria-controls="ascensor-panel">
+    <span class="ascensor__led" id="ascensor-led" aria-hidden="true">PB</span>¿Social o infantil?
+  </button>
+</div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* estrellas doradas en la portada */
+  var cielo = document.querySelector('.estrellas');
+  if (cielo && !reducido){
+    for (var i=0;i<22;i++){
+      var s=document.createElement('i');
+      s.style.left=(Math.random()*100)+'%'; s.style.top=(Math.random()*100)+'%';
+      s.style.animationDelay=(Math.random()*4)+'s';
+      var t=4+Math.random()*6; s.style.width=t+'px'; s.style.height=t+'px';
+      cielo.appendChild(s);
+    }
+  }
+
+  /* ascensor de la portada */
+  var edificio=document.getElementById('edificio');
+  var botones=document.querySelectorAll('.btn-piso');
+  var display=document.getElementById('display');
+  var dPiso=document.getElementById('display-piso');
+  var dTxt=document.getElementById('display-txt');
+  function irA(p){
+    var antes=edificio.getAttribute('data-piso');
+    if (antes===p) return;
+    edificio.setAttribute('data-piso',p);
+    botones.forEach(function(b){b.setAttribute('aria-pressed', String(b.getAttribute('data-ir')===p));});
+    display.setAttribute('data-dir', p==='1' ? 'sube' : 'baja');
+    dPiso.textContent = p==='1' ? '1' : 'PB';
+    dTxt.textContent = p==='1' ? 'INFANTILES' : 'SOCIALES';
+  }
+  botones.forEach(function(b){ b.addEventListener('click', function(){ irA(b.getAttribute('data-ir')); }); });
+  if (window.matchMedia('(hover: hover)').matches){
+    edificio.querySelectorAll('.piso').forEach(function(p){
+      p.addEventListener('mouseenter', function(){ irA(p.getAttribute('data-piso')); });
+    });
+  }
+
+  /* aparición al bajar + luces de la pista */
+  var neon=document.getElementById('neon');
+  var inter=document.getElementById('interruptor');
+  var interTxt=document.getElementById('interruptor-txt');
+  function prender(si){
+    neon.classList.toggle('prendido', si);
+    inter.setAttribute('aria-pressed', String(si));
+    interTxt.textContent = si ? 'Apagá las luces de la pista' : 'Prendé las luces de la pista';
+  }
+  inter.addEventListener('click', function(){ prender(inter.getAttribute('aria-pressed')!=='true'); });
+  if ('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add('visto');
+          if (e.target.contains(neon) && !neon.dataset.auto){ neon.dataset.auto='1'; setTimeout(function(){prender(true);}, 350); }
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.18});
+    document.querySelectorAll('.sube').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.sube').forEach(function(el){ el.classList.add('visto'); });
+    prender(true);
+  }
+
+  /* arcade: elegí un juego */
+  var pantalla=document.getElementById('pantalla');
+  var pImg=document.getElementById('pantalla-img');
+  var pTxt=document.getElementById('pantalla-txt');
+  var baldosas=document.querySelectorAll('.baldosa');
+  baldosas.forEach(function(b){
+    b.addEventListener('click', function(){
+      baldosas.forEach(function(o){ o.setAttribute('aria-pressed', String(o===b)); });
+      pantalla.classList.add('cambia');
+      setTimeout(function(){
+        pImg.src='img/'+b.dataset.img+'-sm.webp';
+        pImg.width=+b.dataset.w; pImg.height=+b.dataset.h;
+        pImg.alt=b.dataset.alt;
+        pTxt.textContent='JUGADOR 1 > '+b.dataset.nom;
+        pantalla.classList.remove('cambia');
+      }, reducido ? 0 : 230);
+    });
+  });
+
+  /* visor de fotos */
+  var visor=document.getElementById('visor');
+  var vImg=document.getElementById('visor-img');
+  var vTxt=document.getElementById('visor-txt');
+  document.querySelectorAll('.carril button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var alt=b.querySelector('img').alt;
+      if (!alt){ var orig=document.querySelector('.carril li:not(.dup) button[data-full="'+b.dataset.full+'"] img'); alt=orig?orig.alt:''; }
+      vImg.src=b.dataset.full; vImg.width=+b.dataset.w; vImg.height=+b.dataset.h; vImg.alt=alt; vTxt.textContent=alt;
+      if (typeof visor.showModal==='function') visor.showModal(); else window.open(b.dataset.full,'_blank');
+    });
+  });
+  document.getElementById('visor-cerrar').addEventListener('click', function(){ visor.close(); });
+  visor.addEventListener('click', function(e){ if (e.target===visor) visor.close(); });
+
+  /* ¿Qué piso te toca? */
+  var WA={pb:{num:'5491151774140',vis:'11 5177-4140',nom:'Eventos sociales',max:100,uni:'invitados sentados',lab:'Cantidad de invitados'},
+          '1':{num:'5491134135619',vis:'11 3413-5619',nom:'Fiestas infantiles',max:60,uni:'chicos',lab:'Cantidad de chicos'}};
+  var form=document.getElementById('form');
+  var rango=document.getElementById('f-rango'), cant=document.getElementById('f-cant');
+  var nombre=document.getElementById('f-nombre'), fecha=document.getElementById('f-fecha'), msj=document.getElementById('f-msj');
+  var lCant=document.getElementById('l-cant'), error=document.getElementById('error');
+  var boleto=document.getElementById('boleto'), bPiso=document.getElementById('b-piso'), bDest=document.getElementById('b-dest');
+  var bGrilla=document.getElementById('b-grilla'), bAviso=document.getElementById('b-aviso'), bMsj=document.getElementById('b-msj');
+  var bCapT=document.getElementById('b-cap-t'), bCapN=document.getElementById('b-cap-n');
+  var hoy=new Date(); hoy.setMinutes(hoy.getMinutes()-hoy.getTimezoneOffset()); fecha.min=hoy.toISOString().slice(0,10);
+
+  function eventoElegido(){ return form.querySelector('input[name="evento"]:checked'); }
+  function fechaLinda(v){ if(!v) return 'a definir'; var p=v.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+  function armarGrilla(max){
+    if (bGrilla.childElementCount===max) return;
+    bGrilla.innerHTML='';
+    for (var i=0;i<max;i++) bGrilla.appendChild(document.createElement('i'));
+  }
+  function mensaje(){
+    var ev=eventoElegido(); var p=ev?WA[ev.dataset.piso]:null;
+    var n=parseInt(cant.value,10)||0;
+    var txt='Hola El Nuevo Ozono! Soy '+(nombre.value.trim()||'…')+'.\n'+
+      'Quiero pedir presupuesto para: '+(ev?ev.value:'…')+'.\n'+
+      'Fecha: '+fechaLinda(fecha.value)+'.\n'+
+      (p&&ev.dataset.piso==='1'?'Chicos: ':'Invitados: ')+n+'.';
+    if (msj.value.trim()) txt+='\n'+msj.value.trim();
+    return txt;
+  }
+  function actualizar(){
+    var ev=eventoElegido();
+    var piso=ev?ev.dataset.piso:'pb';
+    var p=WA[piso];
+    var n=parseInt(cant.value,10)||0;
+    armarGrilla(p.max);
+    bGrilla.querySelectorAll('i').forEach(function(d,i){ d.classList.toggle('lleno', i<n); });
+    bCapT.textContent = ev ? 'Lugares en '+(piso==='1'?'el primer piso':'planta baja')+' (máx. '+p.max+')' : 'Lugares';
+    bCapN.textContent = n;
+    lCant.textContent = p.lab;
+    if (ev){
+      boleto.setAttribute('data-piso', piso);
+      bPiso.textContent = piso==='1' ? '1º' : 'PB';
+      bDest.innerHTML = '';
+      var s=document.createElement('strong'); s.textContent=p.nom+' · '+p.vis; bDest.appendChild(s);
+      bDest.appendChild(document.createTextNode(piso==='1' ? 'Arriba juegan y abajo está el salón: se usan los dos pisos.' : 'Tu fiesta va en la planta baja.'));
+      if (n>p.max){ bAviso.textContent='Son más de los '+p.max+' '+p.uni+' que informa el salón. Igual mandá la consulta y te dicen cómo se puede armar.'; bAviso.classList.add('pasado'); }
+      else { bAviso.textContent = n>0 ? 'Quedan '+(p.max-n)+' lugares libres sobre el máximo de '+p.max+' '+p.uni+'.' : ''; bAviso.classList.remove('pasado'); }
+    } else {
+      bAviso.textContent=''; bAviso.classList.remove('pasado');
+    }
+    bMsj.textContent = mensaje();
+  }
+  rango.addEventListener('input', function(){ cant.value=rango.value; actualizar(); });
+  cant.addEventListener('input', function(){ var v=parseInt(cant.value,10)||1; rango.value=Math.min(v,140); actualizar(); });
+  form.addEventListener('input', actualizar);
+  form.addEventListener('change', actualizar);
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ev=eventoElegido();
+    if (!ev){ error.textContent='Elegí qué festejan, así sabemos a qué WhatsApp mandarlo.'; form.querySelector('input[name="evento"]').focus(); return; }
+    if (!nombre.value.trim()){ error.textContent='Poné tu nombre para que sepan con quién hablan.'; nombre.focus(); return; }
+    error.textContent='';
+    var url='https://wa.me/'+WA[ev.dataset.piso].num+'?text='+encodeURIComponent(mensaje());
+    window.open(url,'_blank','noopener');
+  });
+  actualizar();
+
+  /* ascensor fijo: indica el piso que estás mirando */
+  var asc=document.getElementById('ascensor'), ascBtn=document.getElementById('ascensor-btn'), ascLed=document.getElementById('ascensor-led');
+  ascBtn.addEventListener('click', function(){
+    var ab=asc.getAttribute('data-abierto')!=='true';
+    asc.setAttribute('data-abierto', String(ab)); ascBtn.setAttribute('aria-expanded', String(ab));
+  });
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape' && asc.getAttribute('data-abierto')==='true'){ asc.setAttribute('data-abierto','false'); ascBtn.setAttribute('aria-expanded','false'); ascBtn.focus(); } });
+  if ('IntersectionObserver' in window){
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting){ var p=e.target.getAttribute('data-piso'); ascLed.textContent = p==='1' ? '1º' : (p==='pb' ? 'PB' : 'PB·1'); }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('main section[data-piso]').forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
