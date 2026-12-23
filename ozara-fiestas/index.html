@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozara Fiestas &amp; Eventos · Salón de 400 m² en Venezuela 4136, CABA (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Demo de muestra para Ozara Fiestas & Eventos: salón de 400 m² en dos plantas para hasta 100 personas, Super Disco, Super Pelotero y catering. No es el sitio oficial.">
+<meta name="theme-color" content="#121014">
+<meta property="og:title" content="Ozara Fiestas &amp; Eventos · Salón de 400 m² para tu evento">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luca-webs.github.io/demos/ozara-fiestas/img/salon-de-gala.webp">
+<meta property="og:url" content="https://luca-webs.github.io/demos/ozara-fiestas/">
+<meta property="og:description" content="Dos plantas, hasta 100 personas, Super Disco y catering propio en Venezuela 4136, CABA. Demo de muestra.">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&amp;display=swap">
+<link rel="preload" as="image" href="img/salon-de-gala.webp" imagesrcset="img/salon-de-gala-sm.webp 640w, img/salon-de-gala.webp 1390w" imagesizes="100vw" fetchpriority="high">
+<style>
+:root{
+  --laca:#121014;
+  --laca-2:#1b181d;
+  --carbon:#24262b;
+  --oro:#c9a15b;
+  --oro-claro:#ecd29a;
+  --oro-hondo:#8f6a2c;
+  --oro-texto:#7a5820;
+  --marmol:#f6f3ee;
+  --hueso:#faf3ea;
+  --tinta:#1d1b1f;
+  --gris:#5d5862;
+  --led-violeta:#a64dff;
+  --led-verde:#38e6a6;
+  --wa:#1f8f4e;
+  --radio:14px;
+  --sombra:0 24px 60px -24px rgba(18,16,20,.55);
+  --f-grabado:"Cinzel", "Trajan Pro", Georgia, serif;
+  --f-titulo:"Playfair Display", Georgia, "Times New Roman", serif;
+  --f-texto:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --oro-cepillado:linear-gradient(115deg,#8f6a2c 0%,#e6c98a 22%,#b48a44 38%,#f2dca8 55%,#a77d38 72%,#dcbb78 88%,#8f6a2c 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-texto);font-size:1.0625rem;line-height:1.6;color:var(--tinta);background:var(--marmol)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0 0 1rem;text-wrap:pretty}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.envoltura{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.saltar{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--oro-claro);color:var(--laca);padding:.6rem 1rem;border-radius:8px;font-weight:600}
+.saltar:focus{top:1rem}
+
+/* ---------- aviso demo ---------- */
+.aviso-demo{background:var(--oro-claro);color:var(--laca);font-size:.86rem;text-align:center;padding:.45rem 1rem;font-weight:500}
+.aviso-demo strong{font-weight:700}
+
+/* ---------- rótulos y ornamentos ---------- */
+.rotulo{font-family:var(--f-grabado);font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--oro-texto);margin:0 0 .9rem;display:flex;align-items:center;gap:.7rem}
+.oscuro .rotulo{color:var(--oro)}
+.rotulo::before{content:"";width:2.4rem;height:1px;background:currentColor}
+.titulo-sec{font-size:clamp(2rem,4.6vw,3.4rem)}
+.titulo-sec em{font-style:italic;color:var(--oro-texto)}
+.oscuro .titulo-sec em{color:var(--oro)}
+.bajada{max-width:58ch;color:var(--gris);font-size:1.08rem}
+.oscuro .bajada{color:#cfc7bd}
+.flor-linea{display:block;width:min(260px,70%);height:22px;margin:1.2rem 0 0;color:var(--oro)}
+.flor-linea path.linea{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.4s ease .2s}
+.visto .flor-linea path.linea{stroke-dashoffset:0}
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.aparece.visto{opacity:1;transform:none}
+.sin-js .aparece{opacity:1;transform:none}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.8rem 1.45rem;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-oro{background:var(--oro-cepillado);background-size:200% 100%;color:var(--laca);box-shadow:0 10px 30px -12px rgba(201,161,91,.8)}
+.btn-oro:hover{background-position:100% 0}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-linea{border-color:currentColor;background:transparent}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* ---------- header ---------- */
+.cabecera{position:sticky;top:0;z-index:40;background:rgba(18,16,20,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f3ece1;border-bottom:1px solid rgba(201,161,91,.28)}
+.cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--oro-claro)}
+.marca svg{width:34px;height:34px;color:var(--oro)}
+.marca span{display:flex;flex-direction:column;line-height:1}
+.marca b{font-family:var(--f-grabado);font-weight:700;font-size:1.45rem;letter-spacing:.18em}
+.marca small{font-family:var(--f-grabado);font-size:.56rem;letter-spacing:.32em;margin-top:.3rem;color:#d9c9a8}
+.menu{display:flex;align-items:center;gap:1.4rem}
+.menu ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:.95rem;color:#e7dfd2}
+.menu ul a:hover{color:var(--oro-claro)}
+.menu .btn{padding:.6rem 1.15rem;min-height:44px;font-size:.92rem}
+.abrir-menu{display:none;background:none;border:1px solid rgba(201,161,91,.5);border-radius:999px;min-height:44px;padding:0 1rem;color:var(--oro-claro);font-family:var(--f-grabado);letter-spacing:.14em;font-size:.8rem;cursor:pointer}
+@media (max-width:980px){
+  .abrir-menu{display:inline-flex;align-items:center}
+  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:1rem;background:var(--laca);padding:1.2rem 1.25rem 1.6rem;border-bottom:1px solid rgba(201,161,91,.3);display:none}
+  .menu.abierto{display:flex}
+  .menu ul{flex-direction:column;gap:.2rem}
+  .menu ul a{display:block;padding:.7rem 0;font-size:1.05rem;border-bottom:1px solid rgba(255,255,255,.07)}
+}
+
+/* ---------- portada ---------- */
+.portada{position:relative;background:var(--laca);color:#f3ece1;overflow:hidden;isolation:isolate}
+.portada .vetas{position:absolute;inset:0;z-index:-1;opacity:.5;color:var(--oro)}
+.portada-grilla{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4.5rem 0 3.2rem}
+.portada h1{font-size:clamp(2.5rem,6.4vw,5.1rem);font-weight:500;letter-spacing:-.01em}
+.portada h1 em{font-style:italic;font-weight:500;background:var(--oro-cepillado);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite alternate}
+@keyframes foil{from{background-position:0 0}to{background-position:100% 0}}
+.portada .entrada{font-size:1.15rem;color:#d8cfc2;max-width:46ch;margin:1.4rem 0 2rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.sello-google{display:inline-flex;align-items:center;gap:.8rem;margin-top:2rem;padding:.55rem 1rem .55rem .55rem;border:1px solid rgba(201,161,91,.35);border-radius:999px;text-decoration:none;color:#efe6d7;font-size:.92rem}
+.sello-google .disco-mini{width:42px;height:42px;border-radius:50%;background:var(--oro-cepillado);color:var(--laca);display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1rem}
+.sello-google .estrellas{color:var(--oro-claro);letter-spacing:.08em}
+
+/* tarjeta de mesa (portada) */
+.escena{perspective:1100px;display:flex;justify-content:center}
+.tarjeta-mesa{--rx:0deg;--ry:0deg;--gx:50%;--gy:30%;position:relative;width:min(340px,82vw);aspect-ratio:3/4;border-radius:6px;padding:16px;background:var(--oro-cepillado);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4) inset;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .35s ease,opacity .2s linear}
+.escena{animation:asoma 1.3s cubic-bezier(.2,.8,.2,1) both}
+.tarjeta-mesa{transform:translateY(calc(var(--s,0) * 90px)) rotateX(calc(var(--rx) + var(--s,0) * 62deg)) rotateY(var(--ry));opacity:calc(1 - var(--s,0) * .85)}
+@keyframes asoma{from{opacity:0;transform:translateY(40px) rotateX(18deg)}to{opacity:1;transform:none}}
+.tarjeta-mesa .lamina{position:relative;height:100%;border-radius:2px;background:radial-gradient(120% 90% at 50% 0%,#24212a 0%,#0f0d11 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.55) inset}
+.tarjeta-mesa .brillo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,236,190,.28),transparent 45%);mix-blend-mode:screen}
+.tarjeta-mesa .barrido{position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,240,205,.45) 50%,transparent 60%);transform:translateX(-120%);animation:barrido 2.2s ease 1s 1 both}
+@keyframes barrido{to{transform:translateX(120%)}}
+.esquina{position:absolute;width:64px;height:64px;color:var(--oro)}
+.esquina.ai{top:8px;left:8px}.esquina.ad{top:8px;right:8px;transform:scaleX(-1)}
+.esquina.bi{bottom:8px;left:8px;transform:scaleY(-1)}.esquina.bd{bottom:8px;right:8px;transform:scale(-1)}
+.disco-numero{width:58%;aspect-ratio:1;border-radius:50%;background:var(--oro-cepillado);background-size:200% 100%;display:grid;place-items:center;color:#151217;box-shadow:0 0 0 3px rgba(0,0,0,.35) inset,0 6px 20px rgba(0,0,0,.5)}
+.disco-numero b{font-family:var(--f-titulo);font-weight:700;font-size:clamp(3.4rem,9vw,4.6rem);line-height:.9}
+.disco-numero span{display:block;font-family:var(--f-grabado);font-size:.66rem;letter-spacing:.2em;text-align:center;margin-top:.2rem}
+.tarjeta-mesa .nombre{font-family:var(--f-grabado);font-weight:600;color:var(--oro);letter-spacing:.3em;font-size:1.35rem;margin-left:.3em}
+.tarjeta-mesa .pie{font-family:var(--f-grabado);color:#cdb88f;font-size:.62rem;letter-spacing:.26em}
+
+/* escena de día a noche */
+.dia-noche{position:relative;height:280vh;background:var(--laca);color:#efe6d7}
+.dia-noche-pin{position:sticky;top:72px;height:calc(100vh - 72px);min-height:480px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;--a:clamp(0,calc(var(--p,0) * 3.2),1);--w:clamp(0,calc((var(--p,0) - .38) * 2.4),1)}
+.dn-marco{margin:0;position:relative;width:calc(min(1180px,100vw - 2.5rem) + (100vw - min(1180px,100vw - 2.5rem)) * var(--a));aspect-ratio:1390/534;max-height:calc(62vh + 30vh * var(--a));border-radius:calc(var(--radio) * (1 - var(--a)));overflow:hidden;outline:1px solid rgba(201,161,91,calc(.5 * (1 - var(--a))));outline-offset:6px;box-shadow:var(--sombra)}
+.dn-marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dn-dia{transform:scale(calc(1.08 - .08 * var(--a)))}
+.dn-noche{clip-path:inset(0 0 0 calc((1 - var(--w)) * 100%));transform:scale(calc(1.06 - .06 * var(--w)))}
+.dn-corte{position:absolute;top:0;bottom:0;left:calc((1 - var(--w)) * 100%);width:2px;background:var(--oro-claro);box-shadow:0 0 18px 4px rgba(236,210,154,.7),0 0 60px 10px rgba(166,77,255,.45);opacity:calc(var(--w) * (1 - var(--w)) * 4)}
+.dn-textos{position:relative;z-index:2;text-align:center;margin-bottom:1.4rem;height:6.2rem}
+.dn-textos .rotulo{position:absolute;left:50%;top:0;transform:translateX(-50%);justify-content:center;margin:0;white-space:nowrap}
+.dn-r1{opacity:calc(1 - var(--w) * 2)}
+.dn-r2{opacity:calc(var(--w) * 2 - 1);color:var(--led-verde)!important}
+.dn-titulo{font-size:clamp(1.9rem,4.4vw,3.2rem);padding-top:2rem;color:#f3ece1}
+.dn-titulo em{font-style:italic;color:var(--oro)}
+.dn-pista{margin:1.2rem 0 0;font-family:var(--f-grabado);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#bdb3a6;opacity:calc(1 - var(--w))}
+.destellos span{position:absolute;width:10px;height:10px;opacity:0;background:radial-gradient(circle,#fff 0 18%,transparent 19%),conic-gradient(from 45deg,transparent 0 10%,rgba(255,255,255,.9) 12% 13%,transparent 15% 35%,rgba(255,255,255,.9) 37% 38%,transparent 40% 60%,rgba(255,255,255,.9) 62% 63%,transparent 65% 85%,rgba(255,255,255,.9) 87% 88%,transparent 90%);border-radius:50%;animation:destello 3.6s ease-in-out infinite}
+@keyframes destello{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.4)}}
+
+/* ---------- cinta de discos ---------- */
+.cinta{background:var(--laca-2);color:#efe6d7;border-block:1px solid rgba(201,161,91,.25)}
+.cinta ul{list-style:none;margin:0;padding:2.2rem 0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem}
+.cinta li{display:flex;align-items:center;gap:.9rem}
+.cinta .disco{flex:none;width:64px;height:64px;border-radius:50%;background:var(--oro-cepillado);color:var(--laca);display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1.15rem;box-shadow:0 0 0 2px rgba(0,0,0,.4) inset}
+.cinta .disco small{font-size:.65em}
+.cinta p{margin:0;font-size:.95rem;line-height:1.35;color:#d6cdbf}
+.cinta strong{display:block;font-family:var(--f-grabado);font-size:.78rem;letter-spacing:.14em;color:var(--oro-claro)}
+
+/* ---------- secciones ---------- */
+.seccion{padding:clamp(4.5rem,9vw,7.5rem) 0}
+.oscuro{background:var(--laca);color:#efe6d7}
+.cabeza-sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;margin-bottom:3rem}
+
+/* ---------- qué festejás ---------- */
+.festejos{background:var(--marmol);position:relative}
+.selector-festejo{display:grid;grid-template-columns:repeat(8,1fr);gap:.75rem;list-style:none;padding:0;margin:0 0 2.2rem}
+.tarjetita{width:100%;aspect-ratio:3/4;border:0;border-radius:4px;padding:5px;cursor:pointer;background:linear-gradient(160deg,#4a3c22,#2c2416);transition:transform .3s ease,background .3s ease,box-shadow .3s ease}
+.tarjetita .dentro{height:100%;border-radius:2px;background:#151217;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;padding:.4rem;color:#d9c9a8}
+.tarjetita .num{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1.15rem;background:#3a3123;color:#cdb88f;transition:background .3s}
+.tarjetita .txt{font-family:var(--f-grabado);font-size:.62rem;letter-spacing:.12em;line-height:1.3;text-align:center}
+.tarjetita:hover{transform:translateY(-4px)}
+.tarjetita[aria-pressed="true"]{background:var(--oro-cepillado);transform:translateY(-6px);box-shadow:0 16px 30px -14px rgba(143,106,44,.8)}
+.tarjetita[aria-pressed="true"] .num{background:var(--oro-cepillado);color:#151217}
+.tarjetita[aria-pressed="true"] .txt{color:var(--oro-claro)}
+.festejo-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra)}
+.festejo-panel figure{margin:0;position:relative;min-height:340px}
+.festejo-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.festejo-panel .info{padding:clamp(1.6rem,4vw,3rem);display:flex;flex-direction:column;justify-content:center}
+.festejo-panel h3{font-size:clamp(1.7rem,3.2vw,2.4rem);margin-bottom:.9rem}
+.festejo-panel .info p{color:var(--gris)}
+.festejo-panel .info .btn{align-self:flex-start;margin-top:.6rem}
+.nota-chica{font-size:.82rem;color:var(--gris)}
+
+/* ---------- recorrido horizontal ---------- */
+.recorrido{position:relative;background:var(--hueso)}
+.recorrido-pin{position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.recorrido .cabeza-sec{margin-bottom:1.6rem}
+.riel{position:relative;height:28px;margin:0 0 1.4rem}
+.riel::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,var(--oro),rgba(201,161,91,.15))}
+.riel .marcador{position:absolute;top:0;left:0;width:28px;height:28px;color:var(--oro-texto);transform:translateX(calc(var(--p,0) * (min(1180px,100vw - 2.5rem) - 28px)))}
+.riel ol{list-style:none;margin:0;padding:0;position:absolute;inset:0;display:flex;justify-content:space-between}
+.riel li{width:10px;height:10px;border-radius:50%;background:var(--hueso);border:1px solid var(--oro);margin-top:9px}
+.pista-paneles{display:flex;gap:1.6rem;will-change:transform;transform:translateX(var(--tx,0px));padding-left:max(1.25rem,(100vw - 1180px)/2)}
+.panel{flex:0 0 min(78vw,760px);display:grid;grid-template-columns:1.15fr .85fr;background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:0 20px 50px -30px rgba(18,16,20,.5)}
+.panel figure{margin:0;position:relative}
+.panel img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1}
+.panel .txt{padding:2rem 1.8rem;display:flex;flex-direction:column;justify-content:center}
+.panel .paso{font-family:var(--f-titulo);font-style:italic;color:var(--oro-texto);font-size:2.6rem;line-height:1}
+.panel h3{font-size:1.7rem;margin:.6rem 0 .8rem}
+.panel p{color:var(--gris);font-size:1rem}
+.panel ul{margin:0;padding-left:1.1rem;color:var(--gris);font-size:.95rem}
+.recorrido.libre .recorrido-pin{position:relative;top:auto;height:auto;min-height:0;padding:clamp(4.5rem,9vw,7rem) 0}
+.recorrido.libre .pista-paneles{overflow-x:auto;scroll-snap-type:x mandatory;transform:none;padding-bottom:1rem;scrollbar-color:var(--oro) transparent}
+.recorrido.libre .panel{scroll-snap-align:start}
+.recorrido.libre .riel{display:none}
+
+/* ---------- super disco ---------- */
+.disco-sec{position:relative;overflow:hidden;isolation:isolate}
+.disco-sec canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.disco-sec::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 30% 40%,rgba(18,16,20,.15),rgba(18,16,20,.92) 80%)}
+.disco-grilla{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;align-items:center}
+.disco-fotos{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:.9rem}
+.disco-fotos img{width:100%;height:100%;object-fit:cover;border-radius:10px;box-shadow:0 0 0 1px rgba(166,77,255,.35),0 18px 50px -20px rgba(166,77,255,.55)}
+.disco-fotos .grande{grid-row:span 2}
+.equipo{list-style:none;padding:0;margin:1.8rem 0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.equipo li{display:flex;gap:.7rem;align-items:flex-start;font-size:.98rem;color:#e2d9cb}
+.equipo li::before{content:"";flex:none;width:10px;height:10px;margin-top:.45rem;border-radius:50%;background:var(--led-verde);box-shadow:0 0 10px var(--led-verde),0 0 20px var(--led-violeta)}
+.pelotero{margin-top:2rem;padding:1.4rem 1.5rem;border:1px solid rgba(56,230,166,.35);border-radius:var(--radio);background:rgba(255,255,255,.03)}
+.pelotero h3{font-size:1.4rem;margin-bottom:.4rem;color:#fff}
+.pelotero p{margin:0;color:#d6cdbf}
+.interruptor{margin-top:1.4rem;background:transparent;border:1px solid rgba(255,255,255,.35);color:#efe6d7;border-radius:999px;min-height:44px;padding:.5rem 1.1rem;cursor:pointer;font-size:.9rem;display:inline-flex;align-items:center;gap:.6rem}
+.interruptor .led{width:10px;height:10px;border-radius:50%;background:var(--led-verde);box-shadow:0 0 8px var(--led-verde)}
+.interruptor[aria-pressed="true"] .led{background:#555;box-shadow:none}
+
+/* ---------- letra chica ---------- */
+.invitacion{position:relative;height:260vh;background:var(--laca)}
+.invitacion-pin{position:sticky;top:72px;height:calc(100vh - 72px);min-height:560px;display:grid;place-items:center;overflow:hidden;--abre:clamp(0,calc((var(--p,0) - .08) * 2.6),1)}
+.tarjeta-inv{position:relative;width:min(960px,100vw - 2rem);perspective:1800px;transform:scale(calc(.86 + .14 * var(--abre)))}
+.inv-dentro{background:var(--hueso);border-radius:6px;padding:clamp(2rem,5vw,3.6rem) clamp(1.2rem,4vw,3.4rem);text-align:center;box-shadow:0 0 0 1px rgba(201,161,91,.6) inset,0 0 0 10px var(--hueso),0 0 0 11px rgba(201,161,91,.5),var(--sombra)}
+.inv-dentro .rotulo{justify-content:center}
+.inv-dentro .rotulo::after{content:"";width:2.4rem;height:1px;background:currentColor}
+.inv-dentro .flor-linea{margin-inline:auto}
+.tapa{position:absolute;top:-11px;bottom:-11px;width:calc(50% + 11px);transform-style:preserve-3d;pointer-events:none}
+.tapa-izq{left:-11px;transform-origin:left center;transform:rotateY(calc(var(--abre) * -168deg))}
+.tapa-der{right:-11px;transform-origin:right center;transform:rotateY(calc(var(--abre) * 168deg))}
+.tapa-cara{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;background:radial-gradient(120% 90% at 50% 0%,#24212a,#0f0d11 70%);border:3px solid transparent;background-clip:padding-box;outline:2px solid var(--oro);outline-offset:-12px;color:var(--oro);backface-visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.tapa-izq .tapa-cara{border-radius:6px 0 0 6px}
+.tapa-der .tapa-cara{border-radius:0 6px 6px 0}
+.tapa-cara svg{width:64px;height:64px}
+.tapa-cara b{font-family:var(--f-grabado);letter-spacing:.3em;font-weight:600;font-size:clamp(.8rem,2vw,1.15rem)}
+.fina span{transition:opacity .5s ease,color .5s ease}
+.js .fina span{opacity:.12}
+.js .fina span.on{opacity:1}
+.fina{margin-top:2.4rem;font-family:var(--f-titulo);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:2;color:#3c3640}
+.fina span{white-space:nowrap}
+.fina i{display:inline-block;width:.5em;height:.5em;margin:0 .7em .12em;transform:rotate(45deg);background:var(--oro);vertical-align:middle}
+
+/* ---------- catering ---------- */
+.carta-pestanas{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.carta-pestanas [role="tab"]{background:transparent;border:1px solid rgba(29,27,31,.25);border-radius:999px;min-height:46px;padding:.55rem 1.25rem;cursor:pointer;font-family:var(--f-grabado);letter-spacing:.14em;font-size:.82rem}
+.carta-pestanas [role="tab"][aria-selected="true"]{background:var(--laca);color:var(--oro-claro);border-color:var(--laca)}
+.carta{display:grid;grid-template-columns:.9fr 1.1fr;background:#fff;border-radius:var(--radio);overflow:hidden;box-shadow:var(--sombra);position:relative}
+.carta::before{content:"";position:absolute;inset:12px;border:1px solid rgba(201,161,91,.55);border-radius:6px;pointer-events:none;z-index:2}
+.carta figure{margin:0}
+.carta figure img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.carta .menu-txt{padding:clamp(1.8rem,4vw,3rem)}
+.carta h3{font-size:2rem;margin-bottom:.3rem}
+.carta .sub{font-family:var(--f-grabado);font-size:.74rem;letter-spacing:.18em;color:var(--oro-texto);margin-bottom:1.4rem}
+.carta h4{font-family:var(--f-grabado);font-size:.8rem;letter-spacing:.16em;margin:1.2rem 0 .4rem;color:var(--tinta)}
+.carta ul{margin:0;padding:0;list-style:none;columns:2;column-gap:1.6rem}
+.carta li{break-inside:avoid;padding:.18rem 0 .18rem 1rem;position:relative;font-size:.95rem;color:#47414c}
+.carta li::before{content:"";position:absolute;left:0;top:.75rem;width:5px;height:5px;transform:rotate(45deg);background:var(--oro)}
+.carta .aclara{margin-top:1.3rem;padding-top:1rem;border-top:1px dashed rgba(201,161,91,.6);font-size:.88rem;color:var(--gris)}
+.carta[hidden]{display:none}
+
+/* ---------- armá tu salón ---------- */
+.planificador{background:var(--laca);color:#efe6d7;position:relative;overflow:hidden}
+.plan-grilla{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:start}
+.plan-form{display:grid;gap:1.15rem}
+.campo{display:grid;gap:.4rem}
+.campo label,.campo legend{font-family:var(--f-grabado);font-size:.74rem;letter-spacing:.16em;color:var(--oro-claro)}
+.campo input[type="text"],.campo input[type="date"],.campo input[type="time"],.campo input[type="number"],.campo select,.campo textarea{width:100%;min-height:48px;padding:.65rem .85rem;border-radius:10px;border:1px solid rgba(201,161,91,.4);background:#1d1a20;color:#f3ece1;font:inherit;font-size:1rem;color-scheme:dark}
+.campo textarea{min-height:90px;resize:vertical}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+fieldset.campo{border:0;margin:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:44px;padding:.4rem .9rem;border-radius:999px;border:1px solid rgba(201,161,91,.4);font-family:var(--f-texto);letter-spacing:0;font-size:.95rem;color:#e7dfd2;transition:background .2s}
+.chips input:checked+span{background:var(--oro-cepillado);color:var(--laca);border-color:transparent;font-weight:600}
+.chips input:focus-visible+span{outline:3px solid var(--oro);outline-offset:2px}
+.rango{display:flex;align-items:center;gap:1rem}
+.rango input{flex:1;accent-color:var(--oro);min-height:44px}
+.rango output{min-width:3.2rem;text-align:center;font-family:var(--f-titulo);font-weight:700;font-size:1.6rem;color:var(--oro-claro)}
+.casillas{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem}
+.casillas label{display:flex;align-items:center;gap:.5rem;font-family:var(--f-texto);letter-spacing:0;font-size:.95rem;color:#e7dfd2;min-height:44px;cursor:pointer}
+.casillas input{width:20px;height:20px;accent-color:var(--oro)}
+.plano-caja{position:sticky;top:96px;display:grid;gap:1rem}
+.plano{background:#efe9df;border-radius:var(--radio);padding:1rem;box-shadow:var(--sombra)}
+.plano svg{width:100%;height:auto;display:block}
+.plano .mesa circle.tabla{fill:#fff;stroke:#c9a15b;stroke-width:1.5;transition:opacity .4s}
+.plano .mesa circle.num-disco{fill:url(#oroGrad)}
+.plano .mesa text{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:15px;fill:#151217;text-anchor:middle;dominant-baseline:central}
+.plano .silla{fill:#e4ddd2;stroke:#cfc5b6;stroke-width:1;transition:fill .3s}
+.plano .silla.llena{fill:#1d1b1f;stroke:#1d1b1f}
+.plano .silla.chico{fill:#c9a15b;stroke:#8f6a2c}
+.plano .mesa.libre{opacity:.18}
+.plano .rotulo-plano{font-family:"Cinzel",Georgia,serif;font-size:11px;letter-spacing:2px;fill:#7a5820}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.82rem;color:#5d5862;margin-top:.5rem}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:.35rem;vertical-align:-1px}
+.resumen{background:linear-gradient(160deg,#211d24,#151217);border:1px solid rgba(201,161,91,.45);border-radius:var(--radio);padding:1.4rem 1.5rem}
+.resumen .fila{display:flex;align-items:center;gap:1rem;margin-bottom:.9rem}
+.resumen .disco{flex:none;width:68px;height:68px;border-radius:50%;background:var(--oro-cepillado);color:var(--laca);display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:1.9rem}
+.resumen h3{font-size:1.35rem;color:#fff}
+.resumen h3 small{display:block;font-family:var(--f-texto);font-size:.88rem;font-weight:400;color:#cfc7bd;margin-top:.2rem}
+.resumen ul{margin:0 0 .6rem;padding-left:1.1rem;font-size:.94rem;color:#e2d9cb}
+.avisos{list-style:none;padding:0!important;margin:.4rem 0 0!important}
+.avisos li{font-size:.88rem;padding:.5rem .7rem;border-radius:8px;background:rgba(201,161,91,.12);color:#f1e3c2;margin-top:.45rem}
+.avisos li.alerta{background:rgba(255,120,90,.14);color:#ffd1c4}
+.mensaje-previo{margin-top:1rem;font-size:.85rem;color:#cfc7bd}
+.mensaje-previo summary{cursor:pointer;color:var(--oro-claro);min-height:44px;display:flex;align-items:center}
+.mensaje-previo pre{white-space:pre-wrap;font-family:var(--f-texto);background:#0f0d11;border-radius:10px;padding:.9rem;margin:.4rem 0 0;color:#e7dfd2}
+.enviar{width:100%;margin-top:.4rem;font-size:1.02rem}
+
+/* ---------- opiniones ---------- */
+.opiniones{background:var(--marmol)}
+.op-grilla{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.nota-grande{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.6rem}
+.nota-grande .disco{width:120px;height:120px;border-radius:50%;background:var(--oro-cepillado);display:grid;place-items:center;font-family:var(--f-titulo);font-weight:700;font-size:2.9rem;color:#151217;box-shadow:var(--sombra)}
+.nota-grande p{margin:0;color:var(--gris)}
+.nota-grande strong{display:block;font-size:1.2rem;color:var(--tinta)}
+.barras{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.45rem}
+.barras li{display:grid;grid-template-columns:1.6rem 1fr 2.6rem;align-items:center;gap:.6rem;font-size:.88rem;color:var(--gris)}
+.barras .b{height:8px;border-radius:99px;background:#e6dfd4;overflow:hidden}
+.barras .b span{display:block;height:100%;width:0;background:var(--oro-cepillado);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.temas{display:flex;flex-wrap:wrap;gap:.5rem}
+.temas span{border:1px solid rgba(29,27,31,.2);border-radius:999px;padding:.35rem .85rem;font-size:.86rem}
+.citas{display:grid;gap:1.3rem}
+.cita{margin:0;background:#fff;border-radius:var(--radio);padding:2.6rem 1.9rem 1.5rem;position:relative;box-shadow:0 18px 40px -30px rgba(18,16,20,.6)}
+.cita::before{content:"\201C";position:absolute;top:.2rem;left:1.1rem;font-family:var(--f-titulo);font-size:4.6rem;line-height:1;color:var(--oro)}
+.cita p{font-family:var(--f-titulo);font-style:italic;font-size:1.16rem;line-height:1.55;color:#2e2a31;margin:.6rem 0 1rem}
+.cita footer{font-size:.86rem;color:var(--gris)}
+.cita footer b{color:var(--tinta)}
+.cita:nth-child(2){margin-left:2.5rem}
+
+/* ---------- galería ---------- */
+.galeria{background:var(--laca)}
+.foto-btn{display:block;width:100%;height:100%;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#222;position:relative}
+.foto-btn img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.foto-btn:hover img{transform:scale(1.05)}
+.foto-btn::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(201,161,91,.35)}
+dialog.visor{border:0;padding:0;background:transparent;max-width:min(1200px,94vw);max-height:92vh}
+dialog.visor::backdrop{background:rgba(10,8,12,.9)}
+.visor img{max-height:80vh;width:auto;margin:auto;border-radius:8px}
+.visor p{color:#efe6d7;text-align:center;margin:.8rem 0 0;font-size:.95rem}
+.visor .cerrar{position:absolute;top:.6rem;right:.6rem;width:48px;height:48px;border-radius:50%;border:0;background:var(--oro-claro);color:var(--laca);font-size:1.5rem;cursor:pointer}
+
+/* ---------- contacto ---------- */
+.contacto{background:var(--hueso)}
+.cont-grilla{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:stretch}
+.datos{list-style:none;padding:0;margin:1.8rem 0 2rem;display:grid;gap:1.1rem}
+.datos li{display:grid;grid-template-columns:2.6rem 1fr;gap:.9rem;align-items:center}
+.datos .ico{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--laca);color:var(--oro);display:grid;place-items:center}
+.datos .ico svg{width:18px;height:18px}
+.datos small{display:block;font-family:var(--f-grabado);letter-spacing:.14em;font-size:.68rem;color:var(--oro-texto)}
+.datos a{text-decoration:none;font-weight:500}
+.datos a:hover{text-decoration:underline}
+.mapa{border-radius:var(--radio);overflow:hidden;min-height:380px;box-shadow:var(--sombra);outline:1px solid rgba(201,161,91,.5);outline-offset:6px}
+.mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+.fachada-chica{display:flex;gap:1rem;align-items:center;margin-top:.5rem}
+.fachada-chica img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--oro)}
+
+/* ---------- pie ---------- */
+.pie-sitio{background:var(--laca);color:#bdb3a6;padding:3rem 0 6rem;font-size:.92rem}
+.pie-sitio .envoltura{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem}
+.pie-sitio a{color:#e7dfd2}
+.pie-sitio .redes{display:flex;gap:1rem}
+
+/* ---------- botón flotante ---------- */
+.flotante{position:fixed;right:1.1rem;bottom:1.1rem;z-index:50;display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.flotante .disco{width:64px;height:64px;border-radius:50%;background:var(--oro-cepillado);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6),0 0 0 4px var(--laca);color:var(--laca);transition:transform .3s}
+.flotante .disco svg{width:28px;height:28px}
+.flotante .etiqueta{background:var(--laca);color:var(--oro-claro);font-family:var(--f-grabado);font-size:.72rem;letter-spacing:.14em;padding:.55rem .9rem;border-radius:999px;border:1px solid rgba(201,161,91,.45);opacity:0;transform:translateX(10px);transition:.3s}
+.flotante:hover .disco,.flotante:focus-visible .disco{transform:rotate(-12deg) scale(1.05)}
+.flotante:hover .etiqueta,.flotante:focus-visible .etiqueta{opacity:1;transform:none}
+
+
+/* ---------- efectos de scroll (v2) ---------- */
+.arana{position:fixed;left:14px;top:86px;z-index:45;width:46px;color:var(--oro);filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));pointer-events:none}
+.arana svg{width:100%;height:auto;display:block}
+.arana .llamas ellipse{fill:#ffd88a;opacity:.12;transition:opacity .4s ease,filter .4s ease}
+.arana .llamas ellipse.on{opacity:1;filter:drop-shadow(0 0 4px #ffcf6b)}
+.cinta .disco{transform:rotateY(90deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.cinta.visto .disco{transform:none}
+.cinta li:nth-child(2) .disco{transition-delay:.12s}.cinta li:nth-child(3) .disco{transition-delay:.24s}
+.cinta li:nth-child(4) .disco{transition-delay:.36s}.cinta li:nth-child(5) .disco{transition-delay:.48s}
+.sin-js .cinta .disco{transform:none}
+.tarjetita{perspective:700px;background:none;padding:0}
+.giro{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--g,0deg));transition:transform .25s linear}
+.giro .dentro,.giro .dorso{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px}
+.giro .dentro{border:5px solid #3a3123;background:#151217}
+.tarjetita[aria-pressed="true"] .giro .dentro{border-color:#c9a15b}
+.giro .dorso{transform:rotateY(180deg);background:var(--oro-cepillado);display:grid;place-items:center;color:#151217}
+.giro .dorso svg{width:44%;height:44%}
+.tarjetita[aria-pressed="true"]{background:none}
+.panel figure{overflow:hidden}
+.panel img{transform:translateX(calc(var(--o,0) * -46px)) scale(1.16)}
+.disco-sec canvas{opacity:calc(.15 + var(--p,.6) * .75)}
+.equipo li::before{background:#4a4550;box-shadow:none;transition:background .4s,box-shadow .4s}
+.equipo li.on::before{background:var(--led-verde);box-shadow:0 0 10px var(--led-verde),0 0 20px var(--led-violeta)}
+.sin-js .equipo li::before{background:var(--led-verde)}
+.carta{--d:clamp(0,calc((var(--p,1) - .12) * 3),1)}
+.carta::before{clip-path:inset(0 calc((1 - var(--d)) * 100%) calc((1 - var(--d)) * 100%) 0)}
+.carta figure{overflow:hidden}
+.carta figure img{transform:translateY(calc((var(--p,.5) - .5) * -70px)) scale(1.14)}
+.plano .mesa{transform-box:fill-box;transform-origin:center}
+.plano.entra .mesa{animation:mesa-entra .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mesa-entra{from{opacity:0;transform:scale(.3)}to{transform:none}}
+.cita{clip-path:inset(0 0 100% 0 round var(--radio));transition:clip-path 1s cubic-bezier(.2,.7,.2,1),opacity .8s,transform .8s}
+.cita.visto{clip-path:inset(0 0 0 0 round var(--radio))}
+.sin-js .cita{clip-path:none}
+.cita:nth-child(2){transition-delay:.15s}.cita:nth-child(3){transition-delay:.3s}
+.columnas{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;align-items:start}
+.col{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.col li{height:clamp(180px,24vw,300px)}
+.col li:nth-child(2n){height:clamp(220px,30vw,380px)}
+.col-1{transform:translateY(calc((var(--p,.5) - .5) * -120px))}
+.col-2{transform:translateY(calc((var(--p,.5) - .5) * 90px))}
+.col-3{transform:translateY(calc((var(--p,.5) - .5) * -60px))}
+.galeria{overflow:hidden}
+.marquesina{width:min(460px,100%);height:auto;display:block;margin:0 0 .6rem}
+.marquesina text{font-family:var(--f-grabado);font-weight:700;fill:#d9cfc0;transition:fill .35s ease}
+.marquesina .mq-grande{font-size:68px;letter-spacing:10px}
+.marquesina .mq-chica{font-size:17px;letter-spacing:4px;font-weight:600}
+.marquesina tspan.on{fill:#7a5820}
+.marquesina .mq-grande tspan.on{fill:#1d1b1f;text-shadow:0 0 10px rgba(201,161,91,.9)}
+.titulo-sec{transition:letter-spacing 1.1s cubic-bezier(.2,.7,.2,1)}
+.aparece .titulo-sec{letter-spacing:.08em}
+.aparece.visto .titulo-sec,.sin-js .titulo-sec{letter-spacing:normal}
+@media (max-width:900px){
+  .arana{display:none}
+  .columnas{grid-template-columns:1fr 1fr}
+  .col-3{grid-column:span 2;grid-template-columns:1fr 1fr 1fr}
+  .col-3 li,.col-3 li:nth-child(2n){height:150px}
+  .dia-noche{height:220vh}
+  .dn-marco{aspect-ratio:3/4;max-height:66vh}
+  .invitacion{height:220vh}
+}
+@media (max-width:600px){
+  .inv-dentro .titulo-sec{font-size:1.7rem}
+  .inv-dentro .fina{font-size:.92rem;line-height:1.7;margin-top:1rem}
+  .fina i{margin:0 .45em .12em}
+  .tapa-cara svg{width:40px;height:40px}
+  .dn-textos{height:5.4rem}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .selector-festejo{grid-template-columns:repeat(4,1fr)}
+  .cinta ul{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .portada-grilla{grid-template-columns:1fr;gap:2.4rem;padding-top:3rem}
+  .escena{order:-1}
+  .tarjeta-mesa{width:min(250px,64vw)}
+  .festejo-panel,.disco-grilla,.carta,.plan-grilla,.op-grilla,.cont-grilla{grid-template-columns:1fr}
+  .festejo-panel figure{min-height:260px}
+  .panel{grid-template-columns:1fr;flex-basis:82vw}
+  .panel img{aspect-ratio:4/3}
+  .plano-caja{position:static}
+  .cita:nth-child(2){margin-left:0}
+}
+@media (max-width:600px){
+  body{font-size:1rem}
+  .cinta ul{grid-template-columns:1fr 1fr}
+  .cinta li:last-child{grid-column:span 2}
+  .equipo{grid-template-columns:1fr}
+  .carta ul{columns:1}
+  .dos{grid-template-columns:1fr}
+  .flotante .etiqueta{display:none}
+}
+
+/* ---------- movimiento reducido: solo fundidos ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .aparece{transform:none;transition:opacity .6s ease}
+  .tarjeta-mesa{animation:fundido .8s ease both;transition:none}
+  .tarjeta-mesa .barrido,.destellos{display:none}
+  .portada h1 em{animation:none}
+  .btn:hover,.tarjetita:hover,.tarjetita[aria-pressed="true"]{transform:none}
+  .foto-btn:hover img{transform:none}
+  .festejo-panel img{transition:opacity .4s ease}
+  .flor-linea path.linea{stroke-dashoffset:0;transition:none}
+  .escena{animation:fundido .8s ease both}
+  .tarjeta-mesa{transform:none!important;opacity:1!important}
+  .dia-noche,.invitacion{height:auto}
+  .dia-noche-pin,.invitacion-pin{position:relative;top:auto;height:auto;min-height:0;padding:clamp(4rem,8vw,6rem) 0}
+  .dia-noche-pin{--a:0;--w:.5}
+  .dn-r1,.dn-r2{opacity:1}
+  .dn-r1{transform:translateX(-120%)}.dn-r2{transform:translateX(20%)}
+  .dn-corte{opacity:1}
+  .dn-pista{display:none}
+  .invitacion-pin{--abre:1}
+  .tarjeta-inv{transform:none}
+  .tapa{display:none}
+  .js .fina span{opacity:1}
+  .cinta .disco{transform:none;transition:none}
+  .giro{transform:none;transition:none}
+  .panel img,.carta figure img,.col-1,.col-2,.col-3{transform:none}
+  .carta{--d:1}
+  .cita{clip-path:none;transition:opacity .6s ease}
+  .aparece .titulo-sec{letter-spacing:normal}
+}
+@keyframes fundido{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body class="sin-js">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="flor" viewBox="0 0 64 64"><path fill="currentColor" d="M32 4C26 14 24 24 32 36c8-12 6-22 0-32zM30 35C24 22 10 20 8 30c-2 8 6 12 10 6-4-2-4-8 2-8 5 0 8 4 10 8zm4 0c6-13 20-15 22-5 2 8-6 12-10 6 4-2 4-8-2-8-5 0-8 4-10 8zM20 36h24v5H20zm8 5c-2 9-6 13-10 17h8c3-4 5-9 6-14 1 5 3 10 6 14h8c-4-4-8-8-10-17z"/></symbol>
+    <symbol id="hoja" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 60C4 30 20 8 58 4"/><path d="M10 60C12 36 26 16 58 12"/><path d="M4 44c10-2 14-10 10-16-3-4-9-1-7 4"/><path d="M22 6c2 10 10 14 16 10 4-3 1-9-4-7"/><circle cx="10" cy="10" r="3"/></g></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3z"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.6 2.1-.8 1.4L11 13V6h2z"/></symbol>
+  </defs>
+</svg>
+
+<p class="aviso-demo"><strong>Demo de muestra, no es el sitio oficial.</strong> Propuesta de diseño para Ozara Fiestas &amp; Eventos, con la información de su web y de Google.</p>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#inicio" aria-label="Ozara Fiestas y Eventos, ir al inicio">
+      <svg aria-hidden="true"><use href="#flor"/></svg>
+      <span><b>OZARA</b><small>FIESTAS &amp; EVENTOS</small></span>
+    </a>
+    <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">MENÚ</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#festejos">Eventos</a></li>
+        <li><a href="#recorrido">El salón</a></li>
+        <li><a href="#super-disco">Super Disco</a></li>
+        <li><a href="#catering">Catering</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a class="btn btn-oro" href="#armar">Pedí tu presupuesto</a>
+    </nav>
+  </div>
+</header>
+
+
+<div class="arana" aria-hidden="true">
+  <svg viewBox="0 0 80 90"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M40 0v18"/><path d="M8 40c6 14 58 14 64 0"/><path d="M14 40c8-16 44-16 52 0"/><path d="M40 18v40"/><path d="M28 58c4 6 20 6 24 0"/><circle cx="40" cy="66" r="3"/><path d="M40 70v8"/><circle cx="40" cy="82" r="2.4"/></g><g fill="currentColor"><rect x="6" y="30" width="5" height="10" rx="1"/><rect x="20" y="26" width="5" height="10" rx="1"/><rect x="37.5" y="24" width="5" height="10" rx="1"/><rect x="55" y="26" width="5" height="10" rx="1"/><rect x="69" y="30" width="5" height="10" rx="1"/></g><g class="llamas"><ellipse cx="8.5" cy="26" rx="2.6" ry="4.2"/><ellipse cx="22.5" cy="22" rx="2.6" ry="4.2"/><ellipse cx="40" cy="20" rx="2.6" ry="4.2"/><ellipse cx="57.5" cy="22" rx="2.6" ry="4.2"/><ellipse cx="71.5" cy="26" rx="2.6" ry="4.2"/></g></svg>
+</div>
+
+<main id="contenido">
+
+<!-- ============ PORTADA ============ -->
+<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+  <svg class="vetas" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="currentColor" stroke-width=".6" opacity=".35">
+      <path d="M-20 120C180 160 260 80 420 140S700 260 860 200 1100 120 1240 180"/>
+      <path d="M-20 420C120 380 240 460 380 420S640 300 760 360 980 480 1240 420"/>
+      <path d="M300 -10C340 120 280 220 360 330S520 520 470 720" opacity=".6"/>
+      <path d="M900 -10C860 140 940 260 880 380S760 560 820 720" opacity=".5"/>
+      <path d="M-20 600C200 560 300 640 520 600S900 520 1240 580" opacity=".7"/>
+    </g>
+  </svg>
+  <div class="envoltura portada-grilla">
+    <div>
+      <p class="rotulo">Venezuela 4136 · CABA</p>
+      <h1 id="titulo-portada">Salón de 400&nbsp;m² para tu <em>evento</em></h1>
+      <p class="entrada">Dos plantas de uso exclusivo para un evento por vez, hasta 100 personas, Super Disco y catering propio. Hace más de 13 años que Ozara organiza encuentros para celebrar momentos únicos.</p>
+      <div class="acciones">
+        <a class="btn btn-oro" href="#armar">Pedí tu presupuesto</a>
+        <a class="btn btn-wa" href="https://wa.me/5491165886351?text=Hola%20Ozara%2C%20quiero%20consultar%20por%20el%20sal%C3%B3n%20para%20un%20evento." data-wa="Hola Ozara, quiero consultar por el salón para un evento."><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+      </div>
+      <a class="sello-google" href="https://www.google.com/maps/place/Ozara+Fiestas+y+Eventos/@-34.6179507,-58.4233103,17z" rel="noopener" target="_blank">
+        <span class="disco-mini">4,5</span>
+        <span><span class="estrellas" aria-hidden="true">★★★★½</span><br>4,5 en Google con 747 opiniones</span>
+      </a>
+    </div>
+    <div class="escena">
+      <div class="tarjeta-mesa" id="tarjeta-mesa">
+        <div class="lamina">
+          <svg class="esquina ai" aria-hidden="true"><use href="#hoja"/></svg>
+          <svg class="esquina ad" aria-hidden="true"><use href="#hoja"/></svg>
+          <svg class="esquina bi" aria-hidden="true"><use href="#hoja"/></svg>
+          <svg class="esquina bd" aria-hidden="true"><use href="#hoja"/></svg>
+          <div class="disco-numero"><div><b>100</b><span>PERSONAS</span></div></div>
+          <div class="nombre">OZARA</div>
+          <div class="pie">UN EVENTO POR VEZ</div>
+          <span class="brillo" aria-hidden="true"></span>
+          <span class="barrido" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ DE DÍA A NOCHE (escena fija) ============ -->
+<section class="dia-noche" id="dia-noche" data-p="pin" aria-labelledby="titulo-dia-noche">
+  <div class="dia-noche-pin">
+    <div class="dn-textos">
+      <p class="rotulo dn-r1">De día</p>
+      <p class="rotulo dn-r2">De noche</p>
+      <h2 class="dn-titulo" id="titulo-dia-noche">El mismo salón, <em>dos fiestas</em></h2>
+    </div>
+    <figure class="dn-marco">
+      <img class="dn-dia" src="img/salon-de-gala.webp" srcset="img/salon-de-gala-sm.webp 640w, img/salon-de-gala.webp 1390w" sizes="100vw" width="1390" height="534" fetchpriority="high" alt="El salón de Ozara armado de día: mesas redondas con manteles blancos, sillas Tiffany blancas, arañas de cristal y piso de mármol">
+      <img class="dn-noche" src="img/salon-de-noche-panoramica.webp" srcset="img/salon-de-noche-panoramica-sm.webp 640w, img/salon-de-noche-panoramica.webp 1390w" sizes="100vw" width="1390" height="535" alt="El mismo salón de noche: luces violetas, pared LED, letras iluminadas y mesas con mantel negro">
+      <span class="dn-corte" aria-hidden="true"></span>
+      <div class="destellos" aria-hidden="true">
+        <span style="left:31%;top:12%"></span><span style="left:35%;top:20%;animation-delay:1.1s"></span>
+        <span style="left:54%;top:14%;animation-delay:.5s"></span><span style="left:76%;top:16%;animation-delay:1.8s"></span>
+        <span style="left:80%;top:9%;animation-delay:2.6s"></span>
+      </div>
+    </figure>
+    <p class="dn-pista">Seguí bajando: se apagan las luces</p>
+  </div>
+</section>
+
+<!-- ============ CINTA ============ -->
+<section class="cinta aparece" aria-label="El salón en números">
+  <div class="envoltura">
+    <ul>
+      <li><span class="disco"><span data-cuenta="400">400</span><small>m²</small></span><p><strong>SUPERFICIE</strong>Para un solo evento</p></li>
+      <li><span class="disco"><span data-cuenta="2">2</span></span><p><strong>PLANTAS</strong>De uso exclusivo</p></li>
+      <li><span class="disco"><span data-cuenta="100">100</span></span><p><strong>PERSONAS</strong>Capacidad máxima</p></li>
+      <li><span class="disco">3·8</span><p><strong>HORAS</strong>De 3 a 8 horas de salón</p></li>
+      <li><span class="disco">+<span data-cuenta="13">13</span></span><p><strong>AÑOS</strong>Organizando encuentros</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ QUÉ FESTEJÁS ============ -->
+<section class="seccion festejos" id="festejos" aria-labelledby="titulo-festejos">
+  <div class="envoltura">
+    <div class="cabeza-sec aparece">
+      <div>
+        <p class="rotulo">Eventos</p>
+        <h2 class="titulo-sec" id="titulo-festejos">¿Qué <em>festejás?</em></h2>
+        <svg class="flor-linea" viewBox="0 0 260 22" aria-hidden="true" focusable="false"><path class="linea" d="M0 11H110M150 11H260" stroke="currentColor" fill="none"/><use href="#flor" x="118" y="0" width="24" height="22"/></svg>
+      </div>
+      <p class="bajada">Elegí tu mesa: cada tarjeta es un tipo de evento. Te mostramos qué tiene el salón para ese festejo y te llevamos directo al presupuesto.</p>
+    </div>
+    <ul class="selector-festejo" id="selector-festejo" data-p="pasa">
+      <li><button class="tarjetita" type="button" aria-pressed="true" data-f="0"><span class="giro"><span class="dentro"><span class="num">1</span><span class="txt">FIESTAS DE 15</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="1"><span class="giro"><span class="dentro"><span class="num">2</span><span class="txt">BODAS</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="2"><span class="giro"><span class="dentro"><span class="num">3</span><span class="txt">ADULTOS Y SOCIALES</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="3"><span class="giro"><span class="dentro"><span class="num">4</span><span class="txt">BAUTISMOS Y COMUNIONES</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="4"><span class="giro"><span class="dentro"><span class="num">5</span><span class="txt">INFANTILES</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="5"><span class="giro"><span class="dentro"><span class="num">6</span><span class="txt">MATINÉ</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="6"><span class="giro"><span class="dentro"><span class="num">7</span><span class="txt">EGRESADOS</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+      <li><button class="tarjetita" type="button" aria-pressed="false" data-f="7"><span class="giro"><span class="dentro"><span class="num">8</span><span class="txt">BABY SHOWER</span></span><span class="dorso" aria-hidden="true"><svg><use href="#flor"/></svg></span></span></button></li>
+    </ul>
+    <div class="festejo-panel aparece" aria-live="polite">
+      <figure><img id="festejo-foto" src="img/fiesta-de-15-sm.webp" srcset="img/fiesta-de-15-sm.webp 640w, img/fiesta-de-15.webp 1291w" sizes="(min-width:900px) 640px, 100vw" width="1291" height="860" loading="lazy" alt="Fiesta de 15 en la pista de Ozara"></figure>
+      <div class="info">
+        <p class="rotulo" id="festejo-rotulo">Mesa 1</p>
+        <h3 id="festejo-titulo">Fiestas de 15</h3>
+        <p id="festejo-texto">Super Disco con luces LED robóticas, láser y máquina de humo, cabina de DJ y pantalla gigante con proyector. Musicalización y animación completa toda la noche.</p>
+        <a class="btn btn-oro" id="festejo-cta" href="#armar" data-tipo="Fiesta de 15">Presupuesto para Fiestas de 15</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECORRIDO ============ -->
+<section class="recorrido" id="recorrido" aria-labelledby="titulo-recorrido">
+  <div class="recorrido-pin">
+    <div class="envoltura">
+      <div class="cabeza-sec">
+        <div>
+          <p class="rotulo">El salón</p>
+          <h2 class="titulo-sec" id="titulo-recorrido">De la puerta a la <em>pista</em></h2>
+        </div>
+        <p class="bajada">400 m² en dos plantas, de uso exclusivo para cada evento. Bajá y recorré Ozara como lo vive un invitado.</p>
+      </div>
+      <div class="riel" aria-hidden="true">
+        <ol><li></li><li></li><li></li><li></li></ol>
+        <svg class="marcador"><use href="#flor"/></svg>
+      </div>
+    </div>
+    <div class="pista-paneles" id="pista-paneles">
+      <article class="panel">
+        <figure><img src="img/fachada-sm.webp" srcset="img/fachada-sm.webp 640w, img/fachada.webp 743w" sizes="(min-width:900px) 440px, 82vw" width="743" height="738" loading="lazy" alt="Marquesina curva iluminada de la entrada con el nombre Ozara Fiestas y Eventos"></figure>
+        <div class="txt"><span class="paso">I</span><h3>La entrada</h3><p>Sobre Venezuela 4136. Te recibe el personal de recepción y empieza la noche.</p><ul><li>Personal de recepción</li><li>Seguridad con cámaras</li><li>Tarjetas de invitación digitales</li></ul></div>
+      </article>
+      <article class="panel">
+        <figure><img src="img/recepcion-living-sm.webp" srcset="img/recepcion-living-sm.webp 640w, img/recepcion-living.webp 739w" sizes="(min-width:900px) 440px, 82vw" width="739" height="743" loading="lazy" alt="Recepción con sillones capitoné, arañas de cristal, espejo dorado, pared verde y escalera a la otra planta"></figure>
+        <div class="txt"><span class="paso">II</span><h3>Recepción en planta baja</h3><p>Con armado de living y barra de tragos con y sin alcohol para el primer brindis.</p><ul><li>Living y barra de tragos</li><li>Ambiente climatizado con ventilación mecánica</li><li>Conexión WiFi</li></ul></div>
+      </article>
+      <article class="panel">
+        <figure><img src="img/mesa-2-sm.webp" srcset="img/mesa-2-sm.webp 640w, img/mesa-2.webp 738w" sizes="(min-width:900px) 440px, 82vw" width="738" height="740" loading="lazy" alt="Mesa redonda con mantel negro, diez sillas Tiffany blancas y tarjeta dorada con el número 2"></figure>
+        <div class="txt"><span class="paso">III</span><h3>El salón</h3><p>Sector de mesas redondas para 8 a 10 personas, con sillas Tiffany blancas y tarjeta de mesa numerada.</p><ul><li>Pantalla gigante con proyector y TV</li><li>Coordinación integral de la fiesta</li><li>Cocina con horno industrial</li></ul></div>
+      </article>
+      <article class="panel">
+        <figure><img src="img/salon-de-noche-sm.webp" srcset="img/salon-de-noche-sm.webp 640w, img/salon-de-noche.webp 1148w" sizes="(min-width:900px) 440px, 82vw" width="1148" height="860" loading="lazy" alt="El salón de noche con luces violetas, bolas de espejos, arañas y la pared LED al fondo de la pista"></figure>
+        <div class="txt"><span class="paso">IV</span><h3>La pista</h3><p>Cuando se apagan las luces, el mismo salón se vuelve Super Disco: pista amplia, pared LED y cabina de DJ.</p><ul><li>Musicalización y animación completa</li><li>Servicio de emergencia todo el evento</li><li>Mantenimiento de baños todo el evento</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPER DISCO ============ -->
+<section class="seccion oscuro disco-sec" id="super-disco" data-p="pasa" aria-labelledby="titulo-disco">
+  <canvas id="leds" aria-hidden="true"></canvas>
+  <div class="envoltura disco-grilla">
+    <div class="aparece">
+      <p class="rotulo">Super Disco</p>
+      <h2 class="titulo-sec" id="titulo-disco">Amplia pista con <em>Super Disco</em></h2>
+      <ul class="equipo">
+        <li>Luces LED robóticas de última generación</li>
+        <li>Láser y máquina de humo</li>
+        <li>Cabina de DJ de última generación</li>
+        <li>Pantalla gigante con proyector</li>
+      </ul>
+      <div class="pelotero">
+        <h3>Super Pelotero</h3>
+        <p>Para chicos de 3 a 10 años, con cama elástica inflable, tubos y pileta de pelotas.</p>
+      </div>
+      <button class="interruptor" type="button" id="interruptor" aria-pressed="false"><span class="led" aria-hidden="true"></span>Pausar las luces de fondo</button>
+    </div>
+    <div class="disco-fotos aparece">
+      <img class="grande" src="img/super-disco-sm.webp" srcset="img/super-disco-sm.webp 640w, img/super-disco.webp 1148w" sizes="(min-width:900px) 380px, 60vw" width="1148" height="860" loading="lazy" alt="Pista con pared LED, cabina de DJ con luces y letras gigantes iluminadas">
+      <img src="img/cabina-dj-sm.webp" srcset="img/cabina-dj-sm.webp 640w, img/cabina-dj.webp 1153w" sizes="(min-width:900px) 260px, 40vw" width="1153" height="860" loading="lazy" alt="Consola de DJ frente a la pared de luces LED">
+      <img src="img/matine-sm.webp" srcset="img/matine-sm.webp 640w, img/matine.webp 754w" sizes="(min-width:900px) 260px, 40vw" width="754" height="450" loading="lazy" alt="Matiné con barras luminosas y un animador con traje de luces LED">
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVITACIÓN QUE SE ABRE ============ -->
+<section class="invitacion" id="incluye" data-p="pin" aria-labelledby="titulo-incluye">
+  <div class="invitacion-pin">
+    <div class="tarjeta-inv">
+      <div class="inv-dentro">
+        <p class="rotulo">Comodidades y servicios</p>
+        <h2 class="titulo-sec" id="titulo-incluye">Lo que ya está <em>en el salón</em></h2>
+        <svg class="flor-linea" viewBox="0 0 260 22" aria-hidden="true" focusable="false"><path class="linea" d="M0 11H110M150 11H260" stroke="currentColor" fill="none"/><use href="#flor" x="118" y="0" width="24" height="22"/></svg>
+        <p class="fina"><span>Ambiente climatizado</span><i></i><span>ventilación mecánica</span><i></i><span>seguridad con cámaras</span><i></i><span>pantalla gigante con proyector</span><i></i><span>TV digital por cable</span><i></i><span>WiFi</span><i></i><span>tarjetas de invitación digitales</span><i></i><span>personal de recepción</span><i></i><span>mantenimiento de baños todo el evento</span><i></i><span>coordinación integral de la fiesta</span><i></i><span>servicio de emergencia todo el evento</span><i></i><span>musicalización y animación completa</span><i></i><span>living con barra de tragos</span><i></i><span>cocina con horno industrial, heladera comercial y freezer</span><i></i><span>mesas redondas para 8 a 10 personas</span><i></i><span>sillas Tiffany blancas</span><i></i><span>baños para hombres y mujeres</span><i></i><span>baño accesible</span><i></i><span>cambiador para bebés</span></p>
+      </div>
+      <div class="tapa tapa-izq" aria-hidden="true"><span class="tapa-cara"><svg><use href="#hoja"/></svg><b>OZARA</b></span></div>
+      <div class="tapa tapa-der" aria-hidden="true"><span class="tapa-cara"><svg><use href="#flor"/></svg><b>ESTÁS INVITADO</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATERING ============ -->
+<section class="seccion" id="catering" aria-labelledby="titulo-catering">
+  <div class="envoltura">
+    <div class="cabeza-sec aparece">
+      <div>
+        <p class="rotulo">Catering</p>
+        <h2 class="titulo-sec" id="titulo-catering">Catering, <em>nuestras opciones</em></h2>
+      </div>
+      <p class="bajada">Dos servicios de catering según la ocasión de tu evento, más mesa dulce opcional. Hay menú celíaco (sin TACC, costo a consultar) y menú vegetariano sin costo.</p>
+    </div>
+    <div class="carta-pestanas aparece" role="tablist" aria-label="Menús">
+      <button role="tab" type="button" id="tab-cazuelas" aria-controls="carta-cazuelas" aria-selected="true">MENÚ CAZUELAS</button>
+      <button role="tab" type="button" id="tab-pizza" aria-controls="carta-pizza" aria-selected="false" tabindex="-1">PIZZA PARTY</button>
+      <button role="tab" type="button" id="tab-dulce" aria-controls="carta-dulce" aria-selected="false" tabindex="-1">MESA DULCE</button>
+    </div>
+
+    <div class="carta aparece" data-p="pasa" role="tabpanel" id="carta-cazuelas" aria-labelledby="tab-cazuelas" tabindex="0">
+      <figure><img src="img/menu-cazuelas-sm.webp" srcset="img/menu-cazuelas-sm.webp 640w, img/menu-cazuelas.webp 780w" sizes="(min-width:900px) 500px, 100vw" width="780" height="639" loading="lazy" alt="Cazuelas con brochettes de pollo y de lomo con vegetales"></figure>
+      <div class="menu-txt">
+        <h3>Menú Cazuelas</h3>
+        <p class="sub">BANDEJEO, DOS CAZUELAS Y BEBIDAS</p>
+        <h4>BANDEJEO CALIENTE</h4>
+        <ul><li>Mini brochette de lomo</li><li>Pinchos de pollo y vegetales asados</li><li>Mini albóndigas con salsa de tomate</li><li>Croissants de jamón y queso</li><li>Mini hamburguesas con cebolla caramelizada y cheddar</li></ul>
+        <h4>BANDEJEO FRÍO</h4>
+        <ul><li>Bruschettas de jamón crudo y tomatitos en oliva</li><li>Bruschettas de berenjenas asadas</li></ul>
+        <h4>DOS VARIEDADES DE CAZUELAS</h4>
+        <ul><li>Pollo al verdeo</li><li>Lomo con daditos de papa crocantes</li><li>Ravioles (cuatro quesos, fileto o rosa)</li><li>Ñoquis (cuatro quesos, fileto o rosa)</li><li>Arroz con pollo</li></ul>
+        <h4>BEBIDAS</h4>
+        <ul><li>Gaseosas de primera línea, común o sin azúcar</li><li>Agua mineral y hielo</li></ul>
+        <p class="aclara">Con 6 horas de evento el menú suma un plato de entrada (tablitas de pizza casera, pata de pernil con figazzas o cazuelita de pastas). Con 8 horas, plato de entrada y postre Bombón Escocés.</p>
+      </div>
+    </div>
+
+    <div class="carta" data-p="pasa" role="tabpanel" id="carta-pizza" aria-labelledby="tab-pizza" tabindex="0" hidden>
+      <figure><img src="img/pizza-party-sm.webp" srcset="img/pizza-party-sm.webp 640w, img/pizza-party.webp 781w" sizes="(min-width:900px) 500px, 100vw" width="781" height="639" loading="lazy" alt="Porción de pizza con mozzarella derretida"></figure>
+      <div class="menu-txt">
+        <h3>Pizza Party</h3>
+        <p class="sub">CON MAESTRO PIZZERO, CAMAREROS, VAJILLA Y MANTELERÍA NEGRA</p>
+        <h4>TRADICIONAL · EVENTOS DE 3 A 4 HORAS</h4>
+        <ul><li>Bruschettas caprese y mediterráneas</li><li>Empanadas de carne y de jamón y queso</li><li>Muzzarella, napolitana, fugazzeta</li><li>Rúcula con jamón crudo, caprese</li><li>Huevo con tomate o jamón</li><li>Jamón y morrones, calabresa</li></ul>
+        <h4>PREMIUM · EVENTOS DE 5 A 6 HORAS</h4>
+        <ul><li>Entradas del tradicional + bruschettas de berenjenas</li><li>Mini brochettes de pollo</li><li>Croissants de jamón y queso</li><li>Las pizzas del tradicional + fainá</li><li>Roquefort, champignones, choclo, palmitos con salsa golf</li><li>Postre: bombón helado</li></ul>
+        <h4>BEBIDA LIBRE</h4>
+        <ul><li>Gaseosas de primera línea</li><li>Agua mineral y hielo</li></ul>
+        <p class="aclara">Mínimo 30 personas. Menores de 3 años no abonan el servicio; menores de 10 abonan el 50&nbsp;%.</p>
+      </div>
+    </div>
+
+    <div class="carta" data-p="pasa" role="tabpanel" id="carta-dulce" aria-labelledby="tab-dulce" tabindex="0" hidden>
+      <figure><img src="img/mesa-dulce-sm.webp" srcset="img/mesa-dulce-sm.webp 640w, img/mesa-dulce.webp 780w" sizes="(min-width:900px) 500px, 100vw" width="780" height="639" loading="lazy" alt="Brownies con dulce de leche y merengue, cheesecake con frutillas y tartaletas"></figure>
+      <div class="menu-txt">
+        <h3>Mesa dulce</h3>
+        <p class="sub">OPCIONAL PARA CUALQUIER MENÚ · MINI CUADRADOS, TARTALETAS Y SHOTS</p>
+        <ul><li>Lemon pie</li><li>Maracuyá pie con base de cacao</li><li>Tarta Malena</li><li>Cheesecake de frutos rojos, maracuyá u Oreo</li><li>Brownie con dulce de leche y merengue</li><li>Torta mousse de 3 chocolates</li><li>Tarta de manzana</li><li>Tiramisú</li><li>Pavlova con crema y frutas de estación</li><li>Chocotorta</li><li>Torta 3 leches</li><li>Tarta de coco y dulce de leche</li><li>Tarta frutal con pastelera</li><li>Masa sablé con dulce de leche y ganache</li><li>Mousse de chocolate semiamargo y naranja</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARMÁ TU SALÓN ============ -->
+<section class="seccion planificador" id="armar" aria-labelledby="titulo-armar">
+  <div class="envoltura">
+    <div class="cabeza-sec aparece">
+      <div>
+        <p class="rotulo">Pedí tu presupuesto</p>
+        <h2 class="titulo-sec" id="titulo-armar">Armá tu <em>salón</em></h2>
+      </div>
+      <p class="bajada">Contanos cuántos son y cuántas horas querés: el plano arma las mesas redondas de a 10, te dice qué incluye cada menú según las horas y te deja el mensaje listo para mandar por WhatsApp.</p>
+    </div>
+    <div class="plan-grilla">
+      <form class="plan-form" id="plan-form" novalidate>
+        <div class="dos">
+          <div class="campo"><label for="f-nombre">TU NOMBRE</label><input id="f-nombre" name="nombre" type="text" autocomplete="given-name" required></div>
+          <div class="campo"><label for="f-tipo">TIPO DE EVENTO</label>
+            <select id="f-tipo" name="tipo">
+              <option>Fiesta de 15</option><option>Boda</option><option>Evento social</option><option>Bautismo / Comunión</option><option>Fiesta infantil</option><option>Matiné</option><option>Egresados</option><option>Egresaditos</option><option>Baby shower</option><option>Otro</option>
+            </select></div>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="f-fecha">FECHA</label><input id="f-fecha" name="fecha" type="date" required></div>
+          <div class="campo"><label for="f-hora">HORA DE INICIO</label><input id="f-hora" name="hora" type="time" value="21:00"></div>
+        </div>
+        <div class="campo"><label for="f-invitados">INVITADOS EN TOTAL</label>
+          <div class="rango"><input id="f-invitados" name="invitados" type="range" min="10" max="100" step="1" value="60" aria-describedby="ayuda-invitados"><output id="o-invitados" for="f-invitados">60</output></div>
+          <span class="nota-chica" id="ayuda-invitados" style="color:#bdb3a6">El salón recibe hasta 100 personas.</span>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="f-chicos">MENORES DE 10 AÑOS</label><input id="f-chicos" name="chicos" type="number" min="0" max="60" value="0" inputmode="numeric"></div>
+          <div class="campo"><label for="f-bebes">MENORES DE 3 AÑOS</label><input id="f-bebes" name="bebes" type="number" min="0" max="60" value="0" inputmode="numeric"></div>
+        </div>
+        <fieldset class="campo"><legend>HORAS DE SALÓN</legend>
+          <div class="chips">
+            <label><input type="radio" name="horas" value="3"><span>3 h</span></label>
+            <label><input type="radio" name="horas" value="4"><span>4 h</span></label>
+            <label><input type="radio" name="horas" value="5" checked><span>5 h</span></label>
+            <label><input type="radio" name="horas" value="6"><span>6 h</span></label>
+            <label><input type="radio" name="horas" value="7"><span>7 h</span></label>
+            <label><input type="radio" name="horas" value="8"><span>8 h</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="campo"><legend>MENÚ</legend>
+          <div class="chips">
+            <label><input type="radio" name="menu" value="Menú Cazuelas" checked><span>Cazuelas</span></label>
+            <label><input type="radio" name="menu" value="Pizza Party"><span>Pizza Party</span></label>
+            <label><input type="radio" name="menu" value="Lo charlamos"><span>Lo charlamos</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="campo"><legend>EXTRAS Y AVISOS</legend>
+          <div class="casillas">
+            <label><input type="checkbox" name="dulce" id="f-dulce"> Mesa dulce</label>
+            <label><input type="checkbox" name="celiacos" id="f-celiacos"> Hay invitados celíacos</label>
+            <label><input type="checkbox" name="vegetarianos" id="f-vegetarianos"> Hay vegetarianos</label>
+          </div>
+        </fieldset>
+        <div class="campo"><label for="f-mensaje">ALGO MÁS (OPCIONAL)</label><textarea id="f-mensaje" name="mensaje" placeholder="Temática, horario que preferís para la entrevista, dudas…"></textarea></div>
+        <button class="btn btn-oro enviar" type="submit"><svg aria-hidden="true"><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+        <p class="nota-chica" style="color:#bdb3a6">Se abre WhatsApp con tu mensaje listo; lo mandás vos. Las visitas al salón son de lunes a sábados de 15 a 20 h, con entrevista previa.</p>
+      </form>
+
+      <div class="plano-caja" aria-live="polite">
+        <div class="plano">
+          <svg viewBox="0 0 600 360" role="img" aria-labelledby="plano-titulo" id="plano-svg">
+            <title id="plano-titulo">Plano orientativo del salón con las mesas que necesitás</title>
+            <defs><linearGradient id="oroGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6a2c"/><stop offset=".35" stop-color="#ecd29a"/><stop offset=".6" stop-color="#b48a44"/><stop offset="1" stop-color="#e2c27f"/></linearGradient></defs>
+            <rect x="4" y="4" width="592" height="352" rx="10" fill="#f8f4ee" stroke="#c9a15b" stroke-width="1.5"/>
+            <rect x="452" y="24" width="128" height="312" rx="8" fill="#1d1b1f"/>
+            <text class="rotulo-plano" x="516" y="172" text-anchor="middle" fill="#ecd29a" style="fill:#ecd29a">SUPER</text>
+            <text class="rotulo-plano" x="516" y="190" text-anchor="middle" style="fill:#ecd29a">DISCO</text>
+            <text class="rotulo-plano" x="18" y="20">PLANO ORIENTATIVO</text>
+            <g id="mesas"></g>
+          </svg>
+          <div class="leyenda"><span><i style="background:#1d1b1f"></i>Adulto</span><span><i style="background:#c9a15b"></i>Menor de 10</span><span><i style="background:#e4ddd2;border:1px solid #cfc5b6"></i>Lugar libre</span></div>
+        </div>
+        <div class="resumen">
+          <div class="fila"><span class="disco" id="r-mesas">6</span><h3 id="r-titulo">6 mesas para 60 invitados<small id="r-sub">Fiesta de 15 · 5 horas · Menú Cazuelas</small></h3></div>
+          <ul id="r-incluye"></ul>
+          <ul class="avisos" id="r-avisos"></ul>
+          <details class="mensaje-previo"><summary>Ver el mensaje que vas a mandar</summary><pre id="r-mensaje"></pre></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPINIONES ============ -->
+<section class="seccion opiniones" id="opiniones" aria-labelledby="titulo-opiniones">
+  <div class="envoltura op-grilla">
+    <div class="aparece" id="op-resumen">
+      <p class="rotulo">Opiniones</p>
+      <h2 class="titulo-sec" id="titulo-opiniones">Lo que dicen <em>después de la fiesta</em></h2>
+      <div class="nota-grande" style="margin-top:2rem"><span class="disco" data-cuenta-dec="4.5">4,5</span><p><strong><span data-cuenta="747">747</span> opiniones en Google</strong>Ficha "Ozara Fiestas y Eventos"</p></div>
+      <ul class="barras" aria-label="Cantidad de opiniones por estrellas">
+        <li><span>5★</span><span class="b"><span data-w="100"></span></span><span>500</span></li>
+        <li><span>4★</span><span class="b"><span data-w="35.4"></span></span><span>177</span></li>
+        <li><span>3★</span><span class="b"><span data-w="8.8"></span></span><span>44</span></li>
+        <li><span>2★</span><span class="b"><span data-w="1.4"></span></span><span>7</span></li>
+        <li><span>1★</span><span class="b"><span data-w="3.8"></span></span><span>19</span></li>
+      </ul>
+      <p class="nota-chica">Lo que más se repite en las opiniones:</p>
+      <div class="temas"><span>chicos · 25</span><span>animación · 23</span><span>mesas · 21</span><span>pelotero · 17</span></div>
+      <p style="margin-top:1.6rem"><a class="btn btn-linea" href="https://www.google.com/maps/place/Ozara+Fiestas+y+Eventos/@-34.6179507,-58.4233103,17z" rel="noopener" target="_blank">Ver todas en Google</a></p>
+    </div>
+    <div class="citas">
+      <blockquote class="cita aparece">
+        <p>Festejé los 15 años de mi hija. Todo salió increíble. La comida riquísima, en la fiesta había dos personas celíacas y la atención que tuvieron los mozos fue un 10. Buen sonido, iluminación y pantallas. El salón impecable.</p>
+        <footer><b>Eugenia</b> · Opinión de Google · fiesta de 15, noviembre de 2026</footer>
+      </blockquote>
+      <blockquote class="cita aparece">
+        <p>Festejamos nuestro casamiento, todo muy bien organizado, el servicio, la comida, muy atentos los chicos toda la noche. Hubo gente celíaca, muy contenta también con sus opciones. ¡Recomendamos!</p>
+        <footer><b>Pareja de novios</b> · Opinión de Google · casamiento</footer>
+      </blockquote>
+      <blockquote class="cita aparece">
+        <p>Festejamos los 15 de mi hija con servicio de pizza party, fue excelente todo. La atención de todo el personal súper atenta y cálida, la comida riquísima y abundante, y la organización perfecta de principio a fin.</p>
+        <footer><b>Cecilia</b> · Opinión de Google · fiesta de 15 con Pizza Party</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="seccion oscuro galeria" id="galeria" aria-labelledby="titulo-galeria">
+  <div class="envoltura">
+    <div class="cabeza-sec aparece">
+      <div>
+        <p class="rotulo">Galería</p>
+        <h2 class="titulo-sec" id="titulo-galeria">Mirá el salón <em>en fotos</em></h2>
+      </div>
+      <p class="bajada">Tocá una foto para verla grande.</p>
+    </div>
+    <div class="columnas" data-p="pasa">
+      <ul class="col col-1">
+        <li><button class="foto-btn" type="button" data-full="img/salon-de-noche-panoramica.webp" data-alt="Panorámica del salón de noche con pared LED, letras iluminadas y mesas con mantel negro"><img src="img/salon-de-noche-panoramica-sm.webp" srcset="img/salon-de-noche-panoramica-sm.webp 640w, img/salon-de-noche-panoramica.webp 1390w" sizes="(min-width:900px) 580px, 100vw" width="1390" height="535" loading="lazy" alt="Panorámica del salón de noche con pared LED, letras iluminadas y mesas con mantel negro"></button></li>
+        <li><button class="foto-btn" type="button" data-full="img/fiesta-de-15.webp" data-alt="Quinceañera bailando con sus amigas en la pista"><img src="img/fiesta-de-15-sm.webp" width="640" height="426" loading="lazy" alt="Quinceañera bailando con sus amigas en la pista"></button></li>
+        <li><button class="foto-btn" type="button" data-full="img/egresados.webp" data-alt="Carioca con anteojos y barras luminosas en la pista"><img src="img/egresados-sm.webp" srcset="img/egresados-sm.webp 640w, img/egresados.webp 1390w" sizes="(min-width:900px) 580px, 100vw" width="1390" height="532" loading="lazy" alt="Carioca con anteojos y barras luminosas en la pista"></button></li>
+      </ul>
+      <ul class="col col-2">
+        <li><button class="foto-btn" type="button" data-full="img/mesa-5.webp" data-alt="Tarjeta de mesa dorada y negra con el número 5 y el nombre Ozara"><img src="img/mesa-5-sm.webp" width="640" height="640" loading="lazy" alt="Tarjeta de mesa dorada y negra con el número 5 y el nombre Ozara"></button></li>
+        <li><button class="foto-btn" type="button" data-full="img/barra-bruschettas.webp" data-alt="Bruschettas y sándwiches servidos sobre la barra con espejos dorados"><img src="img/barra-bruschettas-sm.webp" width="640" height="645" loading="lazy" alt="Bruschettas y sándwiches servidos sobre la barra con espejos dorados"></button></li>
+        <li><button class="foto-btn" type="button" data-full="img/fiesta-adultos.webp" data-alt="Fiesta de adultos bailando bajo bolas de espejos y láser"><img src="img/fiesta-adultos-sm.webp" width="640" height="414" loading="lazy" alt="Fiesta de adultos bailando bajo bolas de espejos y láser"></button></li>
+      </ul>
+      <ul class="col col-3">
+        <li><button class="foto-btn" type="button" data-full="img/centro-de-mesa.webp" data-alt="Centro de mesa alto con flores blancas y pantallas con marco dorado al fondo"><img src="img/centro-de-mesa-sm.webp" width="640" height="637" loading="lazy" alt="Centro de mesa alto con flores blancas y pantallas con marco dorado al fondo"></button></li>
+        <li><button class="foto-btn" type="button" data-full="img/salon-armado.webp" data-alt="Mesas redondas blancas con luz azul y violeta y la cabina de DJ al fondo"><img src="img/salon-armado-sm.webp" width="640" height="640" loading="lazy" alt="Mesas redondas blancas con luz azul y violeta y la cabina de DJ al fondo"></button></li>
+        <li><button class="foto-btn" type="button" data-full="img/infantil-burbujas.webp" data-alt="Show de burbujas en una fiesta infantil frente a la pared LED"><img src="img/infantil-burbujas-sm.webp" width="640" height="382" loading="lazy" alt="Show de burbujas en una fiesta infantil frente a la pared LED"></button></li>
+      </ul>
+    </div>
+  </div>
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <button class="cerrar" type="button" id="visor-cerrar" aria-label="Cerrar foto">×</button>
+    <img id="visor-img" src="img/mesa-5.webp" width="738" height="738" alt="">
+    <p id="visor-txt"></p>
+  </dialog>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="envoltura cont-grilla">
+    <div class="aparece">
+      <svg class="marquesina" data-p="pasa" viewBox="0 0 600 200" role="img" aria-label="Marquesina de Ozara Fiestas y Eventos">
+        <defs><path id="arco1" d="M40 170 Q300 10 560 170"/><path id="arco2" d="M95 192 Q300 62 505 192"/></defs>
+        <path d="M30 172 Q300 2 570 172" fill="none" stroke="#c9a15b" stroke-width="1.2" opacity=".6"/>
+        <text class="mq-grande" text-anchor="middle"><textPath href="#arco1" startOffset="50%"><tspan>O</tspan><tspan>Z</tspan><tspan>A</tspan><tspan>R</tspan><tspan>A</tspan></textPath></text>
+        <text class="mq-chica" text-anchor="middle"><textPath href="#arco2" startOffset="50%"><tspan>F</tspan><tspan>I</tspan><tspan>E</tspan><tspan>S</tspan><tspan>T</tspan><tspan>A</tspan><tspan>S</tspan><tspan> </tspan><tspan>&amp;</tspan><tspan> </tspan><tspan>E</tspan><tspan>V</tspan><tspan>E</tspan><tspan>N</tspan><tspan>T</tspan><tspan>O</tspan><tspan>S</tspan></textPath></text>
+      </svg>
+      <p class="rotulo">Contacto</p>
+      <h2 class="titulo-sec" id="titulo-contacto">Vení a <em>conocerlo</em></h2>
+      <ul class="datos">
+        <li><span class="ico"><svg aria-hidden="true"><use href="#i-reloj"/></svg></span><span><small>VISITAS</small>Lunes a sábados de 15 a 20 h, con entrevista previa</span></li>
+        <li><span class="ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>DIRECCIÓN</small>Venezuela 4136, CABA</span></li>
+        <li><span class="ico"><svg aria-hidden="true"><use href="#i-wa"/></svg></span><span><small>WHATSAPP</small><a href="https://wa.me/5491165886351?text=Hola%20Ozara%2C%20quiero%20pedir%20una%20entrevista%20para%20conocer%20el%20sal%C3%B3n." data-wa="Hola Ozara, quiero pedir una entrevista para conocer el salón.">11 6588-6351</a></span></li>
+        <li><span class="ico"><svg aria-hidden="true"><use href="#i-tel"/></svg></span><span><small>TELÉFONO</small><a href="tel:01149586351">(011) 4958-6351</a></span></li>
+        <li><span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>EMAIL</small><a href="mailto:ozaraeventos@gmail.com">ozaraeventos@gmail.com</a></span></li>
+      </ul>
+      <div class="acciones">
+        <a class="btn btn-oro" href="#armar">Pedí tu presupuesto</a>
+        <a class="btn btn-linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Venezuela+4136,+CABA" rel="noopener" target="_blank">Cómo llegar</a>
+      </div>
+      <div class="fachada-chica" style="margin-top:2rem">
+        <img src="img/fachada-sm.webp" width="640" height="636" loading="lazy" alt="Marquesina de Ozara iluminada">
+        <p class="nota-chica" style="margin:0">Buscá la marquesina curva con el nombre Ozara.</p>
+      </div>
+    </div>
+    <div class="mapa aparece">
+      <iframe title="Mapa de Google con la ubicación de Ozara Fiestas y Eventos en Venezuela 4136" src="https://www.google.com/maps?q=Venezuela+4136,+C1211+CABA&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie-sitio">
+  <div class="envoltura">
+    <div>
+      <p class="marca" style="margin:0 0 .6rem"><svg aria-hidden="true"><use href="#flor"/></svg><span><b>OZARA</b><small>FIESTAS &amp; EVENTOS</small></span></p>
+      <p style="margin:0">Venezuela 4136, CABA · (011) 4958-6351</p>
+    </div>
+    <div class="redes">
+      <a href="https://www.instagram.com/ozaraeventos" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/ozarafiestas" rel="noopener" target="_blank">Facebook</a>
+      <a href="mailto:ozaraeventos@gmail.com?subject=Recursos%20Humanos">Trabajá con nosotros</a>
+    </div>
+    <p style="margin:0;width:100%">Ozara Fiestas &amp; Eventos © <span id="anio">2026</span>. Demo de muestra, no es el sitio oficial.</p>
+  </div>
+</footer>
+
+<a class="flotante" href="https://wa.me/5491165886351?text=Hola%20Ozara%2C%20quiero%20consultar%20por%20el%20sal%C3%B3n%20para%20un%20evento." data-wa="Hola Ozara, quiero consultar por el salón para un evento." aria-label="Escribile a Ozara por WhatsApp">
+  <span class="etiqueta" aria-hidden="true">ESCRIBINOS</span>
+  <span class="disco"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "5491165886351";
+  var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.body.classList.remove("sin-js");
+  document.documentElement.classList.add("js");
+  function waLink(txt){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(txt); }
+  document.querySelectorAll("[data-wa]").forEach(function(a){ a.href = waLink(a.getAttribute("data-wa")); });
+  var anio = document.getElementById("anio"); if (anio) anio.textContent = new Date().getFullYear();
+
+  /* menú celular */
+  var abrir = document.querySelector(".abrir-menu"), menu = document.getElementById("menu");
+  abrir.addEventListener("click", function(){
+    var ab = abrir.getAttribute("aria-expanded") === "true";
+    abrir.setAttribute("aria-expanded", String(!ab)); menu.classList.toggle("abierto", !ab);
+  });
+  menu.addEventListener("click", function(e){ if (e.target.closest("a")) { abrir.setAttribute("aria-expanded","false"); menu.classList.remove("abierto"); } });
+
+  /* aparecer al bajar */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("visto"); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll(".aparece").forEach(function(el){ io.observe(el); });
+  var barrasVistas = false;
+  var ioB = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting && !barrasVistas){ barrasVistas = true;
+      document.querySelectorAll(".barras [data-w]").forEach(function(s){ s.style.width = s.getAttribute("data-w") + "%"; });
+    }
+  }, {threshold:.3});
+  ioB.observe(document.getElementById("op-resumen"));
+
+  /* tarjeta de mesa: brillo que sigue al puntero */
+  var tm = document.getElementById("tarjeta-mesa");
+  if (!reducir && window.matchMedia("(hover: hover)").matches){
+    tm.addEventListener("pointermove", function(e){
+      var r = tm.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      tm.style.setProperty("--ry", ((x - .5) * 16).toFixed(2) + "deg");
+      tm.style.setProperty("--rx", ((.5 - y) * 14).toFixed(2) + "deg");
+      tm.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+      tm.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+    });
+    tm.addEventListener("pointerleave", function(){
+      tm.style.setProperty("--ry","0deg"); tm.style.setProperty("--rx","0deg");
+    });
+  }
+
+  /* ¿qué festejás? */
+  var festejos = [
+    {t:"Fiestas de 15", tipo:"Fiesta de 15", f:"fiesta-de-15", w:1291, h:860, a:"Quinceañera bailando con sus amigas en la pista", x:"Super Disco con luces LED robóticas, láser y máquina de humo, cabina de DJ y pantalla gigante con proyector. Musicalización y animación completa toda la noche."},
+    {t:"Bodas", tipo:"Boda", f:"salon-armado", w:741, h:741, a:"Mesas redondas con manteles blancos y sillas Tiffany", x:"Recepción en planta baja con living y barra de tragos, mesas redondas para 8 a 10 personas con sillas Tiffany blancas y coordinación integral de la fiesta."},
+    {t:"Adultos y sociales", tipo:"Evento social", f:"fiesta-adultos", w:1078, h:698, a:"Invitados bailando bajo bolas de espejos y láser", x:"Pista amplia, barra de tragos con y sin alcohol y el menú que mejor vaya con tu evento: Cazuelas o Pizza Party."},
+    {t:"Bautismos y comuniones", tipo:"Bautismo / Comunión", f:"mesa-dulce-bautismo", w:755, h:455, a:"Mesa dulce en tonos rosa con torta de dos pisos", x:"Menú Cazuelas, mesa dulce opcional y baños con cambiador para bebés. Un solo evento por vez, con el salón para ustedes."},
+    {t:"Infantiles", tipo:"Fiesta infantil", f:"infantil-burbujas", w:754, h:450, a:"Show de burbujas en una fiesta infantil", x:"Super Pelotero para chicos de 3 a 10 años, con cama elástica inflable, tubos y pileta de pelotas, más musicalización y animación completa."},
+    {t:"Matiné", tipo:"Matiné", f:"matine", w:754, h:450, a:"Matiné con barras luminosas y animador con traje de luces", x:"Super Disco con luces LED, láser y máquina de humo, y cabina de DJ de última generación para que la pista no pare."},
+    {t:"Egresados", tipo:"Egresados", f:"egresados", w:1390, h:532, a:"Carioca con anteojos y barras luminosas", x:"Pista amplia con Super Disco, pantalla gigante con proyector y animación completa. También hacemos egresaditos."},
+    {t:"Baby shower", tipo:"Baby shower", f:"centro-de-mesa", w:743, h:739, a:"Centro de mesa con flores blancas", x:"Ambiente climatizado, mesas redondas con sillas Tiffany blancas y mesa dulce opcional para cualquier menú."}
+  ];
+  var bF = document.querySelectorAll(".tarjetita");
+  var fImg = document.getElementById("festejo-foto"), fRot = document.getElementById("festejo-rotulo"),
+      fTit = document.getElementById("festejo-titulo"), fTxt = document.getElementById("festejo-texto"),
+      fCta = document.getElementById("festejo-cta");
+  bF.forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = +b.getAttribute("data-f"), d = festejos[i];
+      bF.forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+      fImg.style.opacity = 0;
+      setTimeout(function(){
+        fImg.srcset = "img/" + d.f + "-sm.webp 640w, img/" + d.f + ".webp " + d.w + "w";
+        fImg.src = "img/" + d.f + "-sm.webp"; fImg.width = d.w; fImg.height = d.h; fImg.alt = d.a;
+        fImg.style.opacity = 1;
+      }, reducir ? 0 : 220);
+      fRot.textContent = "Mesa " + (i + 1); fTit.textContent = d.t; fTxt.textContent = d.x;
+      fCta.textContent = "Presupuesto para " + d.t; fCta.setAttribute("data-tipo", d.tipo);
+    });
+  });
+  fCta.addEventListener("click", function(){
+    var sel = document.getElementById("f-tipo"); sel.value = fCta.getAttribute("data-tipo"); actualizar();
+  });
+
+  /* recorrido horizontal */
+  var rec = document.getElementById("recorrido"), pista = document.getElementById("pista-paneles"),
+      marcador = rec.querySelector(".riel");
+  var anchoMin = window.matchMedia("(min-width: 901px)");
+  function armarRecorrido(){
+    if (reducir || !anchoMin.matches){ rec.classList.add("libre"); rec.style.height = ""; pista.style.removeProperty("--tx"); return; }
+    rec.classList.remove("libre");
+    var extra = pista.scrollWidth - window.innerWidth + 80;
+    rec.style.height = (window.innerHeight + Math.max(extra, 0)) + "px";
+    moverRecorrido();
+  }
+  function moverRecorrido(){
+    if (rec.classList.contains("libre")) return;
+    var r = rec.getBoundingClientRect(), total = rec.offsetHeight - window.innerHeight;
+    var p = Math.min(Math.max(-r.top / Math.max(total,1), 0), 1);
+    var extra = pista.scrollWidth - window.innerWidth + 80;
+    pista.style.setProperty("--tx", (-p * Math.max(extra,0)).toFixed(1) + "px");
+    marcador.style.setProperty("--p", p.toFixed(3));
+    panelesO();
+  }
+  var paneles = Array.prototype.slice.call(pista.querySelectorAll(".panel"));
+  function panelesO(){
+    if (reducir) return;
+    var cxv = window.innerWidth / 2;
+    paneles.forEach(function(pn){
+      var r = pn.getBoundingClientRect(), o = (r.left + r.width / 2 - cxv) / window.innerWidth;
+      pn.style.setProperty("--o", Math.max(-1, Math.min(1, o)).toFixed(3));
+    });
+  }
+  pista.addEventListener("scroll", function(){ window.requestAnimationFrame(panelesO); }, {passive:true});
+  panelesO();
+  armarRecorrido();
+  window.addEventListener("resize", armarRecorrido);
+  window.addEventListener("scroll", function(){ window.requestAnimationFrame(moverRecorrido); }, {passive:true});
+
+  /* ===== motor de scroll (v2): --p por sección, sin librerías ===== */
+  function lim(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  var conP = Array.prototype.slice.call(document.querySelectorAll("[data-p]"));
+  var tarjetas = Array.prototype.slice.call(document.querySelectorAll(".tarjetita"));
+  var selector = document.getElementById("selector-festejo");
+  var leds = Array.prototype.slice.call(document.querySelectorAll(".equipo li"));
+  var finas = Array.prototype.slice.call(document.querySelectorAll(".fina span"));
+  var mqLetras = Array.prototype.slice.call(document.querySelectorAll(".marquesina tspan"));
+  var llamas = Array.prototype.slice.call(document.querySelectorAll(".arana .llamas ellipse"));
+  var discoSec = document.getElementById("super-disco"), invit = document.getElementById("incluye");
+  var marq = document.querySelector(".marquesina"), portada = document.getElementById("inicio");
+  function progreso(el){
+    var r = el.getBoundingClientRect(), vh = window.innerHeight;
+    if (el.getAttribute("data-p") === "pin"){ return lim(-r.top / Math.max(el.offsetHeight - vh, 1)); }
+    return lim((vh - r.top) / (vh + r.height));
+  }
+  function encender(lista, n){ lista.forEach(function(x, i){ x.classList.toggle("on", i < n); }); }
+  function cuadro(){
+    var vh = window.innerHeight;
+    conP.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      var p = progreso(el); el.style.setProperty("--p", p.toFixed(4)); el._p = p;
+    });
+    /* la tarjeta de mesa se acuesta sobre la mesa al bajar */
+    var hp = lim(window.scrollY / Math.max(portada.offsetHeight * .9, 1));
+    tm.style.setProperty("--s", hp.toFixed(3));
+    /* tarjetitas que se dan vuelta una por una */
+    var sp = selector._p || 0;
+    tarjetas.forEach(function(b, i){
+      var q = lim((sp - .1 - i * .035) / .22);
+      b.style.setProperty("--g", (180 * (1 - q)).toFixed(1) + "deg");
+    });
+    /* LEDs del Super Disco */
+    encender(leds, Math.floor(lim(((discoSec._p || 0) - .18) * 3.2) * leds.length + .001));
+    /* invitación: renglones que aparecen después de abrir */
+    encender(finas, Math.floor(lim(((invit._p || 0) - .36) * 2.2) * finas.length + .001));
+    /* marquesina que se enciende letra por letra */
+    encender(mqLetras, Math.floor(lim(((marq._p || 0) - .12) * 2.6) * mqLetras.length + .001));
+    /* araña: una vela por cada quinto de la página */
+    var dp = lim(window.scrollY / Math.max(document.documentElement.scrollHeight - vh, 1));
+    encender(llamas, Math.round(dp * llamas.length));
+  }
+  var pedido = false;
+  function pedir(){ if (!pedido){ pedido = true; window.requestAnimationFrame(function(){ pedido = false; cuadro(); }); } }
+  if (reducir){
+    encender(leds, leds.length); encender(finas, finas.length); encender(mqLetras, mqLetras.length); encender(llamas, llamas.length);
+  } else {
+    cuadro();
+    window.addEventListener("scroll", pedir, {passive:true});
+    window.addEventListener("resize", pedir);
+  }
+
+  /* contadores */
+  function contar(el){
+    var dec = el.hasAttribute("data-cuenta-dec"), fin = parseFloat(el.getAttribute(dec ? "data-cuenta-dec" : "data-cuenta"));
+    if (reducir){ return; }
+    var t0 = null, dur = 1400;
+    function paso(t){
+      if (!t0) t0 = t; var k = lim((t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = fin * e;
+      el.textContent = dec ? v.toFixed(1).replace(".", ",") : String(Math.round(v));
+      if (k < 1) window.requestAnimationFrame(paso);
+    }
+    window.requestAnimationFrame(paso);
+  }
+  var ioC = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ contar(e.target); ioC.unobserve(e.target); } });
+  }, {threshold:.6});
+  document.querySelectorAll("[data-cuenta],[data-cuenta-dec]").forEach(function(el){ ioC.observe(el); });
+
+  /* las mesas del plano se apoyan una por una */
+  var plano = document.querySelector(".plano");
+  var ioP = new IntersectionObserver(function(es){
+    if (es[0].isIntersecting){
+      plano.querySelectorAll(".mesa").forEach(function(m, i){ m.style.animationDelay = (i * .07) + "s"; });
+      plano.classList.add("entra"); ioP.disconnect();
+    }
+  }, {threshold:.35});
+  if (!reducir) ioP.observe(plano);
+
+  /* pared de LED */
+  var cv = document.getElementById("leds"), cx = cv.getContext("2d"), pausado = reducir, t0 = 0, visible = false;
+  var colores = ["#a64dff","#38e6a6","#ff4fd8","#4fb3ff","#ffd36b"];
+  function tamCanvas(){ var r = cv.getBoundingClientRect(); cv.width = Math.round(r.width); cv.height = Math.round(r.height); }
+  function pintar(t){
+    var paso = 26, w = cv.width, h = cv.height;
+    cx.clearRect(0,0,w,h);
+    for (var y = paso/2; y < h; y += paso){
+      for (var x = paso/2; x < w; x += paso){
+        var v = Math.sin(x * .012 + t * .0016) + Math.cos(y * .018 - t * .0011) + Math.sin((x + y) * .006 + t * .0007);
+        var a = Math.max(0, (v + 1.2) / 4.2);
+        var c = colores[Math.abs(Math.floor((x * .7 + y + t * .02) / 140)) % colores.length];
+        cx.globalAlpha = a; cx.fillStyle = c;
+        cx.beginPath(); cx.arc(x, y, 3.2, 0, 6.283); cx.fill();
+      }
+    }
+    cx.globalAlpha = 1;
+  }
+  function bucle(t){ if (!pausado && visible){ pintar(t); } t0 = t; window.requestAnimationFrame(bucle); }
+  tamCanvas(); pintar(0);
+  new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(cv);
+  window.addEventListener("resize", function(){ tamCanvas(); pintar(t0); });
+  window.requestAnimationFrame(bucle);
+  var inter = document.getElementById("interruptor");
+  inter.setAttribute("aria-pressed", String(pausado));
+  inter.addEventListener("click", function(){
+    pausado = !pausado; inter.setAttribute("aria-pressed", String(pausado));
+  });
+
+  /* pestañas del catering */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function elegirTab(tab){
+    tabs.forEach(function(t){
+      var on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls")); p.hidden = !on; if (on) p.classList.add("visto");
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener("click", function(){ elegirTab(t); });
+    t.addEventListener("keydown", function(e){
+      var j = null;
+      if (e.key === "ArrowRight") j = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") j = 0; if (e.key === "End") j = tabs.length - 1;
+      if (j !== null){ e.preventDefault(); tabs[j].focus(); elegirTab(tabs[j]); }
+    });
+  });
+
+  /* galería */
+  var visor = document.getElementById("visor"), vImg = document.getElementById("visor-img"), vTxt = document.getElementById("visor-txt");
+  document.querySelectorAll(".foto-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var im = b.querySelector("img");
+      vImg.src = b.getAttribute("data-full"); vImg.alt = b.getAttribute("data-alt");
+      vImg.width = im.width; vImg.height = im.height; vTxt.textContent = b.getAttribute("data-alt");
+      if (visor.showModal) visor.showModal();
+    });
+  });
+  document.getElementById("visor-cerrar").addEventListener("click", function(){ visor.close(); });
+  visor.addEventListener("click", function(e){ if (e.target === visor) visor.close(); });
+
+  /* ARMÁ TU SALÓN */
+  var form = document.getElementById("plan-form"), gM = document.getElementById("mesas");
+  var inv = document.getElementById("f-invitados"), oInv = document.getElementById("o-invitados");
+  var chicosIn = document.getElementById("f-chicos"), bebesIn = document.getElementById("f-bebes");
+  var NS = "http://www.w3.org/2000/svg";
+  var pos = [[70,80],[180,80],[290,80],[400,80],[70,190],[180,190],[290,190],[400,190],[125,295],[345,295]];
+  var sillasEl = [];
+  function el(n, at){ var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  pos.forEach(function(p, i){
+    var g = el("g", {"class":"mesa"}); var sl = [];
+    for (var s = 0; s < 10; s++){
+      var ang = (s / 10) * Math.PI * 2 - Math.PI/2;
+      var c = el("circle", {"class":"silla", cx:(p[0] + Math.cos(ang) * 44).toFixed(1), cy:(p[1] + Math.sin(ang) * 44).toFixed(1), r:7});
+      g.appendChild(c); sl.push(c);
+    }
+    g.appendChild(el("circle", {"class":"tabla", cx:p[0], cy:p[1], r:32}));
+    g.appendChild(el("circle", {"class":"num-disco", cx:p[0], cy:p[1], r:15}));
+    var tx = el("text", {x:p[0], y:p[1] + 1}); tx.textContent = String(i + 1); g.appendChild(tx);
+    gM.appendChild(g); sillasEl.push({g:g, s:sl});
+  });
+  var tipoSel = document.getElementById("f-tipo");
+  function val(n){ var x = form.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ""; }
+  function num(v){ v = parseInt(v, 10); return isNaN(v) || v < 0 ? 0 : v; }
+  function fechaLinda(v){
+    if (!v) return "";
+    var d = new Date(v + "T12:00:00");
+    return d.toLocaleDateString("es-AR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  function incluye(menu, h){
+    var l = [], av = [];
+    if (menu === "Menú Cazuelas"){
+      l.push("Bandejeo caliente y frío");
+      l.push("Dos variedades de cazuelas a elección");
+      l.push("Gaseosas de primera línea, agua mineral y hielo");
+      if (h >= 6) l.push("Plato de entrada (con 6 horas de evento)");
+      if (h >= 8) l.push("Postre Bombón Escocés (con 8 horas de evento)");
+      if (h === 7) av.push({t:"Su web detalla qué suma el menú con 6 y con 8 horas; para 7 horas, consultalo en la entrevista."});
+    } else if (menu === "Pizza Party"){
+      if (h <= 4){ l.push("Pizza Party Tradicional (eventos de 3 a 4 horas)"); l.push("Bruschettas, empanadas y 8 variedades de pizza"); }
+      else if (h <= 6){ l.push("Pizza Party Premium (eventos de 5 a 6 horas)"); l.push("Más entradas, fainá y pizzas especiales"); l.push("Postre: bombón helado"); }
+      else { av.push({t:"La Pizza Party está pensada para eventos de hasta 6 horas. Para " + h + " horas te conviene el Menú Cazuelas o consultarlo.", alerta:true}); }
+      if (h <= 6){ l.push("Bebida libre y servicio de maestro pizzero y camareros"); }
+    } else {
+      l.push("Te recomiendan el menú en la entrevista");
+    }
+    return {l:l, av:av};
+  }
+  function actualizar(){
+    var n = num(inv.value); oInv.value = n; oInv.textContent = n;
+    var ch = Math.min(num(chicosIn.value), n); chicosIn.max = n;
+    var be = Math.min(num(bebesIn.value), ch); bebesIn.max = ch;
+    var h = num(val("horas")), menu = val("menu"), tipo = tipoSel.value;
+    var mesas = Math.ceil(n / 10);
+    /* plano */
+    var adultos = n - ch, k = 0;
+    sillasEl.forEach(function(m, i){
+      m.g.classList.toggle("libre", i >= mesas);
+      m.s.forEach(function(s){
+        s.classList.remove("llena","chico");
+        if (i < mesas && k < n){ s.classList.add(k < adultos ? "llena" : "chico"); k++; }
+      });
+    });
+    /* resumen */
+    document.getElementById("r-mesas").textContent = mesas;
+    document.getElementById("r-titulo").firstChild.nodeValue = mesas + (mesas === 1 ? " mesa para " : " mesas para ") + n + " invitados";
+    document.getElementById("r-sub").textContent = tipo + " · " + h + " horas · " + (menu === "Lo charlamos" ? "menú a charlar" : menu);
+    var inc = incluye(menu, h);
+    var avisos = inc.av.slice();
+    if (form.querySelector("#f-dulce").checked) inc.l.push("Mesa dulce (opcional)");
+    if (menu === "Pizza Party" && n < 30) avisos.push({t:"La Pizza Party se contrata para un mínimo de 30 personas.", alerta:true});
+    if (menu === "Pizza Party" && ch > 0) avisos.push({t:"En Pizza Party, menores de 3 años no abonan y menores de 10 abonan el 50 %."});
+    if (ch - be > 0) avisos.push({t:"Para los chicos de 3 a 10 años está el Super Pelotero."});
+    if (form.querySelector("#f-celiacos").checked) avisos.push({t:"Hay menú celíaco (sin TACC), con costo a consultar."});
+    if (form.querySelector("#f-vegetarianos").checked) avisos.push({t:"El menú vegetariano no tiene costo extra."});
+    if (n === 100) avisos.push({t:"Llegaste a la capacidad máxima del salón: 100 personas."});
+    var ul = document.getElementById("r-incluye"); ul.textContent = "";
+    inc.l.forEach(function(x){ var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    var ua = document.getElementById("r-avisos"); ua.textContent = "";
+    avisos.forEach(function(a){ var li = document.createElement("li"); li.textContent = a.t; if (a.alerta) li.className = "alerta"; ua.appendChild(li); });
+    var msg = mensaje(n, ch, be, h, menu, tipo, mesas);
+    document.getElementById("r-mensaje").textContent = msg;
+    return msg;
+  }
+  function mensaje(n, ch, be, h, menu, tipo, mesas){
+    var nom = document.getElementById("f-nombre").value.trim();
+    var f = fechaLinda(document.getElementById("f-fecha").value);
+    var hi = document.getElementById("f-hora").value;
+    var extra = [];
+    if (form.querySelector("#f-dulce").checked) extra.push("mesa dulce");
+    if (form.querySelector("#f-celiacos").checked) extra.push("hay invitados celíacos");
+    if (form.querySelector("#f-vegetarianos").checked) extra.push("hay vegetarianos");
+    var m = "Hola Ozara" + (nom ? ", soy " + nom : "") + ". Quiero pedir presupuesto para un evento:\n";
+    m += "• Tipo: " + tipo + "\n";
+    m += "• Fecha: " + (f || "a definir") + (hi ? ", desde las " + hi + " h" : "") + "\n";
+    m += "• Invitados: " + n + (ch ? " (" + ch + " menores de 10" + (be ? ", de esos " + be + " menores de 3" : "") + ")" : "") + " · " + mesas + " mesas\n";
+    m += "• Horas de salón: " + h + "\n";
+    m += "• Menú: " + menu + "\n";
+    if (extra.length) m += "• Extras y avisos: " + extra.join(", ") + "\n";
+    var txt = document.getElementById("f-mensaje").value.trim();
+    if (txt) m += "• Comentario: " + txt + "\n";
+    m += "¿Me pasan presupuesto y un horario para la entrevista? Gracias.";
+    return m;
+  }
+  form.addEventListener("input", actualizar);
+  form.addEventListener("change", actualizar);
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    window.location.href = waLink(actualizar());
+  });
+  actualizar();
+})();
+</script>
+</body>
+</html>
