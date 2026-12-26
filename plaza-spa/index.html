@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaza Spa · Spa urbano en Villa Devoto (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Plaza Spa: spa urbano de salud, placer y belleza en Villa Devoto, frente a Plaza Arenales. Días de spa para regalar, masajes, faciales, corporales y Bella Forma. Demo de muestra.">
+<meta property="og:title" content="Plaza Spa · Spa urbano en Villa Devoto">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luca-webs.github.io/demos/plaza-spa/img/fachada.webp">
+<meta property="og:url" content="https://luca-webs.github.io/demos/plaza-spa/">
+<meta property="og:description" content="Días de spa para regalar, masajes y faciales en la esquina más soleada de Villa Devoto.">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Gilda+Display&amp;family=Spectral:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/fachada.webp" fetchpriority="high">
+<style>
+:root{
+  --cal:#FBF8F2; --papel:#F2ECE0; --linea:#E3DACA;
+  --tinta:#1E2B29; --tinta-2:#4A5754;
+  --aqua:#3FB4C9; --aqua-osc:#17798C; --aqua-claro:#CBEBF1;
+  --verde:#1F7A45; --verde-osc:#123F2B;
+  --sol:#E98A23; --sol-claro:#F6C661; --sol-suave:#FBE6BD;
+  --vitral:#2B5B8C;
+  --sky1:#bfe6f0; --sky2:#f7e3b0;
+  --sun-x:50%; --sun-y:30%;
+  --dia:0;
+  --r:18px;
+  --f-tit:"Gilda Display", Georgia, serif;
+  --f-it:"Spectral", Georgia, serif;
+  --f-txt:"Be Vietnam Pro", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color:var(--tinta);font:400 1rem/1.65 var(--f-txt);-webkit-font-smoothing:antialiased;background:#EEF6F6}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:#FBEBD2;opacity:var(--dia);pointer-events:none}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-tit);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.01em}
+.it{font-family:var(--f-it);font-style:italic;font-weight:400}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.kicker{font:600 .74rem/1.3 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:var(--aqua-osc);margin:0 0 .9rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.75rem 1.35rem;border-radius:999px;font:600 .95rem/1 var(--f-txt);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .25s,background-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sol{background:var(--sol);color:#2a1606;box-shadow:0 10px 24px -12px rgb(233 138 35/.9)}
+.btn-sol:hover{background:#f19a37}
+.btn-linea{border-color:var(--tinta);color:var(--tinta);background:transparent}
+.btn-linea:hover{background:var(--tinta);color:var(--cal)}
+:focus-visible{outline:3px solid var(--aqua-osc);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.demo{background:var(--tinta);color:#f3efe6;text-align:center;font-size:.8rem;padding:.45rem 1rem;letter-spacing:.02em;margin:0}
+.demo strong{color:var(--sol-claro);font-weight:600}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgb(251 248 242/.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--linea)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:72px}
+.logo{display:flex;text-decoration:none}
+.logo svg{width:150px;height:auto}
+.nav{display:flex;gap:1.5rem;font-size:.9rem}
+.nav a{text-decoration:none;color:var(--tinta-2);position:relative;padding:.3rem 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--sol);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+.top .btn{min-height:42px;padding:.55rem 1.1rem;font-size:.88rem}
+@media (max-width:900px){.nav{display:none}}
+
+/* reloj del día (avance) */
+.reloj{position:fixed;right:16px;top:96px;z-index:30;width:112px;padding:.5rem .6rem .45rem;border-radius:14px;background:rgb(255 255 255/.82);backdrop-filter:blur(6px);box-shadow:0 0 0 1px var(--linea);text-align:center;pointer-events:none;opacity:0;transition:opacity .4s}
+.reloj.ver{opacity:1}
+.reloj svg{width:100%;height:auto;display:block}
+.reloj b{display:block;font:400 1.05rem/1.1 var(--f-tit)}
+.reloj small{font-size:.62rem;color:var(--tinta-2);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:700px){.reloj{display:none}}
+
+/* portada: la puerta */
+.portal{position:relative;isolation:isolate;--a:1}
+.portal-in{position:relative;overflow:hidden;padding:clamp(2rem,5vw,4.5rem) 0 3.5rem;
+  background:radial-gradient(60rem 36rem at var(--sun-x) var(--sun-y), color-mix(in srgb,var(--sky2) 70%,transparent), transparent 62%)}
+.portal .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,4vw,4rem);align-items:center}
+.portal h1{font-size:clamp(2.5rem,5.4vw,4.6rem)}
+.portal h1 .it{color:var(--aqua-osc);display:block;font-size:.82em;margin-top:.2rem}
+.portal .lead{font-size:1.1rem;color:var(--tinta-2);max-width:34rem;margin:1.3rem 0 1.8rem}
+.portal .acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.sello{display:inline-flex;align-items:center;gap:.8rem;margin-top:1.8rem;padding:.6rem 1rem .6rem .7rem;border-radius:999px;background:#fff;border:1px solid var(--linea);text-decoration:none;font-size:.88rem}
+.sello b{font:400 1.6rem/1 var(--f-tit)}
+.sello .est{color:var(--sol);letter-spacing:.1em}
+.ahora{margin-top:1rem;font-size:.85rem;color:var(--tinta-2);display:flex;align-items:center;gap:.5rem;min-height:1.5rem}
+.ahora .pt{width:9px;height:9px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgb(31 122 69/.15)}
+.ahora .pt.off{background:#b9752f;box-shadow:0 0 0 4px rgb(185 117 47/.15)}
+.arco{position:relative;justify-self:center;width:min(430px,100%);margin:0}
+.arco-marco{position:relative;border-radius:999px 999px 14px 14px;background:#fff;padding:12px;box-shadow:0 40px 80px -40px rgb(30 43 41/.45),0 0 0 1px var(--linea)}
+.arco-vitral{display:block;width:100%;height:auto;border-radius:999px 999px 0 0;overflow:hidden}
+.arco-foto{position:relative;overflow:hidden;border-radius:0 0 8px 8px;aspect-ratio:4/3.1;perspective:900px;background:#dfe9ea}
+.arco-foto img{width:100%;height:100%;object-fit:cover;object-position:60% 40%;transform:scale(calc(1.18 - var(--a) * .18))}
+.hoja{position:absolute;top:0;bottom:0;width:50%;display:grid;grid-template:repeat(3,1fr)/repeat(2,1fr);gap:6px;padding:8px 8px 22%;background:#fff;box-shadow:inset 0 0 0 2px #e7e0d2;z-index:2;backface-visibility:hidden}
+.hoja i{background:linear-gradient(160deg,rgb(203 235 241/.55),rgb(255 255 255/.25));box-shadow:inset 0 0 0 1px #ddd5c4;border-radius:2px}
+.hoja.izq{left:0;transform-origin:left center;transform:rotateY(calc(var(--a) * -108deg))}
+.hoja.der{right:0;transform-origin:right center;transform:rotateY(calc(var(--a) * 108deg))}
+.hoja::after{content:"";position:absolute;top:52%;width:6px;height:22px;border-radius:3px;background:#c9c0ae}
+.hoja.izq::after{right:10px}.hoja.der::after{left:10px}
+.arco figcaption{font-size:.78rem;color:var(--tinta-2);text-align:center;margin-top:.7rem}
+.rayos{position:absolute;left:50%;top:22%;width:150%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:-1;
+  background:repeating-conic-gradient(from 0deg,rgb(246 198 97/.22) 0 6deg,transparent 6deg 18deg);
+  mask-image:radial-gradient(circle,#000 0 18%,transparent 60%);-webkit-mask-image:radial-gradient(circle,#000 0 18%,transparent 60%);
+  rotate:calc(var(--a) * 40deg)}
+.v-sky{fill:url(#cielo)}
+.v-pane{fill:var(--vitral);opacity:.86}
+.v-med{fill:#9fd3e0;stroke:#fff;stroke-width:3}
+.v-med-in{fill:none;stroke:#2B5B8C;stroke-width:2;opacity:.55}
+.v-petal{fill:var(--sol)}
+.v-band0{fill:#d8f0f4}.v-band1{fill:#b4e1ea}
+.v-core{fill:var(--sol-claro)}
+.v-lead{stroke:#fff;stroke-width:4;fill:none;stroke-linecap:round}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:.8rem}
+.chips span{font-size:.75rem;padding:.3rem .65rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--linea);opacity:var(--a);transform:translateY(calc((1 - var(--a)) * 10px))}
+.bajar{display:none}
+@media (max-width:860px){.portal .wrap{grid-template-columns:1fr}.arco{order:-1;width:min(320px,82%)}}
+
+/* cinta */
+.cinta{border-block:1px solid var(--linea);background:#fff}
+.cinta ul{list-style:none;margin:0;padding:1rem 0;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.2rem;font-size:.9rem;color:var(--tinta-2)}
+.cinta li{display:flex;align-items:center;gap:.55rem}
+.cinta li::before{content:"";width:14px;height:7px;border-radius:14px 14px 0 0;background:var(--sol)}
+
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+.cab{max-width:46rem;margin-bottom:2.8rem}
+.cab h2{font-size:clamp(2.1rem,4.2vw,3.3rem)}
+.cab h2 .it{color:var(--aqua-osc)}
+.cab p{color:var(--tinta-2);font-size:1.05rem;margin:1rem 0 0}
+.nota{font-size:.8rem;color:var(--tinta-2)}
+.confirmar{display:inline-block;font:600 .68rem/1 var(--f-txt);letter-spacing:.08em;text-transform:uppercase;color:#8a5413;background:var(--sol-suave);padding:.3rem .5rem;border-radius:6px;vertical-align:middle}
+
+/* opiniones */
+.opiniones .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.sol-resenas{text-align:center}
+.sol-resenas svg{width:100%;max-width:420px;height:auto;overflow:visible}
+.r-core{fill:var(--sol-claro)}
+.r-ray{stroke:var(--sol);stroke-width:10;stroke-linecap:round}
+.r-lab{font:500 11px var(--f-txt);fill:var(--tinta-2);text-anchor:middle;dominant-baseline:middle}
+.nota-g{font:400 clamp(4.5rem,10vw,7rem)/.9 var(--f-tit);margin:-.5rem 0 0}
+.nota-g small{display:block;font:500 .85rem/1.4 var(--f-txt);color:var(--tinta-2);margin-top:.6rem}
+.citas{display:grid;gap:1rem}
+.cita{margin:0;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1.4rem 1.5rem;position:relative}
+.cita::before{content:"";position:absolute;left:1.5rem;top:-7px;width:28px;height:14px;border-radius:28px 28px 0 0;background:var(--sol-claro)}
+.cita blockquote{margin:0;font:400 1.22rem/1.45 var(--f-it);font-style:italic}
+.cita blockquote p{margin:0}
+.cita figcaption{margin-top:.7rem;font-size:.82rem;color:var(--tinta-2)}
+.temas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.temas span{font-size:.82rem;padding:.35rem .8rem;border-radius:999px;background:var(--aqua-claro);color:var(--aqua-osc)}
+@media (max-width:860px){.opiniones .grid{grid-template-columns:1fr}}
+
+/* un día de spa: reloj de sol */
+.diaspa{background:var(--verde-osc);color:#eef3ef;padding:0}
+.diaspa-in{padding:clamp(4rem,8vw,6rem) 0}
+.diaspa .cab h2 .it{color:var(--sol-claro)}
+.diaspa .cab p{color:#c9d6cf}
+.diaspa .kicker{color:var(--sol-claro)}
+.diaspa .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.cuadrante svg{width:100%;height:auto;display:block;overflow:visible}
+.c-cara{fill:#1b5339;stroke:#2f6b4d;stroke-width:2}
+.c-tick{stroke:#e6d9b8;stroke-width:2}
+.c-lab{font:500 12px var(--f-txt);fill:#d9e3dc;text-anchor:middle;dominant-baseline:middle;transition:fill .3s}
+.c-lab.act{fill:var(--sol-claro);font-weight:600}
+.c-sombra{fill:#0b2a1c;opacity:.75;transform-origin:0 0;transform-box:view-box;transform:rotate(var(--ang,270deg))}
+.c-gnomon{fill:#e6d9b8}
+.c-sol{fill:var(--sol-claro);transform-origin:0 0;transform-box:view-box;transform:rotate(var(--angs,270deg)) translateX(150px)}
+.pasos{list-style:none;margin:0;padding:0;display:grid;gap:1.2rem}
+.pasos li{border-left:3px solid var(--sol);padding:.2rem 0 .2rem 1.1rem}
+.pasos h3{font-size:1.7rem}
+.pasos p{margin:.3rem 0 0;color:#c9d6cf}
+
+/* el lugar: persianas */
+.lugar{background:rgb(242 236 224/.85);position:relative;overflow:hidden}
+.luces{position:absolute;inset:0;pointer-events:none}
+.luces span{position:absolute;top:8%;width:14vw;min-width:110px;height:70%;border-radius:999px 999px 10px 10px;background:linear-gradient(180deg,rgb(255 236 186/.75),rgb(255 236 186/0));filter:blur(6px);transform:skewX(-22deg) translateX(calc(var(--p,0) * 46vw))}
+.luces span:nth-child(1){left:-8%}.luces span:nth-child(2){left:12%;opacity:.7}.luces span:nth-child(3){left:32%;opacity:.5}
+.lugar .wrap{position:relative}
+.fachada{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.6rem,1.6vw,1.2rem);align-items:end}
+.ventana{all:unset;cursor:zoom-in;position:relative;display:block;border-radius:999px 999px 6px 6px;overflow:hidden;background:#fff;box-shadow:0 0 0 6px #fff,0 24px 40px -26px rgb(30 43 41/.5);aspect-ratio:3/5;perspective:600px}
+.ventana:nth-child(odd){aspect-ratio:3/5.6}
+.ventana img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.ventana:hover img{transform:scale(1.05)}
+.ventana:focus-visible{outline:3px solid var(--aqua-osc);outline-offset:8px}
+.persiana{position:absolute;inset:0;display:none;flex-direction:column;z-index:1;pointer-events:none;perspective:600px}
+.persiana i{flex:1;background:linear-gradient(180deg,#fff,#efe8da);border-bottom:1px solid #ddd3c2;transform:rotateX(calc(var(--q,1) * 84deg));opacity:calc(1 - var(--q,1) * .35)}
+.ventana .pie{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .8rem .8rem;background:linear-gradient(transparent,rgb(18 30 28/.72));color:#fff;font-size:.8rem;line-height:1.3;z-index:2}
+.lugar-txt{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem}
+.piso{list-style:none;margin:0;padding:0;border-top:1px solid var(--linea)}
+.piso li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:1rem 0;border-bottom:1px solid var(--linea)}
+.piso b{font-weight:600}
+.piso span.n{font:400 1.3rem/1 var(--f-tit);color:var(--sol)}
+@media (max-width:860px){.fachada{grid-template-columns:repeat(2,1fr)}.fachada .ventana:first-child{grid-column:1/-1;aspect-ratio:4/3;border-radius:200px 200px 6px 6px}.lugar-txt{grid-template-columns:1fr}}
+dialog#lb{border:0;padding:0;background:none;max-width:min(92vw,900px);max-height:92vh;overflow:visible}
+dialog#lb::backdrop{background:rgb(18 30 28/.82)}
+#lb img{max-width:min(92vw,900px);max-height:84vh;border-radius:12px;margin:auto}
+#lb p{color:#fff;text-align:center;font-size:.9rem;margin:.7rem 0 0}
+#lb-cerrar{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.5rem;cursor:pointer}
+#lb[open]{animation:lbIn .3s ease}
+@keyframes lbIn{from{opacity:0;transform:scale(.97)}}
+
+/* días de spa */
+.dias .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.abanico{position:relative;width:100%;max-width:520px;margin-inline:auto;padding-top:1rem}
+.abanico svg{width:100%;height:auto;display:block;overflow:visible}
+.s-sky{fill:url(#cielo2)}
+.s-dia{fill:var(--vitral);opacity:calc(.12 + .66 * var(--luz,1));cursor:pointer;transition:fill .35s}
+.s-dia:nth-of-type(odd){fill:#3b77a8}
+.s-dia.on{fill:var(--sol);opacity:1}
+.abanico .v-lead{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.abanico .v-core{transform-origin:0 0;transform-box:view-box;transform:translateY(calc((1 - var(--p,1)) * 60px))}
+.abanico .btns{position:absolute;left:0;right:0;top:1rem;aspect-ratio:400/205}
+.dia-btn{position:absolute;translate:-50% -50%;min-height:44px;padding:.4rem .75rem;border-radius:999px;border:1px solid rgb(255 255 255/.6);background:rgb(255 255 255/.92);color:var(--tinta);font:500 .85rem/1.1 var(--f-txt);cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s,box-shadow .3s}
+.dia-btn small{display:block;font-size:.68rem;color:var(--tinta-2);font-weight:400}
+.dia-btn[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:0 8px 20px -8px rgb(30 43 41/.6)}
+.dia-btn[aria-pressed="true"] small{color:#e8e1d2}
+.abanico .centro{position:absolute;left:50%;bottom:0;translate:-50% 0;text-align:center;font:400 1rem/1.1 var(--f-tit);color:#5a3709;pointer-events:none;width:110px;margin:0}
+.ficha{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:clamp(1.4rem,3vw,2.2rem);position:relative;overflow:hidden}
+.ficha::before{content:"";position:absolute;right:-60px;top:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--sol-suave),transparent 70%)}
+.ficha h3{font-size:2.3rem}
+.ficha .dur{font-size:.9rem;color:var(--aqua-osc);font-weight:600;margin:.3rem 0 1rem}
+.ficha ul.incluye{margin:0;padding:0;list-style:none;display:grid;gap:.45rem}
+.ficha ul.incluye li{padding-left:1.4rem;position:relative}
+.ficha ul.incluye li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:5px;border-radius:10px 10px 0 0;background:var(--sol)}
+.ficha .siempre{margin-top:1.2rem;padding-top:1.1rem;border-top:1px dashed var(--linea);font-size:.9rem;color:var(--tinta-2)}
+.ficha .acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem;align-items:center}
+.toggle{min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--aqua-osc);background:#fff;color:var(--aqua-osc);font:600 .85rem/1 var(--f-txt);cursor:pointer}
+.toggle[aria-pressed="true"]{background:var(--aqua-osc);color:#fff}
+.toggle[aria-pressed="true"]::before{content:"✓ "}
+.para2{font-size:.85rem;color:var(--tinta-2);margin:.8rem 0 0}
+.para2[hidden]{display:none}
+.ficha.cambia{animation:fichaIn .45s ease}
+@keyframes fichaIn{from{opacity:.3;transform:translateY(6px)}}
+.condiciones{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.condiciones div{background:rgb(255 255 255/.6);border-radius:14px;padding:1rem 1.1rem;font-size:.88rem;color:var(--tinta-2)}
+.condiciones b{display:block;color:var(--tinta);font:400 1.15rem/1.2 var(--f-tit);margin-bottom:.3rem}
+.fuente{font-size:.78rem;color:var(--tinta-2);margin-top:1.2rem}
+@media (max-width:960px){.dias .grid{grid-template-columns:1fr}.condiciones{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.dia-btn{font-size:.74rem;padding:.35rem .5rem}.dia-btn small{display:none}}
+
+/* tratamientos: salen como el sol */
+.trat{background:linear-gradient(180deg,transparent,#fff)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.col{background:#fff;border:1px solid var(--linea);border-radius:200px 200px var(--r) var(--r);padding:12px 12px 1.6rem;transition:box-shadow .4s}
+.col:hover{box-shadow:0 30px 50px -34px rgb(30 43 41/.5)}
+.col .foto{position:relative;border-radius:200px 200px 10px 10px;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(180deg,#fdf1d8,#f6c661)}
+.col .foto img{width:100%;height:100%;object-fit:cover;transform:translateY(calc((1 - var(--q,1)) * 62%))}
+.col .foto::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--sol);opacity:calc(1 - var(--q,1))}
+.col h3{font-size:2rem;padding:1.2rem .8rem .2rem}
+.col .sub{padding:0 .8rem;margin:0 0 .8rem;font-size:.88rem;color:var(--tinta-2)}
+.col ul{list-style:none;margin:0;padding:0 .8rem}
+.col li{border-top:1px solid var(--linea)}
+.col details summary{list-style:none;cursor:pointer;padding:.7rem 1.6rem .7rem 0;position:relative;font-weight:500;font-size:.95rem}
+.col details summary::-webkit-details-marker{display:none}
+.col details summary::after{content:"+";position:absolute;right:0;top:.55rem;color:var(--sol);font-size:1.2rem}
+.col details[open] summary::after{content:"–"}
+.col details p{margin:0 0 .8rem;font-size:.88rem;color:var(--tinta-2)}
+.col li.simple{padding:.7rem 0;font-weight:500;font-size:.95rem}
+@media (max-width:900px){.cols{grid-template-columns:1fr}.col .foto{aspect-ratio:16/10}}
+
+/* bella forma: el pasillo */
+.bf{background:var(--verde-osc);color:#eef3ef;padding:0;--p:0}
+.bf-in{padding:clamp(4rem,8vw,6.5rem) 0;overflow:hidden}
+.bf .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+.bf .kicker{color:var(--sol-claro)}
+.bf h2{font-size:clamp(2.4rem,5vw,4rem)}
+.bf h2 .it{color:#f3b2a0}
+.bf p{color:#c9d6cf}
+.bf .foto{border-radius:999px 999px 10px 10px;overflow:hidden;box-shadow:0 0 0 8px rgb(255 255 255/.08);aspect-ratio:3/5;max-width:340px;max-height:70svh;justify-self:center;width:100%}
+.bf .foto img{width:100%;height:100%;object-fit:cover;transform-origin:52% 20%;transform:scale(calc(1 + var(--p) * .55))}
+.niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+.nivel{border:1px solid rgb(255 255 255/.18);border-radius:16px;padding:1.2rem}
+.nivel h3{font-size:1.7rem}
+.nivel p{margin:.3rem 0 0;font-size:.85rem}
+.nivel .barra{height:6px;border-radius:6px;background:rgb(255 255 255/.12);margin-top:1rem;overflow:hidden}
+.nivel .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--sol),var(--sol-claro));border-radius:6px;transform-origin:left;transform:scaleX(calc(var(--w) * var(--n,1)))}
+.bf .confirmar{background:rgb(246 198 97/.18);color:var(--sol-claro)}
+@media (max-width:860px){.bf .grid{grid-template-columns:1fr}.niveles{grid-template-columns:1fr}.bf .foto{max-width:260px}}
+
+/* tu hora de sol */
+.hora .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.ventanal{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1.2rem;position:sticky;top:100px}
+.ventanal svg{width:100%;height:auto;display:block}
+.ventanal .trazo{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.lectura{margin-top:1rem}
+.lectura .big{font:400 1.7rem/1.2 var(--f-tit);margin:0}
+.lectura p{margin:.5rem 0 0;color:var(--tinta-2);font-size:.95rem}
+.estado{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:600;margin-top:.8rem;padding:.35rem .8rem;border-radius:999px;background:#e3f2e8;color:var(--verde)}
+.estado.cerrado{background:#fbe9d6;color:#94520f}
+form.reserva{display:grid;gap:1.1rem}
+.campo label,.lbl{display:block;font-weight:600;font-size:.88rem;margin-bottom:.4rem}
+.campo input,.campo select,.campo textarea{width:100%;min-height:48px;padding:.7rem .9rem;border-radius:12px;border:1.5px solid var(--linea);background:#fff;font:400 1rem var(--f-txt);color:var(--tinta)}
+.campo textarea{min-height:90px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{border-color:var(--aqua-osc);outline:none;box-shadow:0 0 0 4px rgb(23 121 140/.15)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+input[type=range]{-webkit-appearance:none;appearance:none;height:48px;padding:0;border:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#f6c661,#e98a23 50%,#b45a2a)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#f6c661,#e98a23 50%,#b45a2a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;background:var(--sol-claro);border:4px solid #fff;box-shadow:0 0 0 1px var(--sol),0 4px 12px rgb(233 138 35/.6)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--sol-claro);border:4px solid #fff;box-shadow:0 0 0 1px var(--sol)}
+.campo label[for="r-hora"]{display:inline-block;margin-right:.4rem}
+.hora-out{font:400 1.4rem/1 var(--f-tit);color:var(--sol)}
+.regalo-campos[hidden],.fecha-campos[hidden]{display:none}
+.aviso-reserva{font-size:.85rem;background:var(--sol-suave);color:#6d430d;border-radius:12px;padding:.7rem .9rem;margin:0}
+.aviso-reserva[hidden]{display:none}
+@media (max-width:900px){.hora .grid{grid-template-columns:1fr}.ventanal{position:static}.dos{grid-template-columns:1fr}}
+
+/* contacto */
+.pagos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.pago{border-top:3px solid var(--sol);padding-top:1rem}
+.pago b{font:400 1.3rem/1.2 var(--f-tit);display:block}
+.pago p{margin:.3rem 0 0;font-size:.9rem;color:var(--tinta-2)}
+.contacto .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem}
+.datos{list-style:none;margin:0;padding:0}
+.datos li{padding:.9rem 0;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;font-size:.95rem}
+.datos li > span:first-child{color:var(--tinta-2);font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;padding-top:.15rem}
+.horario{width:100%;border-collapse:collapse;font-size:.9rem}
+.horario td{padding:.15rem 0}
+.horario td:last-child{text-align:right}
+.horario tr.hoy td{font-weight:600;color:var(--aqua-osc)}
+.plaza{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:1rem;margin-bottom:1rem}
+.plaza svg{width:100%;height:auto;display:block}
+.pl-traza{fill:none;stroke:#4f8f5f;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.pl-verde{fill:#dcebd6;opacity:var(--p,1)}
+.pl-calle{fill:none;stroke:#e3dacA;stroke-width:14}
+.pl-txt{font:500 13px var(--f-txt);fill:var(--tinta-2);text-anchor:middle}
+.pl-pin{transform-origin:258px 128px;transform:scale(var(--pin,1))}
+.mapa{border-radius:var(--r);overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 1px var(--linea);aspect-ratio:4/2.6}
+.mapa iframe{width:100%;height:100%;border:0;display:block;filter:saturate(.75) sepia(.12)}
+@media (max-width:860px){.contacto .grid,.pagos{grid-template-columns:1fr}}
+
+/* atardecer final */
+.ocaso{position:relative;overflow:hidden;min-height:70svh;display:grid;place-items:center;text-align:center;padding:5rem 0 0;
+  background:linear-gradient(180deg,#f6d9a3 0%,#ef9f62 55%,#b9644a 100%);color:#2c1608;--p:.5}
+.ocaso .sol-grande{position:absolute;left:50%;bottom:22%;width:min(60vw,420px);aspect-ratio:1;border-radius:50%;translate:-50% calc(var(--p) * 60%);
+  background:radial-gradient(circle,#fff2c4 0 40%,#f6c661 60%,rgb(246 198 97/0) 71%)}
+.ocaso .horizonte{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#355f47,#123F2B)}
+.ocaso .txt{position:relative;z-index:2;padding:0 1.2rem 30svh}
+.ocaso h2{font-size:clamp(2.2rem,5vw,4rem)}
+.ocaso p{max-width:32rem;margin:1rem auto 1.6rem}
+
+footer{background:var(--verde-osc);color:#cfd5d2;padding:2rem 0 6rem;font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer a{color:#fff}
+.wa{position:fixed;right:18px;bottom:18px;z-index:50;display:flex;align-items:center;gap:.6rem;min-height:56px;padding:.5rem 1.2rem .5rem .6rem;border-radius:999px;background:#fff;color:var(--tinta);text-decoration:none;font:600 .92rem/1 var(--f-txt);box-shadow:0 16px 34px -14px rgb(30 43 41/.6),0 0 0 1px var(--linea);transition:transform .3s}
+.wa:hover{transform:translateY(-3px)}
+.wa.oculto{opacity:0;pointer-events:none;transform:translateY(12px)}
+@media (max-width:700px){.wa{right:12px;bottom:12px;min-height:0;padding:.35rem}.wa-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.wa .disco{width:42px;height:42px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+.wa svg{width:24px;height:24px;fill:#fff}
+
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.aparece.visto{opacity:1;transform:none}
+
+/* ======= solo con movimiento ======= */
+.mov .portal{height:230svh;--a:0}
+.mov .portal-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:96px 0 2rem}
+.mov .portal .txt-l{transform:translateY(calc(var(--a) * -28px))}
+.mov .bajar{display:block;position:absolute;left:50%;bottom:1.2rem;translate:-50% 0;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);opacity:calc(1 - var(--a) * 2)}
+.mov .cab h2 .it,.mov .bf h2 .it{background:linear-gradient(100deg,currentColor 0 42%,var(--sol-claro) 48%,#fff5d6 50%,var(--sol-claro) 52%,rgb(160 150 135/.55) 58% 100%);background-size:320% 100%;background-position:calc((1 - var(--p,1)) * 100%) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mov .diaspa{height:520svh}
+.mov .diaspa-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:80px 0 1rem}
+.mov .pasos{position:relative;min-height:15rem}
+.mov .pasos li{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s}
+.mov .pasos li.act{opacity:1;transform:none}
+.mov .pasos li.act h3{font-size:clamp(2rem,4vw,2.8rem)}
+.mov .persiana{display:flex}
+.mov .r-ray{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
+.mov .bf{height:250svh}
+.mov .bf-in{position:sticky;top:0;min-height:100svh;display:flex;align-items:center;padding:90px 0 2rem}
+.mov .nivel{opacity:calc(.25 + .75 * var(--n,1));transform:translateY(calc((1 - var(--n,1)) * 16px))}
+@media (max-width:860px){
+  .mov .portal-in{padding-top:84px;align-items:flex-start}
+  .mov .portal .arco{width:min(210px,58vw)}
+  .mov .portal h1{font-size:2.05rem}
+  .mov .portal .lead,.mov .portal .sello,.mov .portal .ahora,.mov .portal figcaption,.mov .portal .chips{display:none}
+  .mov .portal .wrap{gap:1.2rem}
+  .mov .pasos{min-height:11rem}
+  .mov .bf{height:auto}.mov .bf-in{position:relative;min-height:0;padding:4rem 0}
+  .mov .diaspa .grid{grid-template-columns:1fr;gap:1rem}
+  .mov .cuadrante{max-width:330px;margin:auto}
+  .mov .diaspa .cab{margin-bottom:1rem}.mov .diaspa .cab p{display:none}
+  .mov .bf .foto{max-height:34svh;aspect-ratio:3/4}
+  .mov .bf .niveles{grid-template-columns:repeat(3,1fr);margin:1rem 0}.mov .nivel{padding:.7rem}.mov .nivel h3{font-size:1.15rem}
+  .mov .bf-in .wrap > div > p{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .aparece{transform:none;transition:opacity .6s ease}
+  .ventana img,.btn,.wa{transition:none}
+  .ventana:hover img{transform:none}
+  .ficha.cambia{animation:fade .4s ease}
+  #lb[open]{animation:fade .3s ease}
+  @keyframes fade{from{opacity:0}}
+}
+</style>
+</head>
+<body>
+<p class="demo"><strong>Demo de muestra, no es el sitio oficial.</strong> Rediseño propuesto para Plaza Spa con datos de su web y de Google.</p>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Plaza Spa, inicio">
+      <svg viewBox="0 0 300 92" role="img" aria-label="Plaza Spa">
+        <rect x="2" y="12" width="40" height="34" rx="9" fill="#7fd0dd"/>
+        <rect x="20" y="20" width="40" height="34" rx="9" fill="#3FB4C9" opacity=".85"/>
+        <text x="66" y="54" font-family="Gilda Display, Georgia, serif" font-size="50" fill="#2a9fb5">PLAZA</text>
+        <text x="200" y="88" font-family="Spectral, Georgia, serif" font-style="italic" font-size="44" fill="#2a9fb5">Spa</text>
+      </svg>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#un-dia">Un día de spa</a>
+      <a href="#lugar">El lugar</a>
+      <a href="#dias">Días de spa</a>
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-sol" href="#tu-hora">Reservá</a>
+  </div>
+</header>
+
+<div class="reloj" id="reloj" aria-hidden="true">
+  <svg viewBox="0 0 100 54"><path d="M6 50A44 44 0 0 1 94 50" fill="none" stroke="#E3DACA" stroke-width="3" stroke-dasharray="2 5"/><line x1="2" y1="50" x2="98" y2="50" stroke="#E3DACA" stroke-width="2"/><circle id="reloj-sol" cx="6" cy="50" r="7" fill="#F6C661" stroke="#E98A23" stroke-width="2"/></svg>
+  <b id="reloj-h">9:00</b><small>un día en el spa</small>
+</div>
+
+<main>
+<section class="portal" id="inicio" data-sc="pin" aria-labelledby="h-hero">
+  <div class="portal-in">
+    <div class="wrap">
+      <div class="txt-l">
+        <p class="kicker">Spa urbano · Villa Devoto · frente a Plaza Arenales</p>
+        <h1 id="h-hero">Salud, placer y belleza <span class="it">en la esquina más soleada de Devoto</span></h1>
+        <p class="lead">Un primer piso con ventanales a la arboleda de la plaza, sala de relax y lectura, y días de spa con merienda incluida para regalar o regalarte.</p>
+        <div class="acciones">
+          <a class="btn btn-sol" href="#tu-hora">Reservá tu día de spa</a>
+          <a class="btn btn-linea" href="#dias">Regalá un voucher</a>
+        </div>
+        <a class="sello" href="#opiniones">
+          <b>4,5</b>
+          <span><span class="est" aria-hidden="true">★★★★★</span><br>en Google, con 393 opiniones</span>
+        </a>
+        <p class="ahora" aria-live="polite"><span class="pt" id="ahora-pt"></span><span id="ahora-txt">Abierto de lunes a sábado de 9 a 19</span></p>
+      </div>
+      <figure class="arco">
+        <div class="rayos" aria-hidden="true"></div>
+        <div class="arco-marco">
+          <svg class="arco-vitral" viewBox="-190 -190 380 190" aria-hidden="true">
+            <defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient></defs>
+<path class="v-sky" d="M-186 0A186 186 0 0 1 186 0Z"/>
+<path class="v-pane" d="M-36.0 0.0L-166.0 0.0A166 166 0 0 1 -134.3 -97.57L-29.12 -21.16A36 36 0 0 0 -36.0 0.0Z"/>
+<circle class="v-med" cx="-102.71" cy="-33.37" r="19"/><circle class="v-med-in" cx="-102.71" cy="-33.37" r="9"/>
+<path class="v-pane" d="M-29.12 -21.16L-134.3 -97.57A166 166 0 0 1 -51.3 -157.88L-11.12 -34.24A36 36 0 0 0 -29.12 -21.16Z"/>
+<circle class="v-med" cx="-63.48" cy="-87.37" r="19"/><circle class="v-med-in" cx="-63.48" cy="-87.37" r="9"/>
+<path class="v-pane" d="M-11.12 -34.24L-51.3 -157.88A166 166 0 0 1 51.3 -157.88L11.12 -34.24A36 36 0 0 0 -11.12 -34.24Z"/>
+<circle class="v-med" cx="-0.0" cy="-108.0" r="19"/><circle class="v-med-in" cx="-0.0" cy="-108.0" r="9"/>
+<path class="v-pane" d="M11.12 -34.24L51.3 -157.88A166 166 0 0 1 134.3 -97.57L29.12 -21.16A36 36 0 0 0 11.12 -34.24Z"/>
+<circle class="v-med" cx="63.48" cy="-87.37" r="19"/><circle class="v-med-in" cx="63.48" cy="-87.37" r="9"/>
+<path class="v-pane" d="M29.12 -21.16L134.3 -97.57A166 166 0 0 1 166.0 -0.0L36.0 -0.0A36 36 0 0 0 29.12 -21.16Z"/>
+<circle class="v-med" cx="102.71" cy="-33.37" r="19"/><circle class="v-med-in" cx="102.71" cy="-33.37" r="9"/>
+<path class="v-petal" d="M-32.36 -15.78L-106.79 -77.59L-25.01 -25.9Z"/>
+<path class="v-petal" d="M-16.9 -31.79L-40.79 -125.54L-5.01 -35.65Z"/>
+<path class="v-petal" d="M5.01 -35.65L40.79 -125.54L16.9 -31.79Z"/>
+<path class="v-petal" d="M25.01 -25.9L106.79 -77.59L32.36 -15.78Z"/>
+<path class="v-band v-band0" d="M-166.0 0.0L-186.0 0.0A186 186 0 0 1 -179.66 -48.14L-160.34 -42.96A166 166 0 0 0 -166.0 0.0Z"/>
+<path class="v-band v-band1" d="M-160.34 -42.96L-179.66 -48.14A186 186 0 0 1 -161.08 -93.0L-143.76 -83.0A166 166 0 0 0 -160.34 -42.96Z"/>
+<path class="v-band v-band0" d="M-143.76 -83.0L-161.08 -93.0A186 186 0 0 1 -131.52 -131.52L-117.38 -117.38A166 166 0 0 0 -143.76 -83.0Z"/>
+<path class="v-band v-band1" d="M-117.38 -117.38L-131.52 -131.52A186 186 0 0 1 -93.0 -161.08L-83.0 -143.76A166 166 0 0 0 -117.38 -117.38Z"/>
+<path class="v-band v-band0" d="M-83.0 -143.76L-93.0 -161.08A186 186 0 0 1 -48.14 -179.66L-42.96 -160.34A166 166 0 0 0 -83.0 -143.76Z"/>
+<path class="v-band v-band1" d="M-42.96 -160.34L-48.14 -179.66A186 186 0 0 1 -0.0 -186.0L-0.0 -166.0A166 166 0 0 0 -42.96 -160.34Z"/>
+<path class="v-band v-band0" d="M-0.0 -166.0L-0.0 -186.0A186 186 0 0 1 48.14 -179.66L42.96 -160.34A166 166 0 0 0 -0.0 -166.0Z"/>
+<path class="v-band v-band1" d="M42.96 -160.34L48.14 -179.66A186 186 0 0 1 93.0 -161.08L83.0 -143.76A166 166 0 0 0 42.96 -160.34Z"/>
+<path class="v-band v-band0" d="M83.0 -143.76L93.0 -161.08A186 186 0 0 1 131.52 -131.52L117.38 -117.38A166 166 0 0 0 83.0 -143.76Z"/>
+<path class="v-band v-band1" d="M117.38 -117.38L131.52 -131.52A186 186 0 0 1 161.08 -93.0L143.76 -83.0A166 166 0 0 0 117.38 -117.38Z"/>
+<path class="v-band v-band0" d="M143.76 -83.0L161.08 -93.0A186 186 0 0 1 179.66 -48.14L160.34 -42.96A166 166 0 0 0 143.76 -83.0Z"/>
+<path class="v-band v-band1" d="M160.34 -42.96L179.66 -48.14A186 186 0 0 1 186.0 -0.0L166.0 -0.0A166 166 0 0 0 160.34 -42.96Z"/>
+<path class="v-core" d="M-36 0A36 36 0 0 1 36 0Z"/>
+<path class="v-lead" pathLength="1" d="M-36.0 0.0L-186.0 0.0"/>
+<path class="v-lead" pathLength="1" d="M-29.12 -21.16L-150.48 -109.33"/>
+<path class="v-lead" pathLength="1" d="M-11.12 -34.24L-57.48 -176.9"/>
+<path class="v-lead" pathLength="1" d="M11.12 -34.24L57.48 -176.9"/>
+<path class="v-lead" pathLength="1" d="M29.12 -21.16L150.48 -109.33"/>
+<path class="v-lead" pathLength="1" d="M36.0 -0.0L186.0 -0.0"/>
+<path class="v-lead" pathLength="1" d="M-166 0A166 166 0 0 1 166 0M-186 0A186 186 0 0 1 186 0M-186 0H186"/>
+          </svg>
+          <div class="arco-foto">
+            <img src="img/fachada.webp" width="1015" height="571" fetchpriority="high" alt="Fachada blanca de Plaza Spa en la esquina de Bahía Blanca, con balcón, ventanas en arco y el cartel del spa">
+            <span class="hoja izq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hoja der" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+        <div class="chips" aria-hidden="true"><span>Primer piso</span><span>Ventanales a la plaza</span><span>Merienda incluida</span></div>
+        <figcaption>El vitral de sol de su puerta, redibujado, sobre la fachada de Bahía Blanca 3983.</figcaption>
+      </figure>
+    </div>
+    <p class="bajar" aria-hidden="true">Bajá para abrir la puerta</p>
+  </div>
+</section>
+
+<div class="cinta">
+  <ul class="wrap">
+    <li>Merienda incluida en los días de spa</li>
+    <li>Voucher digital por mail al instante</li>
+    <li>3 y 6 cuotas sin interés</li>
+    <li>Válido 120 días</li>
+  </ul>
+</div>
+
+<section class="opiniones" id="opiniones" aria-labelledby="h-op">
+  <div class="wrap grid">
+    <div class="sol-resenas" data-sc="in" id="sol-resenas">
+      <svg viewBox="-230 -230 460 240" role="img" aria-label="Opiniones en Google: 302 de 5 estrellas, 40 de 4, 19 de 3, 14 de 2 y 18 de 1">
+<path class="r-core" d="M-34 0A34 34 0 0 1 34 0Z"/>
+<path class="r-ray" pathLength="1" d="M-39.47 -14.36L-183.24 -66.69"/>
+<text class="r-lab" x="-198.28" y="-72.17">5★ · 302</text>
+<path class="r-ray" pathLength="1" d="M-24.09 -34.4L-52.63 -75.17"/>
+<text class="r-lab" x="-61.81" y="-88.27">4★ · 40</text>
+<path class="r-ray" pathLength="1" d="M-0.0 -42.0L-0.0 -83.49"/>
+<text class="r-lab" x="-0.0" y="-99.49">3★ · 19</text>
+<path class="r-ray" pathLength="1" d="M24.09 -34.4L46.76 -66.77"/>
+<text class="r-lab" x="55.93" y="-79.88">2★ · 14</text>
+<path class="r-ray" pathLength="1" d="M39.47 -14.36L78.08 -28.42"/>
+<text class="r-lab" x="93.12" y="-33.89">1★ · 18</text>
+      </svg>
+      <p class="nota-g"><span data-n="4.5" data-dec="1">4,5</span><small>promedio en Google, <span data-n="393">393</span> opiniones (consultado el 23/12/2026)</small></p>
+    </div>
+    <div>
+      <div class="cab" data-sc="in">
+        <p class="kicker">Lo que cuentan en Google</p>
+        <h2 id="h-op">Tres de cada cuatro <span class="it">le ponen cinco estrellas</span></h2>
+      </div>
+      <div class="citas">
+        <figure class="cita aparece">
+          <blockquote><p>“Desde el primer momento, se destaca por su ambiente cálido, relajante y armonioso (…) Un lugar ideal para regalarse un momento de cuidado personal y relajación.”</p></blockquote>
+          <figcaption>Rocio · opinión de Google, 5 estrellas</figcaption>
+        </figure>
+        <figure class="cita aparece">
+          <blockquote><p>“Fui a disfrutar de mi regalo hoy, el circuito fue ‘Bella’.”</p></blockquote>
+          <figcaption>Opinión de Google</figcaption>
+        </figure>
+        <figure class="cita aparece">
+          <blockquote><p>“Muy buena atención de la chicas, excelente servicio.”</p></blockquote>
+          <figcaption>Opinión de Google</figcaption>
+        </figure>
+      </div>
+      <p class="nota" style="margin:1.4rem 0 0">Temas que más se repiten:</p>
+      <div class="temas"><span>regalo · 41 opiniones</span><span>merienda · 19</span><span>voucher · 9</span></div>
+      <p class="nota" style="margin-top:1rem"><a href="https://www.google.com/maps/place/Plaza+Spa/@-34.5998183,-58.5103639,17z/data=!4m6!3m5!1s0x95bcb7cc9da0b893:0xcb2fce586f8815de!8m2!3d-34.5998183!4d-58.5103639!16s%2Fg%2F1td_jfmq" target="_blank" rel="noopener">Ver todas las opiniones en Google</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="diaspa" id="un-dia" data-sc="pin" aria-labelledby="h-dia">
+  <div class="diaspa-in">
+    <div class="wrap">
+      <div class="cab" data-sc="in">
+        <p class="kicker">Así es un día de spa</p>
+        <h2 id="h-dia">De la puerta <span class="it">a la merienda</span></h2>
+        <p>Bajá y seguí la sombra del reloj de sol: cada momento es parte de los días de spa que se regalan.</p>
+      </div>
+      <div class="grid">
+        <div class="cuadrante" id="cuadrante">
+          <svg viewBox="-170 -175 340 190" aria-hidden="true">
+            <path class="c-cara" d="M-160 0A160 160 0 0 1 160 0Z"/>
+            <g id="c-ticks"></g>
+            <circle class="c-sol" id="c-sol" cx="0" cy="0" r="12"/>
+            <path class="c-sombra" id="c-sombra" d="M0 -5L118 -1.5L118 1.5L0 5Z"/>
+            <path class="c-gnomon" d="M-10 0L0 -34L10 0Z"/>
+          </svg>
+        </div>
+        <ol class="pasos" id="pasos">
+          <li><h3>Llegás a la esquina</h3><p>Bahía Blanca 3983, frente a la arboleda de Plaza Arenales. El spa está en el primer piso.</p></li>
+          <li><h3>Te cambiás con calma</h3><p>Vestidores completos y una sala de espera amplia, con luz de los ventanales.</p></li>
+          <li><h3>Tus tratamientos</h3><p>En los gabinetes: masajes, faciales y corporales, según el día de spa que elijas.</p></li>
+          <li><h3>Sala de relax y lectura</h3><p>Con aromaterapia y música ambiental, para quedarte un rato más.</p></li>
+          <li><h3>Merienda en Bambi Restó</h3><p>Una infusión, un vasito de jugo y una de cinco opciones: medialunas, tostado, tostadas, yogur con granola o avocado toast.</p></li>
+          <li><h3>Te llevás un regalo</h3><p>Un saquito para el baño con sal rosa del Himalaya, lavanda, rosa mosqueta, pitanga y lemongrass.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lugar" id="lugar" data-sc="pass" aria-labelledby="h-lugar">
+  <div class="luces" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <div class="cab" data-sc="in">
+      <p class="kicker">El lugar</p>
+      <h2 id="h-lugar">Abrí las persianas <span class="it">del primer piso</span></h2>
+      <p>La esquina tiene vista al Jardín de Buenos Aires y a la arboleda de Plaza Arenales, y los ventanales dejan entrar luz natural todo el día. Tocá cada ventana para ver la foto grande.</p>
+    </div>
+    <div class="fachada" id="fachada">
+      <button class="ventana" type="button" data-full="img/fachada.webp" data-txt="La esquina de Bahía Blanca 3983, frente a Plaza Arenales.">
+        <img src="img/fachada-sm.webp" width="520" height="293" loading="lazy" alt="Fachada de Plaza Spa en la esquina, con balcón y ventanas en arco">
+        <span class="persiana" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="pie">La esquina</span>
+      </button>
+      <button class="ventana" type="button" data-full="img/puerta-vitral.webp" data-txt="Puertas blancas con vidrios repartidos y el vitral de sol en el medio punto.">
+        <img src="img/puerta-vitral-sm.webp" width="520" height="695" loading="lazy" alt="Puertas blancas abiertas bajo un vitral en medio punto con un sol naranja">
+        <span class="persiana" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="pie">El vitral de sol</span>
+      </button>
+      <button class="ventana" type="button" data-full="img/pared-logo.webp" data-txt="La sala de espera, con el logo en la pared y ladrillos de vidrio.">
+        <img src="img/pared-logo-sm.webp" width="520" height="695" loading="lazy" alt="Pared blanca con el logo de Plaza Spa, flores y sillones blancos">
+        <span class="persiana" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="pie">Sala de espera</span>
+      </button>
+      <button class="ventana" type="button" data-full="img/vitrinas.webp" data-txt="Vitrinas con productos sobre el piso de madera.">
+        <img src="img/vitrinas-sm.webp" width="520" height="695" loading="lazy" alt="Vitrinas iluminadas con productos y un florero, sobre piso de madera">
+        <span class="persiana" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="pie">Vitrinas</span>
+      </button>
+      <button class="ventana" type="button" data-full="img/pasillo-bella-forma.webp" data-txt="El pasillo de madera que lleva al sector Bella Forma.">
+        <img src="img/pasillo-bella-forma.webp" width="441" height="787" loading="lazy" alt="Pasillo con piso de madera que termina en la sala Bella Forma, con ventanal en arco">
+        <span class="persiana" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="pie">Hacia Bella Forma</span>
+      </button>
+    </div>
+    <div class="lugar-txt">
+      <div class="aparece">
+        <h3 style="font-size:1.8rem;margin-bottom:1rem">Qué hay arriba</h3>
+        <ol class="piso">
+          <li><span class="n">1</span><span><b>Sala de relax y lectura</b>, para despejar la cabeza después del circuito, con aromaterapia y música.</span></li>
+          <li><span class="n">2</span><span><b>Gabinetes</b> para masajes, estética y tratamientos faciales y corporales.</span></li>
+          <li><span class="n">3</span><span><b>Vestidores completos</b> y una sala de espera amplia.</span></li>
+          <li><span class="n">4</span><span><b>Sector Bella Forma</b>, el tratamiento de origen italiano para modelar la figura.</span></li>
+        </ol>
+      </div>
+      <div class="aparece">
+        <h3 style="font-size:1.8rem;margin-bottom:1rem">Antes de venir</h3>
+        <p style="margin:0 0 .8rem">Está en un primer piso. Google marca que la entrada no es accesible en silla de ruedas <span class="confirmar">A confirmar</span></p>
+        <p style="margin:0;color:var(--tinta-2)">Fotos: fachada subida por Plaza Spa a Google; interiores, de opiniones de clientes en Google Maps. Algunas son capturas de video.</p>
+      </div>
+    </div>
+  </div>
+  <dialog id="lb" aria-label="Foto ampliada">
+    <img id="lb-img" src="img/fachada.webp" width="1015" height="571" loading="lazy" alt="">
+    <p id="lb-txt"></p>
+    <button id="lb-cerrar" type="button" aria-label="Cerrar">×</button>
+  </dialog>
+</section>
+
+<section class="dias" id="dias" aria-labelledby="h-dias">
+  <div class="wrap">
+    <div class="cab" data-sc="in">
+      <p class="kicker">Días de spa para regalar</p>
+      <h2 id="h-dias">Seis días de spa, <span class="it">un vidrio para cada uno</span></h2>
+      <p>Van de dos horas y media a cinco. Todos traen sala de relax, merienda y un regalo para llevarte. Elegí uno en el vitral.</p>
+    </div>
+    <div class="grid">
+      <div class="abanico" id="abanico" data-sc="in">
+        <svg viewBox="-200 -200 400 205" aria-hidden="true">
+          <defs><linearGradient id="cielo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f1f5"/><stop offset="1" stop-color="#fbe6bd"/></linearGradient></defs>
+<path class="s-sky" d="M-196 0A196 196 0 0 1 196 0Z"/>
+<path class="s-dia" data-i="0" d="M-58.0 0.0L-190.0 0.0A190 190 0 0 1 -164.54 -95.0L-50.23 -29.0A58 58 0 0 0 -58.0 0.0Z"/>
+<path class="s-dia" data-i="1" d="M-50.23 -29.0L-164.54 -95.0A190 190 0 0 1 -95.0 -164.54L-29.0 -50.23A58 58 0 0 0 -50.23 -29.0Z"/>
+<path class="s-dia" data-i="2" d="M-29.0 -50.23L-95.0 -164.54A190 190 0 0 1 -0.0 -190.0L-0.0 -58.0A58 58 0 0 0 -29.0 -50.23Z"/>
+<path class="s-dia" data-i="3" d="M-0.0 -58.0L-0.0 -190.0A190 190 0 0 1 95.0 -164.54L29.0 -50.23A58 58 0 0 0 -0.0 -58.0Z"/>
+<path class="s-dia" data-i="4" d="M29.0 -50.23L95.0 -164.54A190 190 0 0 1 164.54 -95.0L50.23 -29.0A58 58 0 0 0 29.0 -50.23Z"/>
+<path class="s-dia" data-i="5" d="M50.23 -29.0L164.54 -95.0A190 190 0 0 1 190.0 -0.0L58.0 -0.0A58 58 0 0 0 50.23 -29.0Z"/>
+<path class="v-lead" pathLength="1" d="M-58.0 0.0L-196.0 0.0"/>
+<path class="v-lead" pathLength="1" d="M-50.23 -29.0L-169.74 -98.0"/>
+<path class="v-lead" pathLength="1" d="M-29.0 -50.23L-98.0 -169.74"/>
+<path class="v-lead" pathLength="1" d="M-0.0 -58.0L-0.0 -196.0"/>
+<path class="v-lead" pathLength="1" d="M29.0 -50.23L98.0 -169.74"/>
+<path class="v-lead" pathLength="1" d="M50.23 -29.0L169.74 -98.0"/>
+<path class="v-lead" pathLength="1" d="M58.0 -0.0L196.0 -0.0"/>
+<path class="v-lead" pathLength="1" d="M-190 0A190 190 0 0 1 190 0M-196 0A196 196 0 0 1 196 0M-196 0H196"/>
+<path class="v-core" d="M-58 0A58 58 0 0 1 58 0Z"/>
+        </svg>
+        <div class="btns" id="dia-btns" role="group" aria-label="Elegí un día de spa"></div>
+        <p class="centro">Plaza<br>Spa</p>
+      </div>
+      <article class="ficha" id="ficha" aria-live="polite">
+        <p class="kicker" id="f-kicker">Día de spa · 1 persona</p>
+        <h3 id="f-nombre">Verona</h3>
+        <p class="dur" id="f-dur">De 2 h 30 a 3 h aproximadamente</p>
+        <ul class="incluye" id="f-lista">
+          <li>Masaje corporal relajante y descontracturante con aceites esenciales</li>
+          <li>Reflexología en pies y empeines</li>
+          <li>Masaje shiatsu en silla, en la espalda</li>
+          <li>Baño de oxígeno activo anti-age</li>
+          <li>Sala de relax y lectura, con aromaterapia y música</li>
+        </ul>
+        <p class="para2" id="f-para2" hidden>También hay versión para 2 personas. Qué cambia y cómo se reserva <span class="confirmar">A confirmar</span></p>
+        <div class="siempre">
+          <b>Merienda en Bambi Restó:</b> elegís entre 2 medialunas, tostado de jamón y queso, tostadas con queso crema y mermelada de frutos rojos, yogur con granola o avocado toast. Todas vienen con una infusión y un vasito de jugo.<br>
+          <b>Regalo:</b> un saquito de infusión para el baño con sal rosa del Himalaya, lavanda, rosa mosqueta, pitanga y lemongrass.
+        </div>
+        <div class="acciones">
+          <button class="toggle" id="f-dos" type="button" aria-pressed="false">Para 2 personas</button>
+          <a class="btn btn-sol" id="f-wa" href="https://wa.me/5491130883082?text=Hola%20Plaza%20Spa%2C%20quiero%20regalar%20el%20d%C3%ADa%20de%20spa%20Verona%20para%201%20persona." target="_blank" rel="noopener">Consultá y regalá Verona</a>
+        </div>
+      </article>
+    </div>
+    <div class="condiciones">
+      <div class="aparece"><b>Al instante</b>El voucher llega por mail, con nombre y dedicatoria.</div>
+      <div class="aparece"><b><span data-n="120">120</span> días</b>Es el plazo para usarlo desde la compra.</div>
+      <div class="aparece"><b><span data-n="7">7</span> días antes</b>Quien lo recibe reserva por WhatsApp con 7 días de anticipación, 14 si es sábado.</div>
+      <div class="aparece"><b>Se puede cambiar</b>Por otro servicio o a otra persona, con autorización del spa.</div>
+    </div>
+    <p class="fuente">Qué incluye cada día y las condiciones salen de las fichas de su tienda online. Sin precios: consultá y reservá por WhatsApp.</p>
+  </div>
+</section>
+
+<section class="trat" id="tratamientos" aria-labelledby="h-trat">
+  <div class="wrap">
+    <div class="cab" data-sc="in">
+      <p class="kicker">Tratamientos sueltos</p>
+      <h2 id="h-trat">Masajes, faciales <span class="it">y corporales</span></h2>
+      <p>Para una sesión sola o en packs. Abrí cada uno para ver el detalle cuando lo hay en su web.</p>
+    </div>
+    <div class="cols" id="cols" data-sc="in">
+      <article class="col">
+        <div class="foto"><img src="img/masaje-coco.webp" width="348" height="411" loading="lazy" alt="Masaje en hombros y espalda"></div>
+        <h3>Masajes</h3>
+        <p class="sub">Para soltar contracturas y bajar un cambio.</p>
+        <ul>
+          <li><details><summary>Descontracturante y relajante con aceite de coco</summary><p>60 minutos. Afloja músculos tensos en todo el cuerpo y se enfoca en las zonas con dolor por postura, tensión o cansancio.</p></details></li>
+          <li><details><summary>Piedras calientes</summary><p>60 minutos. Piedras basálticas calientes y aceites vegetales para una relajación profunda.</p></details></li>
+          <li class="simple">Reflexología</li>
+          <li class="simple">Drenaje linfático manual</li>
+          <li class="simple">Stop Contratture (2 sesiones)</li>
+          <li class="simple">Relajante + scrub corporal con hidratación</li>
+          <li class="simple">Exfoliación, hidratación y masaje corporal con miel</li>
+          <li class="simple">Packs de salud, belleza y armonía</li>
+        </ul>
+      </article>
+      <article class="col">
+        <div class="foto"><img src="img/facial.webp" width="348" height="435" loading="lazy" alt="Rostro con espuma de limpieza en la mejilla"></div>
+        <h3>Faciales</h3>
+        <p class="sub">Limpieza, hidratación y efecto lifting.</p>
+        <ul>
+          <li class="simple">Hidratación facial máxima</li>
+          <li class="simple">Higiene profunda + máscara</li>
+          <li class="simple">Peeling enzimático + hidratación profunda</li>
+          <li class="simple">Punta de diamante</li>
+          <li class="simple">Renovador facial</li>
+          <li class="simple">Criorradiofrecuencia efecto lifting + máscara reafirmante 3D</li>
+          <li class="simple">Rituale di Bellezza (2 sesiones)</li>
+        </ul>
+      </article>
+      <article class="col">
+        <div class="foto"><img src="img/masaje-piedras.webp" width="348" height="409" loading="lazy" alt="Piedras calientes sobre la espalda"></div>
+        <h3>Corporales</h3>
+        <p class="sub">Modelación, celulitis y circulación.</p>
+        <ul>
+          <li class="simple">Pulido corporal + hidratación</li>
+          <li class="simple">Presoterapia con pantalón secuencial de 26 canales</li>
+          <li class="simple">HIFU para adiposidad, celulitis y modelación</li>
+          <li class="simple">Lipo Massaggio para celulitis y piernas</li>
+          <li class="simple">Shock celulitis (6 sesiones)</li>
+          <li class="simple">Estrías y cicatrices</li>
+          <li class="simple">Criorradiofrecuencia corporal</li>
+          <li class="simple">Oxígeno activo</li>
+          <li class="simple">Microdermoabrasión corporal</li>
+        </ul>
+      </article>
+    </div>
+    <p class="fuente">Nombres tomados de su tienda online, escritos con un solo nombre por tratamiento. Las fotos de esta sección son las que usa su web.</p>
+  </div>
+</section>
+
+<section class="bf" id="bella-forma" data-sc="pin" aria-labelledby="h-bf">
+  <div class="bf-in">
+    <div class="wrap grid">
+      <div class="foto"><img src="img/pasillo-bella-forma.webp" width="441" height="787" loading="lazy" alt="Pasillo de madera que lleva a la sala Bella Forma, con el cartel naranja al fondo"></div>
+      <div>
+        <p class="kicker">Destacado · bajá por el pasillo</p>
+        <h2 id="h-bf">Bella Forma, <span class="it">el método italiano</span></h2>
+        <p>Un sistema de modelación corporal basado en el método italiano, pensado para una lipólisis natural del tejido adiposo: menos centímetros y menos celulitis en el contorno del cuerpo. Tiene su propio sector al fondo del pasillo.</p>
+        <div class="niveles">
+          <div class="nivel"><h3>Básico</h3><p>10 sesiones</p><div class="barra"><i style="--w:.34"></i></div></div>
+          <div class="nivel"><h3>Ideale</h3><p>10 sesiones</p><div class="barra"><i style="--w:.67"></i></div></div>
+          <div class="nivel"><h3>Totale</h3><p>10 sesiones</p><div class="barra"><i style="--w:1"></i></div></div>
+        </div>
+        <p>Qué suma cada nivel <span class="confirmar">A confirmar</span> Su web invita a una consulta sin cargo antes de empezar.</p>
+        <a class="btn btn-sol" style="margin-top:.8rem" href="https://wa.me/5491130883082?text=Hola%20Plaza%20Spa%2C%20quiero%20una%20consulta%20por%20Bella%20Forma." target="_blank" rel="noopener">Pedí tu consulta de Bella Forma</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hora" id="tu-hora" aria-labelledby="h-hora">
+  <div class="wrap">
+    <div class="cab" data-sc="in">
+      <p class="kicker">Reservá</p>
+      <h2 id="h-hora">Tu hora de sol <span class="it">en la esquina</span></h2>
+      <p>Elegí qué querés, el día y la hora. Te mostramos cómo va a estar el sol en Devoto ese día y armamos el mensaje para WhatsApp. Si es un regalo, la fecha la elige quien lo recibe.</p>
+    </div>
+    <div class="grid">
+      <div class="ventanal" data-sc="in">
+        <svg viewBox="0 0 320 240" role="img" aria-labelledby="v-desc">
+          <desc id="v-desc">Dibujo del recorrido del sol sobre Villa Devoto en el día y la hora elegidos.</desc>
+          <defs>
+            <linearGradient id="cielo3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="c3a" stop-color="#9fd9ec"/><stop offset="1" id="c3b" stop-color="#f7e3b0"/></linearGradient>
+            <clipPath id="vano"><path d="M40 200V110A120 120 0 0 1 280 110V200Z"/></clipPath>
+          </defs>
+          <rect width="320" height="240" fill="#FBF8F2"/>
+          <g clip-path="url(#vano)">
+            <rect x="0" y="0" width="320" height="240" fill="url(#cielo3)"/>
+            <path d="M30 200Q90 150 120 175T220 160T300 180V210H30Z" fill="#6f9d6a" opacity=".55"/>
+            <path d="M30 200Q70 175 110 190T210 182T300 195V210H30Z" fill="#3f7a4b" opacity=".7"/>
+            <path id="arco-sol" d="M50 196Q160 -20 270 196" fill="none" stroke="#fff" stroke-dasharray="3 6" opacity=".8"/>
+            <circle id="sol" cx="160" cy="88" r="14" fill="#F6C661" stroke="#fff" stroke-width="3"/>
+          </g>
+          <path class="trazo" pathLength="1" d="M40 200V110A120 120 0 0 1 280 110V200" fill="none" stroke="#fff" stroke-width="10"/>
+          <path class="trazo" pathLength="1" d="M40 200V110A120 120 0 0 1 280 110V200" fill="none" stroke="#E3DACA" stroke-width="1.5"/>
+          <path class="trazo" pathLength="1" d="M160 -10V200" stroke="#fff" stroke-width="5" clip-path="url(#vano)"/>
+          <path class="trazo" pathLength="1" d="M40 140H280" stroke="#fff" stroke-width="5" clip-path="url(#vano)"/>
+          <rect x="28" y="200" width="264" height="12" rx="3" fill="#fff" stroke="#E3DACA"/>
+          <path id="luz" d="M60 212L260 212L300 240L20 240Z" fill="#F6C661" opacity=".35"/>
+        </svg>
+        <div class="lectura">
+          <p class="big" id="l-big">Elegí un día</p>
+          <p id="l-txt">Lunes a sábado de 9 a 19, según Google.</p>
+          <span class="estado" id="l-estado">Abierto</span>
+        </div>
+      </div>
+      <form class="reserva aparece" id="reserva" novalidate>
+        <div class="campo">
+          <label for="r-que">¿Qué querés reservar?</label>
+          <select id="r-que" name="que">
+            <option>Día de spa Verona</option>
+            <option>Día de spa Madonna</option>
+            <option>Día de spa Armonía</option>
+            <option>Día de spa Bella</option>
+            <option>Día de spa Amore Mío</option>
+            <option>Día de spa Di Mare</option>
+            <option>Un masaje</option>
+            <option>Un tratamiento facial</option>
+            <option>Un tratamiento corporal</option>
+            <option>Consulta por Bella Forma</option>
+          </select>
+        </div>
+        <div>
+          <span class="lbl">¿Es para regalar?</span>
+          <button class="toggle" id="r-regalo" type="button" aria-pressed="false">Es un regalo</button>
+        </div>
+        <div class="regalo-campos dos" id="r-regalo-campos" hidden>
+          <div class="campo"><label for="r-para">¿Para quién es?</label><input id="r-para" name="para" autocomplete="off"></div>
+          <div class="campo"><label for="r-dedi">Dedicatoria para el voucher</label><input id="r-dedi" name="dedi" maxlength="140"></div>
+        </div>
+        <div class="fecha-campos" id="r-fecha-campos">
+          <div class="dos">
+            <div class="campo"><label for="r-fecha">Día</label><input id="r-fecha" name="fecha" type="date"></div>
+            <div class="campo">
+              <label for="r-hora">Hora</label> <output class="hora-out" id="r-hora-out" for="r-hora">16:00</output>
+              <input id="r-hora" name="hora" type="range" min="540" max="1080" step="30" value="960">
+            </div>
+          </div>
+          <p class="aviso-reserva" id="r-aviso" hidden></p>
+        </div>
+        <div class="dos">
+          <div class="campo"><label for="r-nombre">Tu nombre</label><input id="r-nombre" name="nombre" autocomplete="given-name" required></div>
+          <div class="campo"><label for="r-pers">¿Cuántas personas?</label><select id="r-pers" name="pers"><option>1</option><option>2</option></select></div>
+        </div>
+        <div class="campo"><label for="r-nota">Algo más que quieras contar (opcional)</label><textarea id="r-nota" name="nota"></textarea></div>
+        <p class="nota" id="r-error" role="alert"></p>
+        <button class="btn btn-sol" type="submit">Mandar por WhatsApp</button>
+        <p class="nota">Se abre WhatsApp con el mensaje armado para el 11 3088-3082. No se guarda nada en esta página.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contacto" id="contacto" aria-labelledby="h-cont">
+  <div class="wrap">
+    <div class="cab" data-sc="in">
+      <p class="kicker">Contacto</p>
+      <h2 id="h-cont">Bahía Blanca 3983, <span class="it">frente a la plaza</span></h2>
+    </div>
+    <div class="grid">
+      <div class="aparece">
+        <ul class="datos">
+          <li><span>Dirección</span><span>Bahía Blanca 3983, Villa Devoto, CABA (C1419BAG). Frente a Plaza Arenales.</span></li>
+          <li><span>WhatsApp</span><span><a href="https://wa.me/5491130883082?text=Hola%20Plaza%20Spa%2C%20quiero%20hacer%20una%20consulta." target="_blank" rel="noopener">11 3088-3082</a></span></li>
+          <li><span>Teléfonos</span><span>4503-1026 y 4504-3693, para asesoramiento según su web <span class="confirmar">A confirmar</span></span></li>
+          <li><span>Mail</span><span><a href="mailto:info@plazaspa.com.ar">info@plazaspa.com.ar</a></span></li>
+          <li><span>Redes</span><span><a href="https://instagram.com/plazaspadevoto" target="_blank" rel="noopener">Instagram</a> y <a href="https://www.facebook.com/plazaspadevoto/" target="_blank" rel="noopener">Facebook</a>: @plazaspadevoto</span></li>
+          <li><span>Horario</span><div>
+            <table class="horario" id="horario">
+              <caption class="sr">Horario según Google</caption>
+              <tbody>
+                <tr data-d="1"><td>Lunes</td><td>9 a 19</td></tr>
+                <tr data-d="2"><td>Martes</td><td>9 a 19</td></tr>
+                <tr data-d="3"><td>Miércoles</td><td>9 a 19</td></tr>
+                <tr data-d="4"><td>Jueves</td><td>9 a 19</td></tr>
+                <tr data-d="5"><td>Viernes</td><td>9 a 19</td></tr>
+                <tr data-d="6"><td>Sábado</td><td>9 a 19</td></tr>
+                <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+              </tbody>
+            </table>
+            <span class="nota">Según Google <span class="confirmar">A confirmar</span></span>
+          </div></li>
+        </ul>
+        <div class="pagos">
+          <div class="pago"><b>3 y 6 cuotas</b><p>Sin interés. Las 6 cuotas, a partir de cierto monto.</p></div>
+          <div class="pago"><b>Por transferencia</b><p>Con descuento. El porcentaje <span class="confirmar">A confirmar</span></p></div>
+          <div class="pago"><b>Gift card</b><p>Por mail, en el momento. También Pago Fácil y Rapipago.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="plaza" id="plaza" data-sc="in">
+          <svg viewBox="0 0 300 250" role="img" aria-label="Dibujo de Plaza Arenales con Plaza Spa en la esquina de enfrente">
+            <path class="pl-calle" d="M130 12L262 128L130 244L-2 128Z"/>
+            <path class="pl-verde" d="M130 35L225 128L130 221L35 128Z"/>
+            <path class="pl-traza" pathLength="1" d="M130 35L225 128L130 221L35 128Z"/>
+            <path class="pl-traza" pathLength="1" d="M110 128A20 20 0 1 1 150 128A20 20 0 1 1 110 128Z"/>
+            <path class="pl-traza" pathLength="1" d="M130 108V35M130 148V221M110 128H35M150 128H225M116 114L82 81M144 114L178 81M116 142L82 175M144 142L178 175"/>
+            <text class="pl-txt" x="130" y="246">Plaza Arenales</text>
+            <g class="pl-pin" id="pl-pin">
+              <path d="M258 128c-9-12-14-19-14-25a14 14 0 0 1 28 0c0 6-5 13-14 25Z" fill="#E98A23"/>
+              <circle cx="258" cy="103" r="5" fill="#fff"/>
+              <text class="pl-txt" x="256" y="82" style="fill:#1E2B29;font-weight:600">Plaza Spa</text>
+            </g>
+          </svg>
+          <p class="nota" style="margin:.4rem 0 0">Dibujo de referencia, no a escala.</p>
+        </div>
+        <div class="mapa">
+          <iframe src="https://www.google.com/maps?q=Plaza%20Spa%2C%20Bah%C3%ADa%20Blanca%203983%2C%20CABA&amp;output=embed" loading="lazy" title="Mapa: Plaza Spa en Bahía Blanca 3983, Villa Devoto" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ocaso" id="ocaso" data-sc="pass" aria-labelledby="h-ocaso">
+  <div class="sol-grande" aria-hidden="true"></div>
+  <div class="horizonte" aria-hidden="true"></div>
+  <div class="txt">
+    <h2 id="h-ocaso">Cerramos a las 19, <span class="it">el sol un rato después</span></h2>
+    <p>De lunes a sábado de 9 a 19, según Google. Escribinos y armamos tu día de spa o tu regalo.</p>
+    <a class="btn btn-sol" href="#tu-hora">Reservá tu día de spa</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Plaza Spa · Spa urbano de salud, placer y belleza · Villa Devoto</span>
+    <span>Demo de muestra, no es el sitio oficial. <a href="#top">Volver arriba</a></span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5491130883082?text=Hola%20Plaza%20Spa%2C%20quiero%20consultar%20por%20un%20d%C3%ADa%20de%20spa." target="_blank" rel="noopener" aria-label="Escribile a Plaza Spa por WhatsApp">
+  <span class="disco"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg></span>
+  <span class="wa-t">WhatsApp</span>
+</a>
+
+<script>
+(()=>{
+const WA='5491130883082';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+if(!reduce)root.classList.add('mov');
+
+/* ---------- sol: posición real sobre Villa Devoto ---------- */
+const LAT=-34.5998,LNG=-58.5104,R=Math.PI/180;
+function solAlt(date){
+  const d=date.valueOf()/864e5-0.5+2440588-2451545;
+  const M=R*(357.5291+0.98560028*d);
+  const L=M+R*(1.9148*Math.sin(M)+0.02*Math.sin(2*M)+0.0003*Math.sin(3*M))+R*102.9372+Math.PI;
+  const e=R*23.4397;
+  const dec=Math.asin(Math.sin(e)*Math.sin(L));
+  const ra=Math.atan2(Math.sin(L)*Math.cos(e),Math.cos(L));
+  const H=R*(280.16+360.9856235*d)-R*-LNG-ra;
+  const phi=R*LAT;
+  return Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H))/R;
+}
+const fechaAR=(y,m,d,min)=>new Date(Date.UTC(y,m-1,d,0,min+180));
+function salidaPuesta(y,m,d){
+  let sale=null,pone=null,prev=solAlt(fechaAR(y,m,d,0));
+  for(let t=2;t<=1440;t+=2){
+    const a=solAlt(fechaAR(y,m,d,t));
+    if(prev<-0.833&&a>=-0.833&&sale===null)sale=t;
+    if(prev>=-0.833&&a<-0.833)pone=t;
+    prev=a;
+  }
+  return {sale,pone};
+}
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function cielo(alt){
+  if(alt<-6)return['#1d2f4f','#3a5578'];
+  if(alt<0)return['#6e86b0','#f2a76b'];
+  if(alt<12)return['#f7c48a','#f29b5c'];
+  if(alt<35)return['#bfe6f0','#f7e3b0'];
+  return['#9fd9ec','#e8f6fa'];
+}
+function ahoraAR(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday];
+  return {y:+p.year,m:+p.month,d:+p.day,min:(+p.hour)*60+(+p.minute),wd};
+}
+const abierto=(wd,min)=>wd!==0&&min>=540&&min<1140;
+
+/* ---------- portada con la luz real ---------- */
+function portada(){
+  const a=ahoraAR();
+  const alt=solAlt(fechaAR(a.y,a.m,a.d,a.min));
+  const [c1,c2]=cielo(alt);
+  root.style.setProperty('--sky1',c1);root.style.setProperty('--sky2',c2);
+  const sp=salidaPuesta(a.y,a.m,a.d);
+  const frac=sp.sale&&sp.pone?clamp((a.min-sp.sale)/(sp.pone-sp.sale)):.5;
+  root.style.setProperty('--sun-x',(18+frac*64)+'%');
+  root.style.setProperty('--sun-y',(52-Math.sin(frac*Math.PI)*34)+'%');
+  const ab=abierto(a.wd,a.min);
+  document.getElementById('ahora-pt').classList.toggle('off',!ab);
+  let t;
+  if(ab)t='Abierto ahora, hasta las 19. '+(alt>0?'Hay sol en Devoto: '+Math.round(alt)+'° sobre el horizonte.':'');
+  else if(a.wd===0)t='Hoy domingo está cerrado. Abre el lunes a las 9.';
+  else t=a.min<540?'Abre hoy a las 9.':'Ya cerró por hoy. Abre mañana a las 9.';
+  document.getElementById('ahora-txt').textContent=t+' Horario según Google.';
+  const fila=document.querySelector('#horario tr[data-d="'+a.wd+'"]');if(fila)fila.classList.add('hoy');
+}
+portada();setInterval(portada,60000);
+
+/* ---------- reloj de sol del cuadrante (marcas) ---------- */
+const PASOS=['Llegada','Vestidores','Tratamientos','Relax','Merienda','Regalo'];
+const ticks=document.getElementById('c-ticks');
+const labs=PASOS.map((t,i)=>{
+  const ang=(195+i*30)*R,x1=Math.cos(ang)*128,y1=Math.sin(ang)*128,x2=Math.cos(ang)*144,y2=Math.sin(ang)*144;
+  const ns='http://www.w3.org/2000/svg';
+  const l=document.createElementNS(ns,'line');l.setAttribute('class','c-tick');l.setAttribute('x1',x1.toFixed(1));l.setAttribute('y1',y1.toFixed(1));l.setAttribute('x2',x2.toFixed(1));l.setAttribute('y2',y2.toFixed(1));
+  const tx=document.createElementNS(ns,'text');tx.setAttribute('class','c-lab');tx.setAttribute('x',(Math.cos(ang)*112).toFixed(1));tx.setAttribute('y',(Math.sin(ang)*112).toFixed(1));tx.textContent=t;
+  ticks.append(l,tx);return tx;
+});
+const pasosLi=[...document.querySelectorAll('#pasos li')];
+const sombra=document.getElementById('c-sombra'),csol=document.getElementById('c-sol');
+function diaSpa(p){
+  const i=Math.min(5,Math.floor(p*6));
+  const ang=195+Math.min(1,p*1.03)*150;
+  sombra.style.setProperty('--ang',ang+'deg');
+  csol.style.setProperty('--angs',(540-ang)+'deg');
+  labs.forEach((l,k)=>l.classList.toggle('act',k===i));
+  pasosLi.forEach((l,k)=>l.classList.toggle('act',k===i));
+}
+diaSpa(1);
+
+/* en el celu, el botón de WhatsApp se esconde mientras se llena el formulario (si no, tapa los campos) */
+(function(){
+  const wa=document.querySelector('.wa'),fm=document.querySelector('form');
+  if(!wa||!fm||!('IntersectionObserver' in window))return;
+  const mq=matchMedia('(max-width:700px)');
+  new IntersectionObserver(es=>{wa.classList.toggle('oculto',mq.matches&&es[0].isIntersecting);},{rootMargin:'0px 0px -20% 0px'}).observe(fm);
+})();
+
+/* ---------- motor de scroll ---------- */
+const secs=[...document.querySelectorAll('[data-sc]')];
+const reloj=document.getElementById('reloj'),relojSol=document.getElementById('reloj-sol'),relojH=document.getElementById('reloj-h');
+const portal=document.getElementById('inicio'),plaza=document.getElementById('plaza'),pin=document.getElementById('pl-pin');
+const cols=[...document.querySelectorAll('.col')],ventanas=[...document.querySelectorAll('.ventana')];
+const niveles=[...document.querySelectorAll('.nivel')],abPaths=[...document.querySelectorAll('.s-dia')];
+const nums=[...document.querySelectorAll('[data-n]')];
+function prog(el){
+  const r=el.getBoundingClientRect(),vh=innerHeight,m=el.dataset.sc;
+  if(m==='pin'&&r.height-vh>60)return clamp(-r.top/(r.height-vh));
+  if(m==='pin'||m==='pass')return clamp((vh-r.top)/(vh+r.height));
+  return clamp((vh-r.top)/(vh*.75));
+}
+function contar(){
+  nums.forEach(n=>{
+    const r=n.getBoundingClientRect();const p=clamp((innerHeight-r.top)/(innerHeight*.6));
+    const v=+n.dataset.n*p;
+    n.textContent=n.dataset.dec?v.toFixed(1).replace('.',','):Math.round(v);
+  });
+}
+let pend=false;
+function pintar(){
+  pend=false;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const dia=clamp(scrollY/Math.max(1,max));
+  root.style.setProperty('--dia',dia.toFixed(3));
+  const ang=Math.PI*(1-dia);
+  relojSol.setAttribute('cx',(50+Math.cos(ang)*44).toFixed(1));relojSol.setAttribute('cy',(50-Math.sin(ang)*44).toFixed(1));
+  const min=540+Math.round(dia*600/10)*10;relojH.textContent=Math.floor(min/60)+':'+String(min%60).padStart(2,'0');
+  reloj.classList.toggle('ver',scrollY>innerHeight*.4);
+  secs.forEach(el=>{
+    const p=prog(el);el.style.setProperty('--p',p.toFixed(3));
+    if(el===portal)el.style.setProperty('--a',clamp((p-.05)/.5).toFixed(3));
+    else if(el.id==='un-dia')diaSpa(p);
+    else if(el.id==='lugar')ventanas.forEach((v,i)=>v.style.setProperty('--q',clamp((p-.1-i*.045)/.22).toFixed(3)));
+    else if(el.id==='abanico')abPaths.forEach((a,i)=>a.style.setProperty('--luz',clamp(p*1.6-i*.12).toFixed(3)));
+    else if(el.id==='cols')cols.forEach((c,i)=>c.style.setProperty('--q',clamp(p*1.4-i*.18).toFixed(3)));
+    else if(el.id==='bella-forma')niveles.forEach((n,i)=>n.style.setProperty('--n',clamp((p-.25-i*.18)/.2).toFixed(3)));
+    else if(el===plaza)pin.style.setProperty('--pin',clamp((p-.75)/.25).toFixed(3));
+  });
+  contar();
+}
+if(!reduce){
+  addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(pintar);}},{passive:true});
+  addEventListener('resize',pintar);pintar();
+}
+
+/* ---------- header y apariciones ---------- */
+const top=document.getElementById('top');
+addEventListener('scroll',()=>top.classList.toggle('scrolled',scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.aparece').forEach(el=>io.observe(el));
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbTxt=document.getElementById('lb-txt');
+ventanas.forEach(v=>v.addEventListener('click',()=>{
+  const im=v.querySelector('img');lbImg.src=v.dataset.full;lbImg.alt=im.alt;lbImg.removeAttribute('width');lbImg.removeAttribute('height');
+  lbTxt.textContent=v.dataset.txt;lb.showModal();
+}));
+document.getElementById('lb-cerrar').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+
+/* ---------- días de spa en el vitral ---------- */
+const DIAS=[
+ {n:'Verona',dur:'De 2 h 30 a 3 h aproximadamente',l:['Masaje corporal relajante y descontracturante con aceites esenciales','Reflexología en pies y empeines','Masaje shiatsu en silla, en la espalda','Baño de oxígeno activo anti-age','Sala de relax y lectura, con aromaterapia y música']},
+ {n:'Madonna',dur:'Unas 3 horas',l:['Exfoliación corporal con activos vegetales','Hidratación y nutrición corporal con masaje effleurage, aceite de palta y vitamina E','Masaje descontracturante y relajante con aceites esenciales','Baño de oxígeno activo anti-age','Masaje shiatsu en silla, en la espalda','Presso Massaggio para piernas cansadas','Sala de relax y lectura, con aromaterapia y música']},
+ {n:'Armonía',dur:'De 4 a 4 h 30 aproximadamente',l:['Masaje con piedras calientes y aceites esenciales','Diagnóstico de piel con recomendaciones','Higiene facial con scrub y crema pulidora','Máscara Hidrapore con aquaporinas','Tratamiento de párpados con gel calmante','Masaje facial relajante','Presso Massaggio para piernas cansadas','Masaje shiatsu en silla','Baño de oxígeno activo anti-age','Sala de relax y lectura']},
+ {n:'Bella',dur:'De 4 h 30 a 5 h aproximadamente',l:['Exfoliación corporal con miel, jojoba, semillas de uva y aceites de limón y ananá','Nutrición corporal con masaje de miel','Splash corporal con elixir reparador','Masaje relajante y descontracturante con aceites esenciales','Baño de oxígeno activo anti-age','Presso Massaggio y shiatsu en silla','Diagnóstico de piel e higiene facial profunda','Máscara reafirmante, tratamiento de párpados y masaje facial','Brumissage de ácido hialurónico','Sala de relax y lectura']},
+ {n:'Amore Mío',dur:'De 4 h 30 a 5 h aproximadamente',l:['Masaje descontracturante y armonizante con piedras calientes','Reflexología en pies y empeines','Baño de oxígeno activo anti-age','Diagnóstico de piel e higiene facial profunda','Máscara anti-age con células madre vegetales','Brumissage de ácido hialurónico y tratamiento de párpados','Masaje facial miorrelajante','Shiatsu en silla y Presso Massaggio','Sala de relax y lectura']},
+ {n:'Di Mare',dur:'De 4 h 30 a 5 h aproximadamente',l:['Exfoliación y máscara corporal con sales y barro negro del Mar Muerto','Masaje relajante y descontracturante con aceite de coco','Diagnóstico de piel','Higiene facial profunda, máscara nutritiva anti-age 3D y brumissage de ácido hialurónico','Tratamiento de párpados y masaje facial miorrelajante','Shiatsu en silla y Presso Massaggio','Baño de oxígeno activo','Sala de relax y lectura']}
+];
+const btnsBox=document.getElementById('dia-btns');
+const fN=document.getElementById('f-nombre'),fD=document.getElementById('f-dur'),fL=document.getElementById('f-lista'),fK=document.getElementById('f-kicker'),fWa=document.getElementById('f-wa'),fDos=document.getElementById('f-dos'),fP2=document.getElementById('f-para2'),ficha=document.getElementById('ficha');
+let actual=0;
+DIAS.forEach((d,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='dia-btn';
+  b.setAttribute('aria-pressed',i===0?'true':'false');
+  b.innerHTML=d.n+'<small>'+d.dur.replace(' aproximadamente','').replace('Unas ','')+'</small>';
+  const ang=(180+30*i+15)*R;
+  b.style.left=(50+Math.cos(ang)*32)+'%';
+  b.style.top=((200+Math.sin(ang)*128)/205*100)+'%';
+  b.addEventListener('click',()=>elegir(i));
+  btnsBox.appendChild(b);
+  if(abPaths[i])abPaths[i].addEventListener('click',()=>elegir(i));
+});
+function textoWa(){
+  const d=DIAS[actual],dos=fDos.getAttribute('aria-pressed')==='true';
+  return 'Hola Plaza Spa, quiero regalar el día de spa '+d.n+' para '+(dos?'2 personas':'1 persona')+'. ¿Me pasan precio y cómo lo compro?';
+}
+function elegir(i){
+  actual=i;const d=DIAS[i];
+  [...btnsBox.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+  abPaths.forEach((p,k)=>p.classList.toggle('on',k===i));
+  fN.textContent=d.n;fD.textContent=d.dur;
+  fL.replaceChildren(...d.l.map(t=>{const li=document.createElement('li');li.textContent=t;return li;}));
+  fWa.textContent='Consultá y regalá '+d.n;fWa.href=wa(textoWa());
+  ficha.classList.remove('cambia');void ficha.offsetWidth;ficha.classList.add('cambia');
+}
+fDos.addEventListener('click',()=>{
+  const on=fDos.getAttribute('aria-pressed')!=='true';
+  fDos.setAttribute('aria-pressed',String(on));
+  fK.textContent='Día de spa · '+(on?'2 personas':'1 persona');fP2.hidden=!on;fWa.href=wa(textoWa());
+});
+elegir(0);
+
+/* ---------- tu hora de sol + formulario ---------- */
+const fF=document.getElementById('r-fecha'),fH=document.getElementById('r-hora'),fHo=document.getElementById('r-hora-out');
+const lBig=document.getElementById('l-big'),lTxt=document.getElementById('l-txt'),lEst=document.getElementById('l-estado'),aviso=document.getElementById('r-aviso');
+const sol=document.getElementById('sol'),arcoSol=document.getElementById('arco-sol'),luz=document.getElementById('luz');
+const c3a=document.getElementById('c3a'),c3b=document.getElementById('c3b');
+const hoy=ahoraAR();
+const iso=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+fF.min=iso(hoy.y,hoy.m,hoy.d);
+(()=>{let t=new Date(Date.UTC(hoy.y,hoy.m-1,hoy.d+7));if(t.getUTCDay()===0)t=new Date(t.valueOf()+864e5);fF.value=iso(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());})();
+const DIAS_SEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function leer(){
+  fHo.textContent=hhmm(+fH.value);fH.setAttribute('aria-valuetext',hhmm(+fH.value)+' horas');
+  if(!fF.value)return;
+  const [y,m,d]=fF.value.split('-').map(Number);const min=+fH.value;
+  const wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  const alt=solAlt(fechaAR(y,m,d,min));const sp=salidaPuesta(y,m,d);
+  const [a,b]=cielo(alt);c3a.setAttribute('stop-color',a);c3b.setAttribute('stop-color',b);
+  const f=sp.sale&&sp.pone?clamp((min-sp.sale)/(sp.pone-sp.sale)):.5;
+  const len=arcoSol.getTotalLength(),pt=arcoSol.getPointAtLength(len*f);
+  sol.setAttribute('cx',pt.x.toFixed(1));sol.setAttribute('cy',pt.y.toFixed(1));
+  const larg=alt>2?Math.min(40,8+60/Math.tan(Math.max(alt,8)*R)/4):0;
+  const sesgo=(f-.5)*-80;
+  luz.setAttribute('d','M60 212L260 212L'+(300+sesgo)+' '+(212+larg)+'L'+(20+sesgo)+' '+(212+larg)+'Z');
+  luz.setAttribute('opacity',alt>2?'.4':'0');
+  let tono;
+  if(alt>=50)tono='Luz plena de mediodía';else if(alt>=25)tono='Una '+(min<780?'mañana':'tarde')+' luminosa';else if(alt>=6)tono='Luz dorada, de las más lindas';else if(alt>0)tono='El sol ya está bajito';else tono='Ya es de noche';
+  lBig.textContent=tono;
+  lTxt.textContent='El '+DIAS_SEM[wd]+' '+d+' de '+MESES[m-1]+' a las '+hhmm(min)+(alt>0?', el sol va a estar a '+Math.round(alt)+'° sobre Devoto':'')+'. Ese día sale a las '+(sp.sale?hhmm(sp.sale):'–')+' y se pone a las '+(sp.pone?hhmm(sp.pone):'–')+'.';
+  const ab=abierto(wd,min);
+  lEst.textContent=wd===0?'Los domingos está cerrado':ab?'Abierto a esa hora':'Fuera del horario';
+  lEst.classList.toggle('cerrado',!ab);
+  const dias=Math.round((Date.UTC(y,m-1,d)-Date.UTC(hoy.y,hoy.m-1,hoy.d))/864e5);
+  const pide=wd===6?14:7;
+  if(dias>=0&&dias<pide){aviso.hidden=false;aviso.textContent='Con voucher, su web pide reservar con '+pide+' días de anticipación'+(wd===6?' para los sábados':'')+'. Igual podés consultar por WhatsApp.';}
+  else aviso.hidden=true;
+}
+fF.addEventListener('input',leer);fH.addEventListener('input',leer);leer();
+
+const regalo=document.getElementById('r-regalo'),rc=document.getElementById('r-regalo-campos'),fc=document.getElementById('r-fecha-campos');
+regalo.addEventListener('click',()=>{
+  const on=regalo.getAttribute('aria-pressed')!=='true';
+  regalo.setAttribute('aria-pressed',String(on));rc.hidden=!on;fc.hidden=on;
+  if(on){lBig.textContent='Un regalo con luz propia';lTxt.textContent='Quien lo recibe elige el día y reserva por WhatsApp. El voucher llega por mail con nombre y dedicatoria.';lEst.textContent='Válido 120 días';lEst.classList.remove('cerrado');}
+  else leer();
+});
+document.getElementById('reserva').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const err=document.getElementById('r-error');
+  if(!v('r-nombre')){err.textContent='Escribí tu nombre así el spa sabe con quién habla.';document.getElementById('r-nombre').focus();return;}
+  err.textContent='';
+  const esRegalo=regalo.getAttribute('aria-pressed')==='true';
+  let t='Hola Plaza Spa, soy '+v('r-nombre')+'. ';
+  if(esRegalo){
+    t+='Quiero regalar: '+v('r-que')+' para '+v('r-pers')+(v('r-pers')==='1'?' persona':' personas')+'.';
+    if(v('r-para'))t+=' Es para '+v('r-para')+'.';
+    if(v('r-dedi'))t+=' Dedicatoria: "'+v('r-dedi')+'".';
+  }else{
+    const [y,m,d]=fF.value?fF.value.split('-').map(Number):[0,0,0];
+    t+='Quiero reservar: '+v('r-que')+' para '+v('r-pers')+(v('r-pers')==='1'?' persona':' personas')+'.';
+    if(y)t+=' Me gustaría el '+DIAS_SEM[new Date(Date.UTC(y,m-1,d)).getUTCDay()]+' '+d+'/'+m+' a las '+hhmm(+fH.value)+'.';
+  }
+  if(v('r-nota'))t+=' '+v('r-nota');
+  t+=' ¿Tienen lugar?';
+  open(wa(t),'_blank','noopener');
+});
+})();
+</script>
+</body>
+</html>
