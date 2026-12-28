@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euphoria Beauty Studio · Estética y belleza en Caballito (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Euphoria Beauty Studio: faciales, corporales, masajes, drenaje linfático, uñas, pestañas y depilación definitiva en Av. Rivadavia 4990, Caballito, frente a Parque Rivadavia. Demo de muestra.">
+<meta name="theme-color" content="#1d2723">
+<meta property="og:title" content="Euphoria Beauty Studio · Tu momento de bienestar en Caballito">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luca-webs.github.io/demos/euphoria-beauty-studio/img/og-euphoria.jpg">
+<meta property="og:url" content="https://luca-webs.github.io/demos/euphoria-beauty-studio/">
+<meta property="og:description" content="Una experiencia completa de belleza y bienestar frente a Parque Rivadavia. Pedí tu turno por WhatsApp. Demo de muestra.">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&amp;family=Forum&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --grafito:#1d2723;--grafito-2:#26332e;--grafito-3:#33433c;
+  --oro:#c9a44e;--oro-claro:#ecd395;--oro-osc:#7a5e22;--brillo:#f6dc96;
+  --crema:#f6f1e7;--papel:#fbf8f2;--salvia:#8fa385;--salvia-claro:#e3e9dc;
+  --tinta:#1d2723;--suave:#4e5a54;
+  --f-marca:"Forum",Georgia,serif;--f-titulo:"Bellefair",Georgia,serif;--f-texto:"Plus Jakarta Sans",system-ui,sans-serif;
+  --r:18px;--ancho:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;font:400 1rem/1.65 var(--f-texto);color:var(--tinta);background:var(--papel);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.salto{position:absolute;left:-999px;top:0;background:var(--oro-claro);padding:.6rem 1rem;z-index:99}
+.salto:focus{left:1rem}
+.aviso{background:var(--grafito);color:var(--oro-claro);text-align:center;font-size:.82rem;padding:.45rem 1rem;letter-spacing:.02em}
+.contenedor{width:min(100% - 2.5rem,var(--ancho));margin-inline:auto}
+.rotulo{font:400 .82rem/1.3 var(--f-marca);letter-spacing:.32em;text-transform:uppercase;color:var(--oro-osc);margin:0 0 .9rem}
+.oscuro .rotulo{color:var(--oro)}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(2.1rem,5vw,3.6rem)}
+.nota-foto{position:absolute;left:.6rem;bottom:.6rem;font-size:.7rem;background:rgb(29 39 35/.7);color:#f3ecdc;padding:.15rem .5rem;border-radius:99px;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.75rem 1.5rem;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.btn-oro{background:linear-gradient(135deg,#f1d892,#c9a44e 55%,#a9852f);color:#1d2723;box-shadow:0 8px 28px -10px rgb(201 164 78/.8)}
+.btn-oro:hover{box-shadow:0 10px 34px -8px rgb(246 220 150/.95)}
+.btn-linea{border-color:currentColor;background:transparent}
+.btn-linea:hover{background:rgb(201 164 78/.14)}
+.btn-chico{min-height:44px;padding:.45rem 1rem;font-size:.9rem}
+
+/* encabezado */
+.cabecera{position:sticky;top:0;z-index:40;background:rgb(29 39 35/.92);backdrop-filter:blur(10px);color:var(--crema);border-bottom:1px solid rgb(201 164 78/.25)}
+.cabecera .contenedor{display:flex;align-items:center;gap:1rem;min-height:68px}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;margin-right:auto}
+.hojas{position:relative;width:36px;height:31px;flex:none}
+.hojas svg{position:absolute;inset:0;width:100%;height:100%}
+.hojas .llenas{clip-path:inset(calc((1 - var(--sp,1)) * 100%) 0 0 0)}
+.marca-texto{display:grid;line-height:1}
+.marca-texto b{font:400 1.45rem/1 var(--f-marca);letter-spacing:.14em;color:var(--oro-claro)}
+.marca-texto small{font:400 .58rem/1 var(--f-marca);letter-spacing:.42em;color:var(--oro);margin-top:.3rem}
+.menu{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:.92rem;color:#e9e2d0;padding:.4rem 0;border-bottom:1px solid transparent}
+.menu a:hover{border-color:var(--oro)}
+@media (max-width:900px){.menu{display:none}}
+
+/* esferas (los globos del local) */
+.esfera{position:absolute;border-radius:50%;pointer-events:none;width:var(--t,40px);aspect-ratio:1;z-index:0}
+.esfera::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:calc(var(--t,40px) * 1.6);background:linear-gradient(rgb(255 255 255/.45),transparent)}
+.e-oro{background:radial-gradient(circle at 32% 28%,#fff7da 0 7%,#ecd17a 22%,#b48b2f 60%,#6b501a 100%)}
+.e-verde{background:radial-gradient(circle at 32% 28%,#d7eadc 0 6%,#4a8566 28%,#24533d 70%,#13301f 100%)}
+.e-perla{background:radial-gradient(circle at 32% 28%,#fff 0 12%,#efece4 40%,#bdb7ab 100%);opacity:.85}
+.e-lejos{filter:blur(2px);opacity:.75}
+.mov .esfera{transform:translate3d(0,calc(var(--p,0) * var(--v,120) * -1px),0)}
+
+/* 1 · portada */
+.portada{position:relative;background:radial-gradient(120% 90% at 78% 40%,#2c3a34 0,var(--grafito) 60%);color:var(--crema)}
+.mov .portada{height:200vh}
+.portada-fija{position:relative;min-height:calc(100svh - 68px);display:grid;align-items:center;overflow:hidden}
+.mov .portada-fija{position:sticky;top:68px}
+.portada-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding-block:3rem}
+.portada-texto{max-width:34rem}
+.mov .portada-texto{transform:translate3d(0,calc(var(--p) * -50px),0)}
+.portada h1{font-size:clamp(2.6rem,6.2vw,5rem);margin-bottom:1.2rem}
+.portada h1 em{font-style:normal;color:var(--oro-claro)}
+.portada p.bajada{font-size:1.08rem;color:#ddd6c6;margin:0 0 1.8rem}
+.acciones{display:flex;flex-wrap:wrap;gap:.8rem}
+.sello{display:inline-flex;align-items:center;gap:.7rem;margin-top:1.8rem;padding:.55rem 1rem;border:1px solid rgb(201 164 78/.45);border-radius:99px;font-size:.92rem;text-decoration:none}
+.sello b{font:400 1.5rem/1 var(--f-titulo);color:var(--oro-claro)}
+.estrellas-mini{color:var(--oro);letter-spacing:.1em}
+.espejo-zona{position:relative;display:grid;justify-items:center}
+.pared-luz{position:absolute;inset:-10% -20%;background:radial-gradient(closest-side,rgb(246 220 150/.35),transparent 70%);opacity:.55}
+.mov .pared-luz{opacity:calc(.35 + .65 * var(--p));transform:scale(calc(.85 + .35 * var(--p)))}
+.espejo{position:relative;width:min(40vw,360px);aspect-ratio:300/520}
+.espejo-marco{position:absolute;inset:0;clip-path:url(#forma-espejo);overflow:hidden;background:#3b463f}
+.espejo-marco img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.mov .espejo-marco img{transform:scale(calc(1.2 - .2 * var(--p))) translateY(calc((var(--p) - .5) * -18px))}
+.halo{position:absolute;inset:-1.5%;width:103%;height:103%;overflow:visible;filter:drop-shadow(0 0 10px rgb(246 220 150/.9)) drop-shadow(0 0 2px #fff6d6)}
+.halo path{fill:none;stroke:#fbe7b0;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:0}
+.mov .halo{filter:drop-shadow(0 0 calc(4px + 22px * var(--p)) rgb(246 220 150/.95)) drop-shadow(0 0 2px #fff6d6)}
+.mov .halo path{animation:dibujar 2.6s .2s cubic-bezier(.6,.1,.2,1) both}
+@keyframes dibujar{from{stroke-dashoffset:1}}
+.palabra-espejo{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 clamp(1rem,2.4vw,1.5rem)/1 var(--f-marca);letter-spacing:.3em;color:#fff4d4;text-shadow:0 0 12px rgb(246 220 150/.9);z-index:3}
+.mov .palabra-espejo{transform:perspective(600px) rotateY(calc(180deg - 180deg * min(1, var(--p) * 1.6)))}
+.reflejo{position:absolute;top:100%;left:0;right:0;height:38%;overflow:hidden;opacity:.22;-webkit-mask-image:linear-gradient(rgb(0 0 0/.9),transparent 75%);mask-image:linear-gradient(rgb(0 0 0/.9),transparent 75%)}
+.reflejo .espejo-marco{inset:auto;top:0;left:0;right:0;height:263%;transform:scaleY(-1)}
+@media (max-height:640px){.mov .portada{height:auto}.mov .portada-fija{position:relative;top:0}}
+@media (max-width:760px){
+  .portada-grid{grid-template-columns:1fr;gap:1.4rem;padding-block:1.6rem 2.4rem;text-align:left}
+  .espejo-zona{order:-1}
+  .espejo{width:min(38vw,170px)}
+  .mov .portada{height:auto}
+  .mov .portada-fija{position:relative;top:0}
+  .portada h1{font-size:clamp(2.1rem,9vw,2.8rem)}
+  .portada p.bajada{font-size:1rem;margin-bottom:1.2rem}
+  .sello{margin-top:1.1rem}
+  .reflejo{display:none}
+}
+
+/* 2 · opiniones de arriba */
+.franja-citas{background:var(--grafito-2);color:var(--crema);padding:2.2rem 0;border-top:1px solid rgb(201 164 78/.25)}
+.franja-citas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.franja-citas blockquote{margin:0;font:400 1.2rem/1.4 var(--f-titulo)}
+.franja-citas figcaption{margin-top:.6rem;font-size:.8rem;color:var(--oro)}
+@media (max-width:760px){.franja-citas ul{grid-template-columns:1fr}}
+
+/* 3 · cinta curva */
+.cinta{background:var(--papel);padding:1rem 0 0;overflow:hidden}
+.cinta svg{width:100%;height:clamp(90px,12vw,150px);display:block}
+.cinta text{font:400 30px/1 var(--f-marca);letter-spacing:.24em;fill:var(--oro-osc);text-transform:uppercase}
+.cinta .linea-cinta{fill:none;stroke:rgb(201 164 78/.5);stroke-width:1}
+
+/* títulos que se juntan */
+.junta .pal{display:inline-block;white-space:nowrap}
+.junta .le{display:inline-block}
+.mov .junta .le{transform:translateX(calc((var(--i) - var(--c)) * .42em * (1 - min(1, var(--p) * 1.5))));opacity:calc(.25 + .75 * min(1, var(--p) * 1.6))}
+
+/* 4 · ¿qué querés hoy? */
+.servicios{padding:5.5rem 0 6rem;background:var(--papel)}
+.cab-sec{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem;margin-bottom:2.2rem}
+.cifras{display:flex;gap:2rem}
+.cifra b{display:block;font:400 2.8rem/1 var(--f-titulo);color:var(--oro-osc)}
+.cifra span{font-size:.85rem;color:var(--suave)}
+.pestanias{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.pestania{position:relative;border:1px solid rgb(122 94 34/.35);background:var(--crema);border-radius:99px;padding:.6rem 1.15rem;cursor:pointer;font-weight:500;min-height:44px}
+.pestania::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 1px var(--oro),0 0 18px rgb(246 220 150/.9);opacity:0;transition:opacity .3s}
+.mov .pestania::after{opacity:calc(var(--on, 1) * .55)}
+.pestania[aria-pressed="true"]{background:var(--grafito);color:var(--oro-claro);border-color:var(--grafito)}
+.panel{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:2.5rem;align-items:start}
+.panel[hidden]{display:none}
+.panel-foto{position:relative;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:4/5;background:var(--salvia-claro);box-shadow:0 0 0 6px var(--crema),0 0 0 7px rgb(201 164 78/.55),0 30px 60px -30px rgb(29 39 35/.6)}
+.panel-foto img{width:100%;height:100%;object-fit:cover}
+.panel h3{font-size:2rem;margin-bottom:.4rem}
+.panel .intro{color:var(--suave);margin:0 0 1.2rem}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{position:relative;display:grid;grid-template-columns:1fr auto auto;gap:.4rem 1rem;align-items:center;padding:.95rem 0}
+.lista li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--oro),rgb(201 164 78/.2));transform-origin:left}
+.mov .lista li::after{transform:scaleX(var(--on, 1))}
+.lista strong{font-weight:600}
+.lista small{display:block;color:var(--suave);font-size:.86rem}
+.dura{font:400 .95rem/1 var(--f-marca);letter-spacing:.08em;color:var(--oro-osc);white-space:nowrap}
+.promo{margin-top:1.4rem;padding:1rem 1.2rem;border-radius:var(--r);background:var(--salvia-claro);font-size:.95rem}
+@media (max-width:820px){.panel{grid-template-columns:1fr}.panel-foto{max-width:300px}.lista li{grid-template-columns:1fr auto}.lista .btn{grid-column:1/-1;justify-self:start}}
+
+/* 5 · prendé la luz */
+.luz{position:relative;background:#111915;color:var(--crema)}
+.mov .luz{height:230vh}
+.luz-fija{position:relative;min-height:calc(100svh - 68px);display:grid;place-items:center;padding:2rem 0;overflow:hidden}
+.mov .luz-fija{position:sticky;top:68px}
+.luz-escena{--p:1;display:grid;justify-items:center;gap:1.4rem;width:100%}
+.luz-cuadro{position:relative;width:min(92vw,1060px,calc((100svh - 300px) * 1200 / 827));aspect-ratio:1200/827;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px -40px #000}
+.luz-cuadro img{width:100%;height:100%;object-fit:cover}
+.sombra{position:absolute;inset:0;background:#0b100d;opacity:calc(.82 * max(0, 1 - var(--p) * 1.35));pointer-events:none}
+.calidez{position:absolute;inset:0;background:radial-gradient(40% 70% at 12% 55%,rgb(255 214 140/.55),transparent 70%);mix-blend-mode:screen;opacity:var(--p);pointer-events:none}
+.arco-led{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px #ffd98a) drop-shadow(0 0 22px rgb(255 205 120/.8))}
+.arco-led path{fill:none;stroke:#fff1c4;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:calc(1 - min(1, var(--p) * 1.25))}
+.luz-textos{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;text-align:center;font:400 clamp(1.2rem,2.6vw,1.8rem)/1.2 var(--f-titulo)}
+.luz-textos span{opacity:min(1, max(0, (var(--p) * 3.2 - var(--i)) * 1.4));color:var(--oro-claro)}
+.luz-cab{text-align:center}
+.luz-cab h2{font-size:clamp(1.9rem,4.4vw,3rem)}
+.interruptor{display:inline-flex;align-items:center;gap:.6rem;margin-top:.8rem;background:transparent;border:1px solid rgb(201 164 78/.6);color:var(--oro-claro);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer;min-height:44px}
+.interruptor .foco{width:12px;height:12px;border-radius:50%;background:#555;box-shadow:none}
+.interruptor[aria-pressed="true"] .foco{background:#ffe3a1;box-shadow:0 0 10px #ffd98a}
+
+/* 6 · uñas */
+.unias{padding:6rem 0;background:var(--crema)}
+.unias-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.ad{position:relative;aspect-ratio:700/850;max-width:520px;border-radius:var(--r);overflow:hidden;background:#222;box-shadow:0 30px 70px -35px rgb(29 39 35/.7)}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .antes,.ad .despues{display:grid;grid-template-columns:1fr 1fr}
+.ad picture{display:contents}
+.ad-capa{position:absolute;inset:0}
+.ad-capa img{position:static;height:100%}
+.ad-despues{--x:110%}
+.mov .ad-despues{--x:calc(var(--p) * 190% - 45%);clip-path:polygon(0 0,calc(var(--x) + 2.5%) 0,calc(var(--x) - 2.5%) 12.5%,calc(var(--x) + 2.5%) 25%,calc(var(--x) - 2.5%) 37.5%,calc(var(--x) + 2.5%) 50%,calc(var(--x) - 2.5%) 62.5%,calc(var(--x) + 2.5%) 75%,calc(var(--x) - 2.5%) 87.5%,calc(var(--x) + 2.5%) 100%,0 100%)}
+.ad.ver-antes .ad-despues{visibility:hidden}
+.js:not(.mov) .ad-etiquetas,.ad.ver-antes .ad-etiquetas{display:none}
+.ad-etiquetas{position:absolute;inset:auto 0 1rem;display:flex;justify-content:space-around;z-index:3;pointer-events:none}
+.ad-etiquetas span{font:400 .95rem/1 var(--f-marca);letter-spacing:.24em;background:rgb(29 39 35/.85);color:var(--oro-claro);border:1px solid var(--oro);padding:.5rem 1rem;border-radius:99px}
+.ad-mitad{display:grid;grid-template-columns:1fr 1fr;height:100%}
+.ad-mitad img{position:static;width:100%;height:100%;object-fit:cover}
+.espejos-chicos{display:flex;gap:1.2rem;margin-top:2rem}
+.marco-espejo{position:relative;flex:1;aspect-ratio:3/4}
+.marco-espejo .recorte{position:absolute;inset:0;overflow:hidden;border-radius:46% 54% 50% 50%/34% 34% 66% 66%}
+.marco-espejo:nth-child(2) .recorte{border-radius:999px 999px 18px 18px}
+.marco-espejo img{width:100%;height:115%;object-fit:cover}
+.mov .marco-espejo img{transform:translateY(calc((var(--p) - .5) * -40px - 6%))}
+.marco-espejo::after{content:"";position:absolute;inset:-4px;border-radius:46% 54% 50% 50%/34% 34% 66% 66%;box-shadow:0 0 0 2px #fbe7b0,0 0 26px 6px rgb(246 220 150/.85);opacity:.35}
+.marco-espejo:nth-child(2)::after{border-radius:999px 999px 22px 22px}
+.mov .marco-espejo::after{opacity:calc(1 - 2 * max(var(--p) - .5, .5 - var(--p)))}
+@media (max-width:860px){.unias-grid{grid-template-columns:1fr}}
+
+/* 7 · umbral */
+.umbral{position:relative;height:70vh;min-height:380px;display:grid;place-items:center;overflow:hidden;background:var(--crema)}
+.umbral::before{content:"";position:absolute;inset:0;background:var(--grafito);opacity:1}
+.mov .umbral::before{opacity:var(--p)}
+.umbral p{position:relative;z-index:2;grid-area:1/1;margin:0;text-align:center;font:400 clamp(2.2rem,7vw,5.4rem)/1 var(--f-titulo);color:var(--oro-claro);padding:0 1rem}
+.umbral .oscura{color:var(--grafito);opacity:0}
+.mov .umbral .oscura{opacity:calc(1 - var(--p))}
+.mov .umbral .clara{opacity:var(--p)}
+
+/* 8 · opiniones */
+.opiniones{padding:6rem 0;background:var(--grafito);color:var(--crema);position:relative;overflow:hidden}
+.op-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start;position:relative;z-index:1}
+.nota-grande{font:400 clamp(5rem,14vw,9rem)/.9 var(--f-titulo);color:var(--oro-claro)}
+.estrellas{display:flex;gap:.35rem;margin:.6rem 0 1rem}
+.estrella{width:30px;height:30px;color:var(--oro);opacity:1;filter:drop-shadow(0 0 6px rgb(246 220 150/.8))}
+.mov .estrella{opacity:calc(.2 + .8 * min(1, max(0, var(--p) * 8 - var(--i))))}
+.op-datos p{margin:.2rem 0;color:#d8d1c0}
+.op-datos b{color:var(--oro-claro);font-weight:600}
+.citas{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;list-style:none;margin:0;padding:0}
+.cita{position:relative;overflow:hidden;border:1px solid rgb(201 164 78/.35);border-radius:var(--r);padding:1.4rem;background:linear-gradient(160deg,rgb(255 255 255/.06),rgb(255 255 255/.01))}
+.cita::before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;background:linear-gradient(90deg,transparent,rgb(255 241 200/.22),transparent);transform:translateX(-140%) skewX(-18deg);pointer-events:none}
+.mov .cita::before{transform:translateX(calc(-140% + 420% * var(--p))) skewX(-18deg)}
+.cita blockquote{margin:0;font:400 1.22rem/1.4 var(--f-titulo)}
+.cita figcaption{margin-top:.8rem;font-size:.82rem;color:var(--oro)}
+.citas .ancha{grid-column:1/-1}
+@media (max-width:860px){.op-grid,.citas{grid-template-columns:1fr}}
+
+/* 9 · tarjeta de regalo */
+.regalo{padding:6rem 0;background:linear-gradient(var(--grafito),var(--grafito-2));color:var(--crema);position:relative;overflow:hidden}
+.regalo-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.tarjeta{position:relative;aspect-ratio:1.6;border-radius:22px;padding:1.6rem 1.8rem;color:#2a2312;overflow:hidden;background:linear-gradient(120deg,#9c7a2c,#e7c977 30%,#f8e7b4 45%,#d4b35d 62%,#a8842f);box-shadow:0 40px 80px -36px #000;display:grid;align-content:space-between}
+.tarjeta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgb(255 255 255/.55) 45%,transparent 60%) no-repeat;background-size:250% 100%;background-position:100% 0;mix-blend-mode:soft-light;pointer-events:none}
+.mov .tarjeta{transform:perspective(900px) rotateX(calc((1 - var(--p)) * 26deg)) translateY(calc((1 - var(--p)) * 50px))}
+.mov .tarjeta::after{background-position:calc(100% - var(--p) * 100%) 0}
+.tarjeta-sup{display:flex;justify-content:space-between;align-items:start}
+.tarjeta .hojitas{width:54px;height:46px}
+.tarjeta .hojitas path{fill:none;stroke:#3a2e10;stroke-width:1.6;stroke-dasharray:1}
+.mov .tarjeta .hojitas path{stroke-dashoffset:calc(1 - var(--p))}
+.tarjeta-marca{font:400 1.6rem/1 var(--f-marca);letter-spacing:.16em;text-align:right}
+.tarjeta-marca small{display:block;font-size:.55rem;letter-spacing:.42em;margin-top:.3rem}
+.tarjeta-titulo{font:400 clamp(2rem,4.6vw,3.2rem)/1 var(--f-titulo)}
+.tarjeta-frase{font-size:.86rem;max-width:30ch;margin:.3rem 0 0}
+.montos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem}
+.monto{background:transparent;border:1px solid rgb(201 164 78/.6);color:var(--oro-claro);border-radius:99px;padding:.45rem 1rem;cursor:pointer;min-height:44px}
+.monto:hover{background:rgb(201 164 78/.15)}
+.regalo p{color:#ddd6c6}
+@media (max-width:860px){.regalo-grid{grid-template-columns:1fr}}
+
+/* 10 · turnos */
+.turnos{padding:6rem 0;background:var(--papel)}
+.turnos-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:start}
+form{display:grid;gap:1.1rem}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:1rem}
+legend{font-weight:600;margin-bottom:.5rem;padding:0}
+label{display:grid;gap:.35rem;font-weight:500;font-size:.95rem}
+input,select,textarea{width:100%;padding:.8rem 1rem;border:1px solid #cfc6b2;border-radius:12px;background:#fff;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.modos{display:flex;flex-wrap:wrap;gap:.5rem}
+.modo{border:1px solid #cfc6b2;background:#fff;border-radius:99px;padding:.55rem 1.1rem;cursor:pointer;min-height:44px;font-weight:500}
+.modo[aria-pressed="true"]{background:var(--grafito);border-color:var(--grafito);color:var(--oro-claro)}
+.caja{border:1px solid rgb(201 164 78/.45);border-radius:var(--r);padding:1.2rem;background:var(--crema);display:grid;gap:1rem}
+.caja[hidden]{display:none}
+.caja h3{font:600 1rem/1.3 var(--f-texto)}
+.radios{display:flex;flex-wrap:wrap;gap:1rem}
+.radios label{display:flex;align-items:center;gap:.45rem;font-weight:400}
+.radios input{width:auto;min-height:0}
+.reloj{font-size:.95rem;color:var(--suave)}
+.reloj b{color:var(--tinta)}
+.vista{position:sticky;top:96px;border-radius:24px;background:#e7ddc9;padding:1.4rem;box-shadow:inset 0 0 0 1px rgb(201 164 78/.4)}
+.vista h3{font:600 .9rem/1.2 var(--f-texto);letter-spacing:.06em;text-transform:uppercase;color:var(--oro-osc);margin-bottom:.9rem}
+.burbuja{background:#fff;border-radius:16px 16px 16px 4px;padding:1rem 1.1rem;white-space:pre-wrap;font-size:.93rem;box-shadow:0 8px 24px -16px rgb(0 0 0/.4);min-height:120px}
+.vista small{display:block;margin-top:.8rem;color:var(--suave)}
+.error{color:#9a2d1f;font-weight:600;min-height:1.2em;margin:0}
+@media (max-width:900px){.turnos-grid{grid-template-columns:1fr}.vista{position:static}.dos-col{grid-template-columns:1fr}}
+
+/* 11 · contacto */
+.contacto{padding:6rem 0;background:var(--grafito);color:var(--crema)}
+.contacto-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.mapa{position:relative;aspect-ratio:3/4;max-width:420px;justify-self:center;width:100%}
+.mapa-recorte{position:absolute;inset:0;border-radius:999px 999px 26px 26px;overflow:hidden;background:var(--grafito-3)}
+.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(.35) sepia(.15)}
+.mapa svg{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);overflow:visible;pointer-events:none;filter:drop-shadow(0 0 10px rgb(246 220 150/.85))}
+.mapa svg path{fill:none;stroke:#fbe7b0;stroke-width:2.5;stroke-dasharray:1}
+.mov .mapa svg path{stroke-dashoffset:calc(1 - min(1, var(--p) * 1.3))}
+.datos{list-style:none;padding:0;margin:1.6rem 0;display:grid;gap:1.1rem}
+.datos li{display:grid;grid-template-columns:26px 1fr;gap:.8rem}
+.datos svg{width:22px;height:22px;color:var(--oro);margin-top:.2rem}
+.datos a{color:var(--oro-claro)}
+.datos small{color:#c8c0ad}
+@media (max-width:860px){.contacto-grid{grid-template-columns:1fr}}
+
+/* pie */
+.pie{background:#141c18;color:#cfc7b4;padding:4rem 0 6rem;overflow:hidden;text-align:center}
+.pie-marca{font:400 clamp(3rem,13vw,10rem)/1 var(--f-marca);letter-spacing:.12em;color:var(--oro-claro);margin:0}
+.pie-reflejo{font:400 clamp(3rem,13vw,10rem)/1 var(--f-marca);letter-spacing:.12em;color:var(--oro);transform:scaleY(-1);opacity:.18;height:.55em;overflow:hidden;-webkit-mask-image:linear-gradient(transparent 30%,#000);mask-image:linear-gradient(transparent 30%,#000);filter:blur(1px)}
+.mov .pie-reflejo{opacity:calc(.05 + .2 * var(--p));filter:blur(calc((1 - var(--p)) * 6px))}
+.pie p{margin:.4rem 0;font-size:.9rem}
+.pie a{color:var(--oro-claro)}
+
+/* globo de WhatsApp */
+.wa-globo{position:fixed;right:18px;bottom:22px;z-index:50;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;text-decoration:none;background:radial-gradient(circle at 32% 28%,#fff7da 0 8%,#ecd17a 24%,#b48b2f 62%,#6b501a 100%);box-shadow:0 12px 28px -8px rgb(0 0 0/.55),0 0 18px rgb(246 220 150/.5);transform-origin:50% 140%;transform:rotate(var(--rot,0deg));transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.wa-globo::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:22px;background:linear-gradient(#e7d6a8,transparent)}
+.wa-globo svg{width:30px;height:30px;color:#1d2723}
+.wa-globo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* fundido para quien pide menos movimiento */
+.js:not(.mov) .aparece{opacity:0;transition:opacity .9s ease}
+.js:not(.mov) .aparece.visto{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .wa-globo{transition:none;transform:none}
+  .halo path{animation:none}
+}
+.wa-globo{transition:opacity .25s}.wa-globo.oculto{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<p class="aviso">Demo de muestra, no es el sitio oficial de Euphoria Beauty Studio.</p>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="forma-espejo" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.0033333,0.0019231)" d="M150 8C226 8 262 60 256 128C250 192 206 214 210 270C214 330 268 352 262 420C256 486 212 514 150 514C88 514 44 486 38 420C32 352 86 330 90 270C94 214 50 192 44 128C38 60 74 8 150 8Z"/>
+    </clipPath>
+    <symbol id="hojas" viewBox="0 0 40 34"><path d="M20 32C10 30 4 20 6 8C14 11 20 20 20 32Z"/><path d="M20 32C21 18 26 8 34 2C37 14 33 28 20 32Z"/><path d="M21.5 29.5C24 22 27 14 33 4"/></symbol>
+  </defs>
+</svg>
+
+<header class="cabecera">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="Euphoria Beauty Studio, inicio">
+      <span class="hojas" aria-hidden="true">
+        <svg viewBox="0 0 40 34" fill="none" stroke="#c9a44e" stroke-width="1.5"><use href="#hojas"/></svg>
+        <svg class="llenas" viewBox="0 0 40 34" fill="#c9a44e" stroke="#ecd395" stroke-width="1.5"><use href="#hojas"/></svg>
+      </span>
+      <span class="marca-texto"><b>EUPHORIA</b><small>BEAUTY STUDIO</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul class="menu">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#el-lugar">El estudio</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#regalo">Tarjeta de regalo</a></li>
+        <li><a href="#contacto">Cómo llegar</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-oro btn-chico" href="#turnos">Reservá</a>
+  </div>
+</header>
+
+<main id="contenido">
+<!-- 1 · Portada: el espejo de luz del local -->
+<section class="portada" id="inicio" data-p="pin" aria-labelledby="titulo-portada">
+  <div class="portada-fija">
+    <span class="esfera e-oro" style="--t:46px;--v:260;left:8%;top:70%" aria-hidden="true"></span>
+    <span class="esfera e-verde e-lejos" style="--t:26px;--v:120;left:44%;top:18%" aria-hidden="true"></span>
+    <span class="esfera e-perla" style="--t:34px;--v:340;left:52%;top:82%" aria-hidden="true"></span>
+    <span class="esfera e-oro e-lejos" style="--t:22px;--v:90;left:90%;top:12%" aria-hidden="true"></span>
+    <span class="esfera e-verde" style="--t:40px;--v:300;left:88%;top:64%" aria-hidden="true"></span>
+    <span class="esfera e-oro" style="--t:30px;--v:200;left:62%;top:40%" aria-hidden="true"></span>
+    <div class="contenedor portada-grid">
+      <div class="portada-texto">
+        <p class="rotulo">Tu momento de bienestar · Caballito</p>
+        <h1 id="titulo-portada">Una experiencia completa de <em>belleza &amp; bienestar</em></h1>
+        <p class="bajada">Faciales, corporales, masajes, uñas y pestañas en un estudio cálido sobre Av. Rivadavia, frente a Parque Rivadavia.</p>
+        <div class="acciones">
+          <a class="btn btn-oro" href="#turnos">Reservá tu turno</a>
+          <a class="btn btn-linea" href="#regalo">Regalá una experiencia</a>
+        </div>
+        <a class="sello" href="#opiniones"><b>4,8</b><span class="estrellas-mini" aria-hidden="true">★★★★★</span><span>93 reseñas en Google</span></a>
+      </div>
+      <div class="espejo-zona">
+        <div class="pared-luz" aria-hidden="true"></div>
+        <figure class="espejo" style="margin:0">
+          <div class="espejo-marco"><img src="img/sala-espejo.webp" srcset="img/sala-espejo-sm.webp 420w, img/sala-espejo.webp 755w" sizes="(max-width:760px) 38vw, 360px" width="755" height="1120" alt="Sala de espera de Euphoria: espejo ondulado con luz cálida, globos dorados, verdes y blancos, sillón gris y una figura de Buda" fetchpriority="high"></div>
+          <svg class="halo" viewBox="0 0 300 520" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M150 8C226 8 262 60 256 128C250 192 206 214 210 270C214 330 268 352 262 420C256 486 212 514 150 514C88 514 44 486 38 420C32 352 86 330 90 270C94 214 50 192 44 128C38 60 74 8 150 8Z"/></svg>
+          <span class="palabra-espejo" aria-hidden="true">EUPHORIA</span>
+          <div class="reflejo" aria-hidden="true"><div class="espejo-marco"><img src="img/sala-espejo-sm.webp" width="420" height="623" alt=""></div></div>
+          <figcaption class="nota-foto">Foto del estudio (Google)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Lo que dicen -->
+<section class="franja-citas" aria-label="Opiniones de Google">
+  <ul class="contenedor">
+    <li class="aparece"><figure style="margin:0"><blockquote>“Apenas entras a este lugar se siente la buena energía. Las chicas que atienden son muy amables.”</blockquote><figcaption>Pao · Opinión de Google</figcaption></figure></li>
+    <li class="aparece"><figure style="margin:0"><blockquote>“Me hice masajes y fueron muy profesionales tanto en el servicio como en cumplir con el turno… el lugar muy lindo.”</blockquote><figcaption>Mina · Opinión de Google</figcaption></figure></li>
+    <li class="aparece"><figure style="margin:0"><blockquote>“Es muy buen lugar, lo recomiendo 100%.”</blockquote><figcaption>Micaela · Opinión de Google</figcaption></figure></li>
+  </ul>
+</section>
+
+<!-- 3 · Cinta que corre por la curva del espejo -->
+<div class="cinta" data-p="pass" aria-hidden="true">
+  <svg viewBox="0 0 1200 150" preserveAspectRatio="xMidYMid slice">
+    <path id="curva" class="linea-cinta" d="M-600 90C-450 20-300 20-150 90S150 160 300 90 600 20 750 90 1050 160 1200 90 1500 20 1650 90 1950 160 2100 90"/>
+    <text><textPath id="cinta-texto" href="#curva" startOffset="12%">faciales ✦ corporales ✦ masajes ✦ drenaje linfático ✦ uñas ✦ pestañas y cejas ✦ depilación definitiva ✦ faciales ✦ corporales ✦ masajes ✦ drenaje linfático ✦ uñas ✦ pestañas y cejas ✦ depilación definitiva ✦</textPath></text>
+  </svg>
+</div>
+
+<!-- 4 · ¿Qué querés hoy? -->
+<section class="servicios" id="servicios" data-p="in" aria-labelledby="titulo-servicios">
+  <div class="contenedor">
+    <div class="cab-sec">
+      <div>
+        <p class="rotulo">Servicios</p>
+        <h2 id="titulo-servicios" class="junta" data-p="in">¿Qué querés hoy?</h2>
+      </div>
+      <div class="cifras" role="group" aria-label="34 tratamientos en 7 categorías">
+        <div class="cifra"><b data-cuenta="34" data-dec="0">34</b><span>tratamientos</span></div>
+        <div class="cifra"><b data-cuenta="7" data-dec="0">7</b><span>categorías</span></div>
+      </div>
+    </div>
+    <div class="pestanias" role="group" aria-label="Elegí una categoría">
+      <button class="pestania" type="button" data-cat="faciales" aria-pressed="true" aria-controls="panel-faciales" style="--i:0">Faciales</button>
+      <button class="pestania" type="button" data-cat="corporales" aria-pressed="false" aria-controls="panel-corporales" style="--i:1">Corporales</button>
+      <button class="pestania" type="button" data-cat="masajes" aria-pressed="false" aria-controls="panel-masajes" style="--i:2">Masajes</button>
+      <button class="pestania" type="button" data-cat="drenaje" aria-pressed="false" aria-controls="panel-drenaje" style="--i:3">Drenaje linfático</button>
+      <button class="pestania" type="button" data-cat="unias" aria-pressed="false" aria-controls="panel-unias" style="--i:4">Uñas</button>
+      <button class="pestania" type="button" data-cat="pestanias" aria-pressed="false" aria-controls="panel-pestanias" style="--i:5">Pestañas y cejas</button>
+      <button class="pestania" type="button" data-cat="depilacion" aria-pressed="false" aria-controls="panel-depilacion" style="--i:6">Depilación definitiva</button>
+    </div>
+    <div class="panel" id="panel-faciales" role="region" aria-labelledby="t-faciales">
+      <figure class="panel-foto" style="margin:0"><img src="img/facial-dermapen.webp" width="517" height="416" loading="lazy" alt="Tratamiento facial con dermapen"><figcaption class="nota-foto">Imagen de su web</figcaption></figure>
+      <div>
+        <h3 id="t-faciales">Faciales</h3>
+        <p class="intro">Limpiezas, peelings y aparatología para una piel más saludable, hidratada y luminosa.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Limpieza facial + dermaplaning / dermapen</strong><small>Una piel más saludable e hidratada</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:0" aria-label="Pedir turno: Limpieza facial + dermaplaning / dermapen">Pedir</a></li>
+        <li style="--i:1"><div><strong>Dermapen con exosomas y péptidos</strong><small>Piel luminosa</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:1" aria-label="Pedir turno: Dermapen con exosomas y péptidos">Pedir</a></li>
+        <li style="--i:2"><div><strong>Facial premium con radiofrecuencia</strong><small>Estimula el colágeno, efecto tensor, firmeza</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:2" aria-label="Pedir turno: Facial premium con radiofrecuencia">Pedir</a></li>
+        <li style="--i:3"><div><strong>Tratamiento facial coreano</strong><small>Tratamiento premium</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:3" aria-label="Pedir turno: Tratamiento facial coreano">Pedir</a></li>
+        <li style="--i:4"><div><strong>Peeling químico</strong><small>Exfoliación profunda</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:4" aria-label="Pedir turno: Peeling químico">Pedir</a></li>
+        <li style="--i:5"><div><strong>Peeling enzimático facial</strong><small>Renová tu piel</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:5" aria-label="Pedir turno: Peeling enzimático facial">Pedir</a></li>
+        <li style="--i:6"><div><strong>Limpieza facial completa</strong><small>Revitalizá tu piel con brillo saludable</small></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="faciales:6" aria-label="Pedir turno: Limpieza facial completa">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" id="panel-corporales" role="region" aria-labelledby="t-corporales">
+      <figure class="panel-foto" style="margin:0"><img src="img/corporal.webp" width="700" height="679" loading="lazy" alt="Tratamiento corporal con barro en la espalda"><figcaption class="nota-foto">Imagen de su web</figcaption></figure>
+      <div>
+        <h3 id="t-corporales">Corporales</h3>
+        <p class="intro">Maderoterapia, cavitación, radiofrecuencia, criolipólisis plana y Mio Up.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Maderoterapia con cavitador / radiofrecuencia</strong><small>Tratamiento premium</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="corporales:0" aria-label="Pedir turno: Maderoterapia con cavitador / radiofrecuencia">Pedir</a></li>
+        <li style="--i:1"><div><strong>Limpieza de glúteos / espalda con dermapen</strong><small>Renovate para este verano</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="corporales:1" aria-label="Pedir turno: Limpieza de glúteos / espalda con dermapen">Pedir</a></li>
+        <li style="--i:2"><div><strong>Corporal con cavitador / radiofrecuencia</strong><small>Para grasa localizada</small></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="corporales:2" aria-label="Pedir turno: Corporal con cavitador / radiofrecuencia">Pedir</a></li>
+        <li style="--i:3"><div><strong>Maderoterapia</strong></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="corporales:3" aria-label="Pedir turno: Maderoterapia">Pedir</a></li>
+        <li style="--i:4"><div><strong>Criolipólisis plana</strong></div><span class="dura">40 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="corporales:4" aria-label="Pedir turno: Criolipólisis plana">Pedir</a></li>
+        <li style="--i:5"><div><strong>Mio Up</strong><small>Tonifica, afirma y modela los músculos</small></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="corporales:5" aria-label="Pedir turno: Mio Up">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" id="panel-masajes" role="region" aria-labelledby="t-masajes">
+      <figure class="panel-foto" style="margin:0"><img src="img/masaje.webp" width="700" height="736" loading="lazy" alt="Masaje relajante en camilla"><figcaption class="nota-foto">Imagen de su web</figcaption></figure>
+      <div>
+        <h3 id="t-masajes">Masajes</h3>
+        <p class="intro">Descontracturantes, relajantes, reductores, con piedras calientes y reflexología.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Masajes descontracturantes / relajantes</strong></div><span class="dura">50 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="masajes:0" aria-label="Pedir turno: Masajes descontracturantes / relajantes">Pedir</a></li>
+        <li style="--i:1"><div><strong>Masajes reductores</strong></div><span class="dura">50 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="masajes:1" aria-label="Pedir turno: Masajes reductores">Pedir</a></li>
+        <li style="--i:2"><div><strong>Masaje de espalda y cervical</strong></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="masajes:2" aria-label="Pedir turno: Masaje de espalda y cervical">Pedir</a></li>
+        <li style="--i:3"><div><strong>Masajes con piedras calientes</strong></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="masajes:3" aria-label="Pedir turno: Masajes con piedras calientes">Pedir</a></li>
+        <li style="--i:4"><div><strong>Reflexología podal</strong></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="masajes:4" aria-label="Pedir turno: Reflexología podal">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" id="panel-drenaje" role="region" aria-labelledby="t-drenaje">
+      <figure class="panel-foto" style="margin:0"><img src="img/drenaje.webp" width="600" height="600" loading="lazy" alt="Drenaje linfático en piernas"><figcaption class="nota-foto">Imagen de su web</figcaption></figure>
+      <div>
+        <h3 id="t-drenaje">Drenaje linfático</h3>
+        <p class="intro">Eliminá líquidos y tensiones.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Drenaje linfático facial</strong></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="drenaje:0" aria-label="Pedir turno: Drenaje linfático facial">Pedir</a></li>
+        <li style="--i:1"><div><strong>Drenaje linfático corporal</strong></div><span class="dura">50 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="drenaje:1" aria-label="Pedir turno: Drenaje linfático corporal">Pedir</a></li>
+        <li style="--i:2"><div><strong>Drenaje post operatorio con ultrasonido</strong></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="drenaje:2" aria-label="Pedir turno: Drenaje post operatorio con ultrasonido">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" id="panel-unias" role="region" aria-labelledby="t-unias">
+      <figure class="panel-foto" style="margin:0"><img src="img/unas-negras-sm.webp" width="440" height="437" loading="lazy" alt="Uñas almendradas con francesa negra"><figcaption class="nota-foto">Trabajo publicado por Euphoria</figcaption></figure>
+      <div>
+        <h3 id="t-unias">Uñas</h3>
+        <p class="intro">Clásica, semipermanente, kapping y más. Tenemos el estilo ideal para vos.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Esmaltado semipermanente de manos</strong></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="unias:0" aria-label="Pedir turno: Esmaltado semipermanente de manos">Pedir</a></li>
+        <li style="--i:1"><div><strong>Kapping gel</strong></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="unias:1" aria-label="Pedir turno: Kapping gel">Pedir</a></li>
+        <li style="--i:2"><div><strong>Esculpidas (set completo) + esmaltado</strong></div><span class="dura">1 h 30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="unias:2" aria-label="Pedir turno: Esculpidas (set completo) + esmaltado">Pedir</a></li>
+        <li style="--i:3"><div><strong>Pedicura premium + semipermanente</strong></div><span class="dura">1 h 30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="unias:3" aria-label="Pedir turno: Pedicura premium + semipermanente">Pedir</a></li>
+        <li style="--i:4"><div><strong>Belleza de pies semipermanente</strong></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="unias:4" aria-label="Pedir turno: Belleza de pies semipermanente">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" id="panel-pestanias" role="region" aria-labelledby="t-pestanias">
+      <figure class="panel-foto" style="margin:0"><img src="img/pestanas-fox.webp" width="600" height="600" loading="lazy" alt="Ojo con extensiones de pestañas efecto foxy"><figcaption class="nota-foto">Imagen de su web</figcaption></figure>
+      <div>
+        <h3 id="t-pestanias">Pestañas y cejas</h3>
+        <p class="intro">Diseño de pestañas personalizado: todos los estilos y efectos según tu mirada.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Extensión de pestañas clásicas</strong></div><span class="dura">1 h 30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:0" aria-label="Pedir turno: Extensión de pestañas clásicas">Pedir</a></li>
+        <li style="--i:1"><div><strong>Extensión de pestañas volumen medio</strong></div><span class="dura">1 h 30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:1" aria-label="Pedir turno: Extensión de pestañas volumen medio">Pedir</a></li>
+        <li style="--i:2"><div><strong>Extensión de pestañas 3D</strong></div><span class="dura">1 h 30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:2" aria-label="Pedir turno: Extensión de pestañas 3D">Pedir</a></li>
+        <li style="--i:3"><div><strong>Extensión de pestañas efecto foxy</strong></div><span class="dura">1 h 30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:3" aria-label="Pedir turno: Extensión de pestañas efecto foxy">Pedir</a></li>
+        <li style="--i:4"><div><strong>Pestañas efecto rímel</strong></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:4" aria-label="Pedir turno: Pestañas efecto rímel">Pedir</a></li>
+        <li style="--i:5"><div><strong>Lifting de pestañas coreano</strong><small>Modela y cuida tus pestañas naturales</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:5" aria-label="Pedir turno: Lifting de pestañas coreano">Pedir</a></li>
+        <li style="--i:6"><div><strong>Laminado de cejas</strong></div><span class="dura">30 min</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="pestanias:6" aria-label="Pedir turno: Laminado de cejas">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel" id="panel-depilacion" role="region" aria-labelledby="t-depilacion">
+      <figure class="panel-foto" style="margin:0"><img src="img/cabina-arco-sm.webp" width="640" height="441" loading="lazy" alt="Cabina de Euphoria con espejo en arco iluminado"><figcaption class="nota-foto">Foto del estudio (Google)</figcaption></figure>
+      <div>
+        <h3 id="t-depilacion">Depilación definitiva</h3>
+        <p class="intro">Tienen fechas de depilación definitiva láser en el estudio: consultá la próxima por WhatsApp.</p>
+        <ul class="lista">
+        <li style="--i:0"><div><strong>Depilación definitiva (láser)</strong><small>Por fechas en el estudio</small></div><span class="dura">1 h</span><a class="btn btn-linea btn-chico" href="#turnos" data-srv="depilacion:0" aria-label="Pedir turno: Depilación definitiva (láser)">Pedir</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="promo"><strong>Sin precios fijos en la web:</strong> consultá y reservá por WhatsApp. Hay promo pagando en efectivo o transferencia.</p>
+  </div>
+</section>
+
+<!-- 5 · Prendé la luz -->
+<section class="luz" id="el-lugar" data-p="pin" aria-labelledby="titulo-luz">
+  <div class="luz-fija">
+    <div class="luz-escena">
+      <div class="luz-cab contenedor">
+        <p class="rotulo">El estudio</p>
+        <h2 id="titulo-luz">Un espacio donde llegás y te relajás</h2>
+        <button class="interruptor" type="button" aria-pressed="false" id="interruptor"><span class="foco" aria-hidden="true"></span>Prender la luz</button>
+      </div>
+      <figure class="luz-cuadro" style="margin:0">
+        <img src="img/cabina-arco.webp" srcset="img/cabina-arco-sm.webp 640w, img/cabina-arco.webp 1200w" sizes="(max-width:760px) 92vw, 1060px" width="1200" height="827" loading="lazy" alt="Cabina de Euphoria con espejo en arco iluminado, panel de listones de madera, pared símil mármol, camilla y enredaderas">
+        <div class="calidez" aria-hidden="true"></div>
+        <div class="sombra" aria-hidden="true"></div>
+        <svg class="arco-led" viewBox="0 0 1200 827" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M8 722L8 246A132 132 0 0 1 272 246L272 722Z"/></svg>
+        <figcaption class="nota-foto">Foto del estudio (Google)</figcaption>
+      </figure>
+      <p class="luz-textos"><span style="--i:0">Luz cálida</span><span style="--i:1">Tu momento de bienestar</span><span style="--i:2">Frente a Parque Rivadavia</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Uñas -->
+<section class="unias" aria-labelledby="titulo-unias">
+  <div class="contenedor unias-grid">
+    <div>
+      <figure class="ad" data-p="pass" id="ad" style="margin:0">
+        <div class="ad-capa ad-antes"><img src="img/unas-antes.webp" width="700" height="850" loading="lazy" alt="Antes: uñas largas plateadas y negras con diseños"></div>
+        <div class="ad-capa ad-despues"><img src="img/unas-despues.webp" width="700" height="850" loading="lazy" alt="Después: uñas almendradas en violeta marmolado con borde dorado"></div>
+        <div class="ad-etiquetas" aria-hidden="true"><span>Después</span><span>Antes</span></div>
+        <figcaption class="nota-foto">Trabajo publicado por Euphoria</figcaption>
+      </figure>
+      <button class="interruptor" type="button" id="ver-antes" aria-pressed="false" style="color:var(--tinta);border-color:var(--oro-osc)"><span class="foco" aria-hidden="true"></span>Ver solo el antes</button>
+    </div>
+    <div class="aparece">
+      <p class="rotulo">Manicura y uñas</p>
+      <h2 id="titulo-unias" class="junta" data-p="in">Tenemos el estilo ideal para vos</h2>
+      <p>Clásica, semipermanente, kapping, esculpidas y pedicura premium. Bajá y mirá cómo cambia un diseño de punta a punta.</p>
+      <div class="espejos-chicos">
+        <div class="marco-espejo" data-p="pass"><div class="recorte"><img src="img/unas-francesitas-sm.webp" width="420" height="625" loading="lazy" alt="Uñas cuadradas francesitas con punta blanca"></div></div>
+        <div class="marco-espejo" data-p="pass"><div class="recorte"><img src="img/unas-negras-sm.webp" width="440" height="437" loading="lazy" alt="Uñas almendradas con francesa negra y detalles de cebra"></div></div>
+      </div>
+      <p style="margin-top:1.4rem"><a class="btn btn-oro" href="#turnos" data-elegir="unias">Quiero turno de uñas</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Umbral -->
+<div class="umbral" data-p="in" aria-hidden="true">
+  <span class="esfera e-oro" style="--t:38px;--v:160;left:12%;top:70%"></span>
+  <span class="esfera e-perla e-lejos" style="--t:24px;--v:90;left:80%;top:30%"></span>
+  <span class="esfera e-verde" style="--t:30px;--v:220;left:70%;top:78%"></span>
+  <p class="clara">Tu momento de bienestar</p>
+  <p class="oscura">Tu momento de bienestar</p>
+</div>
+
+<!-- 8 · Opiniones -->
+<section class="opiniones oscuro" id="opiniones" data-p="in" aria-labelledby="titulo-op">
+  <div class="contenedor op-grid">
+    <div class="op-datos">
+      <p class="rotulo">Opiniones de Google</p>
+      <h2 id="titulo-op" class="nota-grande"><span data-cuenta="4.8" data-dec="1">4,8</span><span class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"> de 5 estrellas</span></h2>
+      <div class="estrellas" aria-hidden="true">
+        <svg class="estrella" style="--i:0" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+        <svg class="estrella" style="--i:1" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+        <svg class="estrella" style="--i:2" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+        <svg class="estrella" style="--i:3" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+        <svg class="estrella" style="--i:4" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>
+      </div>
+      <p><b data-cuenta="93" data-dec="0">93</b> reseñas, <b data-cuenta="88" data-dec="0">88</b> con 5 estrellas.</p>
+      <p>Lo que más nombran: los <b>masajes</b>, el <b>trabajo</b> y lo <b>profesional</b>.</p>
+      <p style="margin-top:1.4rem"><a class="btn btn-linea" style="color:var(--oro-claro)" href="https://www.google.com/maps/search/?api=1&amp;query=Euphoria%20Beauty%20Studio%20Av.%20Rivadavia%204990" target="_blank" rel="noopener">Ver todas en Google</a></p>
+    </div>
+    <ul class="citas">
+      <li><figure class="cita" data-p="pass" style="margin:0"><blockquote>“Excelente atención! Me hice masajes y fueron muy profesionales tanto en el servicio como en cumplir con el turno, la atención y la profesional, el lugar muy lindo.”</blockquote><figcaption>Mina · Opinión de Google</figcaption></figure></li>
+      <li><figure class="cita" data-p="pass" style="margin:0"><blockquote>“Apenas entras a este lugar se siente la buena energía. Las chicas que atienden son muy amables y los servicios que ofrecen excelentes.”</blockquote><figcaption>Pao · Opinión de Google</figcaption></figure></li>
+      <li><figure class="cita" data-p="pass" style="margin:0"><blockquote>“Excelente servicio, la mejor actitud del staff y buenos precios.”</blockquote><figcaption>Opinión de Google</figcaption></figure></li>
+      <li><figure class="cita" data-p="pass" style="margin:0"><blockquote>“Excelente atención y buenísimo masajes.”</blockquote><figcaption>Opinión de Google</figcaption></figure></li>
+      <li class="ancha"><figure class="cita" data-p="pass" style="margin:0"><blockquote>“La atención es excelente, es un espacio donde llegás y te relajás automáticamente. Definitivamente volveré.”</blockquote><figcaption>Fatima · Testimonio de su web</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 · Tarjeta de regalo -->
+<section class="regalo" id="regalo" aria-labelledby="titulo-regalo">
+  <span class="esfera e-oro" style="--t:44px;--v:0;left:4%;top:12%" aria-hidden="true"></span>
+  <span class="esfera e-verde e-lejos" style="--t:28px;--v:0;left:92%;top:78%" aria-hidden="true"></span>
+  <div class="contenedor regalo-grid">
+    <div class="tarjeta" data-p="in" role="img" aria-label="Tarjeta de regalo dorada de Euphoria Beauty Studio">
+      <div class="tarjeta-sup">
+        <svg class="hojitas" viewBox="0 0 40 34" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M20 32C10 30 4 20 6 8C14 11 20 20 20 32Z"/><path pathLength="1" vector-effect="non-scaling-stroke" d="M20 32C21 18 26 8 34 2C37 14 33 28 20 32Z"/><path pathLength="1" vector-effect="non-scaling-stroke" d="M21.5 29.5C24 22 27 14 33 4"/></svg>
+        <div class="tarjeta-marca">EUPHORIA<small>BEAUTY STUDIO</small></div>
+      </div>
+      <div>
+        <div class="tarjeta-titulo">Tarjeta de regalo</div>
+        <p class="tarjeta-frase">Regalate bienestar, belleza y un momento de desconexión.</p>
+      </div>
+    </div>
+    <div class="aparece">
+      <p class="rotulo">Para regalar</p>
+      <h2 id="titulo-regalo" class="junta" data-p="in">Regalá una experiencia</h2>
+      <p>“Que esta experiencia te recuerde lo valiosa y especial que sos.” Elegí un monto o un tratamiento y armamos la tarjeta por WhatsApp.</p>
+      <div class="montos" role="group" aria-label="Montos de la tarjeta de regalo">
+        <button class="monto" type="button" data-monto="$50.000">$50.000</button>
+        <button class="monto" type="button" data-monto="$60.000">$60.000</button>
+        <button class="monto" type="button" data-monto="$100.000">$100.000</button>
+        <button class="monto" type="button" data-monto="$150.000">$150.000</button>
+        <button class="monto" type="button" data-monto="$200.000">$200.000</button>
+      </div>
+      <a class="btn btn-oro" href="#turnos" id="ir-regalo">Armar mi tarjeta de regalo</a>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · Turnos -->
+<section class="turnos" id="turnos" aria-labelledby="titulo-turnos">
+  <div class="contenedor turnos-grid">
+    <div>
+      <p class="rotulo">Turnos por WhatsApp</p>
+      <h2 id="titulo-turnos" class="junta" data-p="in">Pedí tu turno</h2>
+      <p>Completá lo que sepas y se abre WhatsApp con el mensaje listo. Podés venir con alguien: el turno de a dos calcula cuánto dura la visita.</p>
+      <form id="form-turno" novalidate>
+        <label>Tu nombre<input id="nombre" name="nombre" autocomplete="given-name" required></label>
+        <fieldset>
+          <legend>¿Para quién es?</legend>
+          <div class="modos" role="group" aria-label="¿Para quién es?">
+            <button class="modo" type="button" data-modo="yo" aria-pressed="true">Para mí</button>
+            <button class="modo" type="button" data-modo="dos" aria-pressed="false">Para mí y alguien más</button>
+            <button class="modo" type="button" data-modo="regalo" aria-pressed="false">Es un regalo</button>
+          </div>
+        </fieldset>
+        <div class="dos-col">
+          <label><span id="lbl-cat1">Categoría</span><select id="cat1" name="cat1"></select></label>
+          <label><span id="lbl-srv1">Tratamiento</span><select id="srv1" name="srv1"></select></label>
+        </div>
+        <div class="caja" id="caja-dos" hidden>
+          <h3>Turno de a dos</h3>
+          <label>Nombre de quien te acompaña<input id="nombre2" name="nombre2"></label>
+          <div class="dos-col">
+            <label>Categoría<select id="cat2" name="cat2"></select></label>
+            <label>Tratamiento<select id="srv2" name="srv2"></select></label>
+          </div>
+          <div class="radios" role="radiogroup" aria-label="¿Cómo lo hacen?">
+            <label><input type="radio" name="como" value="juntas" checked> Al mismo tiempo</label>
+            <label><input type="radio" name="como" value="seguidas"> Una después de la otra</label>
+          </div>
+          <p class="reloj" id="reloj" aria-live="polite"></p>
+        </div>
+        <div class="caja" id="caja-regalo" hidden>
+          <h3>Tarjeta de regalo</h3>
+          <div class="dos-col">
+            <label>¿Para quién?<input id="para" name="para"></label>
+            <label>Monto<select id="monto" name="monto"><option value="">Por el tratamiento elegido</option><option>$50.000</option><option>$60.000</option><option>$100.000</option><option>$150.000</option><option>$200.000</option></select></label>
+          </div>
+          <label>Dedicatoria (opcional)<textarea id="dedicatoria" name="dedicatoria" maxlength="240"></textarea></label>
+        </div>
+        <div class="dos-col" id="cuando">
+          <label>Día preferido<input type="date" id="dia" name="dia"></label>
+          <label>Horario<select id="franja" name="franja"><option value="">Cualquier horario</option><option>Mañana</option><option>Tarde</option><option>Noche</option></select></label>
+        </div>
+        <label>Algo más (opcional)<textarea id="comentario" name="comentario" maxlength="300"></textarea></label>
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn btn-oro" type="submit">Enviar por WhatsApp</button>
+      </form>
+    </div>
+    <aside class="vista" aria-label="Vista previa del mensaje">
+      <h3>Así llega tu mensaje</h3>
+      <div class="burbuja" id="vista" aria-live="polite"></div>
+      <small>Se envía a Euphoria (+54 9 11 2684-2445). Hoy también reservan online desde su web.</small>
+    </aside>
+  </div>
+</section>
+
+<!-- 11 · Contacto -->
+<section class="contacto oscuro" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="contenedor contacto-grid">
+    <div class="mapa" data-p="in">
+      <div class="mapa-recorte"><iframe src="https://maps.google.com/maps?q=Av.%20Rivadavia%204990%2C%20Caballito%2C%20CABA&amp;z=16&amp;output=embed" loading="lazy" title="Mapa: Euphoria Beauty Studio, Av. Rivadavia 4990, Caballito" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <svg viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M3 397L3 150A147 147 0 0 1 297 150L297 397Z"/></svg>
+    </div>
+    <div class="aparece">
+      <p class="rotulo">Cómo llegar</p>
+      <h2 id="titulo-contacto" class="junta" data-p="in">Visitanos en Caballito</h2>
+      <ul class="datos">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Av. Rivadavia 4990, 7.º C, Caballito<br><small>Frente a Parque Rivadavia · entrada accesible para silla de ruedas (según Google)</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Lunes a viernes de 9 a 22 · sábados de 8 a 22 · domingos de 8 a 14<br><small>Horario de su web. Consultá feriados por WhatsApp.</small></span></li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span><a href="https://wa.me/5491126842445?text=Hola%20Euphoria%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">11 2684-2445</a> (WhatsApp)</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><a href="mailto:euphoriabsads@gmail.com">euphoriabsads@gmail.com</a></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span><a href="https://www.instagram.com/euphoria.estetica.ok/" target="_blank" rel="noopener">@euphoria.estetica.ok</a></span></li>
+      </ul>
+      <a class="btn btn-oro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Av.%20Rivadavia%204990%2C%20Caballito%2C%20CABA" target="_blank" rel="noopener">Cómo llegar</a>
+      <p style="margin-top:2rem;color:#c8c0ad;font-size:.92rem">¿Sos profesional de la belleza? Si querés formar parte de un equipo que valora el profesionalismo y la buena energía, escribinos a <a style="color:var(--oro-claro)" href="mailto:euphoriabsads@gmail.com?subject=Quiero%20sumarme%20al%20equipo">euphoriabsads@gmail.com</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie" data-p="in">
+  <p class="pie-marca">EUPHORIA</p>
+  <div class="pie-reflejo" aria-hidden="true">EUPHORIA</div>
+  <p>Beauty studio · Av. Rivadavia 4990, Caballito, CABA</p>
+  <p>Demo de muestra, no es el sitio oficial. Fotos tomadas de su web y de su ficha de Google.</p>
+</footer>
+
+<a class="wa-globo" href="https://wa.me/5491126842445?text=Hola%20Euphoria%2C%20quiero%20pedir%20un%20turno" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3z"/></svg><span>Escribinos por WhatsApp</span></a>
+
+<script>
+const D=[{"id":"faciales","nombre":"Faciales","items":[{"n":"Limpieza facial + dermaplaning / dermapen","m":60},{"n":"Dermapen con exosomas y péptidos","m":60},{"n":"Facial premium con radiofrecuencia","m":60},{"n":"Tratamiento facial coreano","m":60},{"n":"Peeling químico","m":60},{"n":"Peeling enzimático facial","m":60},{"n":"Limpieza facial completa","m":30}]},{"id":"corporales","nombre":"Corporales","items":[{"n":"Maderoterapia con cavitador / radiofrecuencia","m":60},{"n":"Limpieza de glúteos / espalda con dermapen","m":60},{"n":"Corporal con cavitador / radiofrecuencia","m":30},{"n":"Maderoterapia","m":60},{"n":"Criolipólisis plana","m":40},{"n":"Mio Up","m":30}]},{"id":"masajes","nombre":"Masajes","items":[{"n":"Masajes descontracturantes / relajantes","m":50},{"n":"Masajes reductores","m":50},{"n":"Masaje de espalda y cervical","m":30},{"n":"Masajes con piedras calientes","m":60},{"n":"Reflexología podal","m":30}]},{"id":"drenaje","nombre":"Drenaje linfático","items":[{"n":"Drenaje linfático facial","m":30},{"n":"Drenaje linfático corporal","m":50},{"n":"Drenaje post operatorio con ultrasonido","m":60}]},{"id":"unias","nombre":"Uñas","items":[{"n":"Esmaltado semipermanente de manos","m":60},{"n":"Kapping gel","m":60},{"n":"Esculpidas (set completo) + esmaltado","m":90},{"n":"Pedicura premium + semipermanente","m":90},{"n":"Belleza de pies semipermanente","m":30}]},{"id":"pestanias","nombre":"Pestañas y cejas","items":[{"n":"Extensión de pestañas clásicas","m":90},{"n":"Extensión de pestañas volumen medio","m":90},{"n":"Extensión de pestañas 3D","m":90},{"n":"Extensión de pestañas efecto foxy","m":90},{"n":"Pestañas efecto rímel","m":60},{"n":"Lifting de pestañas coreano","m":60},{"n":"Laminado de cejas","m":30}]},{"id":"depilacion","nombre":"Depilación definitiva","items":[{"n":"Depilación definitiva (láser)","m":60}]}];
+const raiz=document.documentElement;raiz.classList.add('js');
+const mov=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(mov)raiz.classList.add('mov');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WA='5491126842445';
+const fmt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min';
+
+/* títulos que se juntan: letra por letra */
+if(mov)$$('.junta').forEach(h=>{
+  const t=h.textContent.trim();h.setAttribute('aria-label',t);let n=0;
+  const pals=t.split(' ').map(w=>{const ls=[...w].map(c=>'<span class="le" style="--i:'+(n++)+'">'+c+'</span>').join('');n++;return '<span class="pal" aria-hidden="true">'+ls+'</span>'});
+  h.innerHTML=pals.join(' ');h.style.setProperty('--c',(n/2).toFixed(1));
+});
+
+/* motor de scroll: --p de 0 a 1 por bloque */
+const bloques=$$('[data-p]'),activos=new Set();
+const cb=new Map();
+function medir(el,r){
+  r=r||el.getBoundingClientRect();const vh=innerHeight,m=el.dataset.p;let p;
+  if(m==='pin'&&r.height-vh>80)p=-r.top/(r.height-vh);
+  else if(m==='pin')p=(vh*.15-r.top)/(vh*.85);
+  else if(m==='in')p=(vh-r.top)/(vh*.8);
+  else p=(vh-r.top)/(vh+r.height);
+  p=Math.min(1,Math.max(0,p));
+  const ps=p.toFixed(4);if(el._ps===ps)return;el._ps=ps;
+  el.style.setProperty('--p',ps);
+  const f=cb.get(el);if(f)f(p);
+}
+let pend=false,ultimo=scrollY,quieto,spUlt='',rotUlt='';
+const hojas=$$('.hojas');
+function cuadro(){
+  pend=false;
+  /* primero se lee todo, después se escribe (así el navegador no recalcula el diseño a cada bloque) */
+  const y=scrollY,alto=document.body.scrollHeight-innerHeight;
+  const lista=[...activos],rs=lista.map(e=>e.getBoundingClientRect());
+  lista.forEach((e,i)=>medir(e,rs[i]));
+  const sp=(alto>0?y/alto:0).toFixed(4);
+  if(sp!==spUlt){spUlt=sp;hojas.forEach(h=>h.style.setProperty('--sp',sp))}
+  const v=y-ultimo;ultimo=y;
+  const g=$('.wa-globo'),rot=Math.max(-16,Math.min(16,-v*.5)).toFixed(1)+'deg';
+  if(rot!==rotUlt){rotUlt=rot;g.style.setProperty('--rot',rot)}
+  clearTimeout(quieto);quieto=setTimeout(()=>{rotUlt='0deg';g.style.setProperty('--rot','0deg')},140);
+}
+if(mov){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){activos.add(e.target);medir(e.target)}else{activos.delete(e.target);medir(e.target)}}),{rootMargin:'25% 0px'});
+  bloques.forEach(b=>io.observe(b));
+  addEventListener('scroll',()=>{if(!pend){pend=true;requestAnimationFrame(cuadro)}},{passive:true});
+  addEventListener('resize',()=>bloques.forEach(b=>{b._ps=null;medir(b)}));
+  cuadro();
+}else{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}}),{threshold:.15});
+  $$('.aparece').forEach(a=>io.observe(a));
+}
+
+/* contadores atados al scroll */
+$$('[data-cuenta]').forEach(n=>{
+  const sec=n.closest('[data-p]');if(!mov||!sec)return;
+  const meta=parseFloat(n.dataset.cuenta),dec=+n.dataset.dec;
+  const prev=cb.get(sec);
+  cb.set(sec,p=>{prev&&prev(p);n.textContent=(meta*Math.min(1,p*1.4)).toFixed(dec).replace('.',',')});
+});
+/* pestañas que se encienden y líneas que se dibujan (servicios) */
+const secServ=document.getElementById('servicios');
+if(mov){const prevS=cb.get(secServ);cb.set(secServ,p=>{prevS&&prevS(p);const c=x=>Math.min(1,Math.max(0,x)).toFixed(3);
+  document.querySelectorAll('.pestania').forEach((t,i)=>t.style.setProperty('--on',c((p*10-i)*1.1)));
+  document.querySelectorAll('.panel:not([hidden]) .lista li').forEach((l,i)=>l.style.setProperty('--on',c((p*9-i*.7)*1.1)))})}
+/* cinta curva */
+const cinta=$('.cinta'),tp=$('#cinta-texto');
+if(cinta){const prev=cb.get(cinta);cb.set(cinta,p=>{prev&&prev(p);tp.setAttribute('startOffset',(4+p*26).toFixed(2)+'%')})}
+
+/* prendé la luz */
+const luz=$('.luz'),escena=$('.luz-escena'),inter=$('#interruptor');
+let prendida=!mov;
+inter.setAttribute('aria-pressed',prendida);
+cb.set(luz,p=>{escena.style.setProperty('--p',prendida?1:p)});
+if(mov)escena.style.setProperty('--p',0);
+inter.addEventListener('click',()=>{prendida=!prendida;inter.setAttribute('aria-pressed',prendida);
+  if(!mov)escena.style.setProperty('--p',prendida?1:.25);else{luz._ps=null;medir(luz)}});
+
+/* antes y después */
+const ad=$('#ad'),va=$('#ver-antes');
+va.addEventListener('click',()=>{const on=va.getAttribute('aria-pressed')!=='true';va.setAttribute('aria-pressed',on);ad.classList.toggle('ver-antes',on)});
+
+/* pestañas de servicios */
+const tabs=$$('.pestania');
+function verCat(id){tabs.forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===id));$$('.panel').forEach(p=>p.hidden=p.id!=='panel-'+id)}
+tabs.forEach(t=>t.addEventListener('click',()=>verCat(t.dataset.cat)));
+verCat(tabs[0].dataset.cat);
+
+/* precarga tranquila: al terminar de cargar, las fotos de más abajo se bajan y decodifican de a una, así no se traba al llegar */
+addEventListener('load',()=>{
+  const fotos=$$('img[loading=lazy]');
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,120));
+  (function sig(){
+    const im=fotos.shift();if(!im)return;
+    im.loading='eager';im.decoding='async';
+    const ok=()=>idle(sig);
+    if(im.decode)im.decode().then(ok,ok);else ok();
+  })();
+});
+
+/* en el celu el globo de WhatsApp se esconde mientras se llena el formulario (si no, tapa los campos y la vista previa) */
+(()=>{const g=$('.wa-globo'),fm=$('#form-turno'),mq=matchMedia('(max-width:899px)');
+  if(!g||!fm||!('IntersectionObserver' in window))return;
+  new IntersectionObserver(es=>g.classList.toggle('oculto',mq.matches&&es[0].isIntersecting),{rootMargin:'-10% 0px -10% 0px'}).observe(fm)})();
+
+/* formulario */
+const f=$('#form-turno'),cat1=$('#cat1'),srv1=$('#srv1'),cat2=$('#cat2'),srv2=$('#srv2');
+let modo='yo';
+function llenarCats(sel){sel.innerHTML=D.map(c=>'<option value="'+c.id+'">'+c.nombre+'</option>').join('')}
+function llenarSrv(cs,ss,extra){const c=D.find(x=>x.id===cs.value);ss.innerHTML=(extra?'<option value="">'+extra+'</option>':'')+c.items.map((s,i)=>'<option value="'+i+'">'+s.n+' · '+fmt(s.m)+'</option>').join('')}
+[ [cat1,srv1],[cat2,srv2] ].forEach(([c,s])=>{llenarCats(c);llenarSrv(c,s,'A definir en el estudio');c.addEventListener('change',()=>{llenarSrv(c,s,'A definir en el estudio');vista()})});
+const srvDe=(c,s)=>{const cat=D.find(x=>x.id===c.value);return s.value===''?null:cat.items[+s.value]};
+function ponerModo(m){modo=m;$$('.modo').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===m));
+  $('#caja-dos').hidden=m!=='dos';$('#caja-regalo').hidden=m!=='regalo';$('#cuando').hidden=m==='regalo';
+  $('#lbl-srv1').textContent=m==='regalo'?'Tratamiento a regalar':'Tratamiento';vista()}
+$$('.modo').forEach(b=>b.addEventListener('click',()=>ponerModo(b.dataset.modo)));
+const hoy=new Date();$('#dia').min=new Date(hoy.getTime()-hoy.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function fechaLinda(v){if(!v)return '';const [a,m,d]=v.split('-');const dt=new Date(+a,+m-1,+d);return dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})}
+function mensaje(){
+  const nom=$('#nombre').value.trim(),c1=D.find(x=>x.id===cat1.value),s1=srvDe(cat1,srv1);
+  const L=['Hola Euphoria! Soy '+(nom||'…')+'.'];
+  if(modo==='regalo'){
+    const para=$('#para').value.trim(),monto=$('#monto').value,ded=$('#dedicatoria').value.trim();
+    L.push('Quiero una tarjeta de regalo'+(para?' para '+para:'')+'.');
+    L.push(monto?'Monto: '+monto+'.':'Tratamiento: '+(s1?s1.n:c1.nombre+' (a definir)')+'.');
+    if(ded)L.push('Dedicatoria: "'+ded+'"');
+  }else{
+    L.push((modo==='dos'?'Quiero un turno de a dos.':'Quiero pedir un turno.'));
+    L.push('• '+(nom||'Yo')+': '+(s1?s1.n+' ('+fmt(s1.m)+')':c1.nombre+' (tratamiento a definir)'));
+    if(modo==='dos'){const n2=$('#nombre2').value.trim()||'Mi acompañante',s2=srvDe(cat2,srv2),c2=D.find(x=>x.id===cat2.value);
+      L.push('• '+n2+': '+(s2?s2.n+' ('+fmt(s2.m)+')':c2.nombre+' (tratamiento a definir)'));
+      const como=(f.querySelector('input[name="como"]:checked')||{}).value;L.push(como==='juntas'?'Si se puede, al mismo tiempo.':'Una después de la otra.');
+      const t=duracion();if(t)L.push('Tiempo aprox. de la visita: '+fmt(t)+'.')}
+    const dia=fechaLinda($('#dia').value),fr=$('#franja').value;
+    if(dia||fr)L.push('Me queda bien: '+[dia,fr&&fr.toLowerCase()].filter(Boolean).join(', ')+'.');
+  }
+  const com=$('#comentario').value.trim();if(com)L.push(com);
+  return L.join('\n');
+}
+function duracion(){const s1=srvDe(cat1,srv1),s2=srvDe(cat2,srv2);if(!s1||!s2)return 0;return (f.querySelector('input[name="como"]:checked')||{}).value==='juntas'?Math.max(s1.m,s2.m):s1.m+s2.m}
+function vista(){
+  $('#vista').textContent=mensaje();
+  if(modo==='dos'){const t=duracion(),s1=srvDe(cat1,srv1),s2=srvDe(cat2,srv2);
+    $('#reloj').innerHTML=t?'Tu visita dura aprox. <b>'+fmt(t)+'</b>'+((f.querySelector('input[name="como"]:checked')||{}).value==='juntas'?' (lo que dura el tratamiento más largo; depende de que haya dos profesionales libres).':' ('+fmt(s1.m)+' + '+fmt(s2.m)+').'):'Elegí los dos tratamientos y te calculo cuánto dura la visita.'}
+}
+f.addEventListener('input',vista);f.addEventListener('change',vista);
+f.addEventListener('submit',e=>{e.preventDefault();const err=$('#error');
+  if(!$('#nombre').value.trim()){err.textContent='Contanos tu nombre para el turno.';$('#nombre').focus();return}
+  if(modo==='regalo'&&!$('#monto').value&&!srvDe(cat1,srv1)){err.textContent='Elegí un monto o un tratamiento para la tarjeta de regalo.';$('#monto').focus();return}
+  err.textContent='';window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(mensaje()),'_blank','noopener')});
+function aTurnos(){$('#turnos').scrollIntoView({behavior:mov?'smooth':'auto'});setTimeout(()=>$('#nombre').focus({preventScroll:true}),mov?700:0)}
+$$('[data-srv]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const [c,i]=b.dataset.srv.split(':');if(modo==='regalo')ponerModo('yo');cat1.value=c;llenarSrv(cat1,srv1,'A definir en el estudio');srv1.value=i;vista();aTurnos()}));
+$$('[data-elegir]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();cat1.value=b.dataset.elegir;llenarSrv(cat1,srv1,'A definir en el estudio');vista();aTurnos()}));
+$$('.monto').forEach(b=>b.addEventListener('click',()=>{ponerModo('regalo');$('#monto').value=b.dataset.monto;vista();aTurnos()}));
+$('#ir-regalo').addEventListener('click',e=>{e.preventDefault();ponerModo('regalo');aTurnos()});
+vista();
+</script>
+</body>
+</html>
