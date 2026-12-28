@@ -1,0 +1,52 @@
+/* CTMA - Con Toda Mi Alma Eventos (demo) · Efectos de scroll solo con CSS (animation-timeline: view() / scroll())
+   y la máscara con forma de estrella de la portada.
+   Van en este archivo aparte porque el validador del W3C (vnu) todavía no conoce animation-timeline ni mask-composite.
+   Los @keyframes están en index.html. Fuente: MDN "view() CSS function". */
+
+/* Portada: velo blanco con un agujero en forma de estrella (la del logo). JS agranda la estrella con el scroll (--k). */
+@supports ((mask-composite:exclude) or (-webkit-mask-composite:xor)){
+  .velo{
+    display:block;
+    -webkit-mask:var(--estrella) no-repeat,linear-gradient(#000 0 0);
+    mask:var(--estrella) no-repeat,linear-gradient(#000 0 0);
+    -webkit-mask-size:calc(var(--base) * var(--k,1)) calc(var(--base) * var(--k,1)),100% 100%;
+    mask-size:calc(var(--base) * var(--k,1)) calc(var(--base) * var(--k,1)),100% 100%;
+    -webkit-mask-position:calc(var(--sx) - var(--base) * var(--k,1) / 2) calc(var(--sy) - var(--base) * var(--k,1) / 2),0 0;
+    mask-position:calc(var(--sx) - var(--base) * var(--k,1) / 2) calc(var(--sy) - var(--base) * var(--k,1) / 2),0 0;
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+  }
+  .portada__sinmascara{display:none}
+}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cabecera{animation:cabeceraSombra linear both;animation-timeline:scroll(root);animation-range:0 200px}
+    .tit{animation:tracking linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+    .rv{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    .rv:nth-child(2){animation-range:entry 8% cover 30%}
+    .rv:nth-child(3){animation-range:entry 16% cover 34%}
+    .linea-oro::after{animation:linea linear both;animation-timeline:view();animation-range:entry 30% cover 40%}
+    .paralaje img{animation:paralaje linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .tira{animation:tiraSube linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .tiras__fila>li:nth-child(2) .tira{animation-range:entry 6% cover 34%}
+    .tiras__fila>li:nth-child(3) .tira{animation-range:entry 12% cover 38%}
+    .tiras__fila>li:nth-child(4) .tira{animation-range:entry 18% cover 42%}
+    .tiras__fila>li:nth-child(5) .tira{animation-range:entry 24% cover 46%}
+    .cancha__titulo .barre{animation:barre linear both;animation-timeline:view();animation-range:entry 40% cover 50%}
+    .cancha__titulo .barre+.barre{animation-range:entry 60% cover 62%}
+    .banda__fila{animation:bandaIzq linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .banda__fila--der{animation-name:bandaDer}
+    .chispa{animation:chispa linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    .op{animation:opIzq linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .op:nth-child(even){animation-name:opDer}
+    .barras i{animation:barra linear both;animation-timeline:view();animation-range:entry 40% cover 48%}
+    .nota__relleno{animation:relleno linear both;animation-timeline:view();animation-range:entry 50% cover 45%}
+    .colegios__estrella{animation:gira linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .pie__estrella path{animation:dibuja linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+    .foto-oro{animation:marco linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rv,.op,.tira,.foto-oro{animation:fundido linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+  }
+}
