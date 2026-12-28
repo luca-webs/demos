@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Trébol · Espacio para eventos en Floresta (demo)</title>
+<meta name="description" content="Eventos sociales y corporativos con catering propio en Floresta, CABA. Salón climatizado, patio apto fumadores y servicio integral. Pedí tu presupuesto por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1430">
+<meta property="og:title" content="El Trébol · Espacio para eventos en Floresta">
+<meta property="og:description" content="Eventos sociales y corporativos con catering propio. 4,7 en Google con 255 opiniones.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://luca-webs.github.io/demos/eventos-el-trebol/img/og-trebol.jpg">
+<meta property="og:url" content="https://luca-webs.github.io/demos/eventos-el-trebol/">
+<meta property="og:locale" content="es_AR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&amp;family=Imperial+Script&amp;family=Wix+Madefor+Text:wght@400;500;600;700&amp;display=swap">
+<link rel="preload" as="image" href="img/portada-1200.webp" imagesrcset="img/portada-480.webp 480w, img/portada-1200.webp 1200w" imagesizes="(max-aspect-ratio: 5/3) 170vh, 100vw">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/efectos-scroll.css">
+<script>
+  /* Antes de pintar: si la persona pidió menos movimiento o pausó la página, arranca quieta */
+  (function(){try{var g=localStorage.getItem('trebol-quieto');if(g==='1'||(g===null&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('quieto');}}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Dibujos que se reutilizan: el trébol del logo (4 hojas en corazón + tallo) -->
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gHoja" cx="30%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#b6e46a"/>
+      <stop offset=".55" stop-color="#3cbf4f"/>
+      <stop offset="1" stop-color="#0f8d3c"/>
+    </radialGradient>
+    <path id="hojaTrebol" d="M0,0 C-5,-8 -20,-13 -20,-27 C-20,-37 -11,-41 -5,-39 C-2,-38 0,-35 0,-32 C0,-35 2,-38 5,-39 C11,-41 20,-37 20,-27 C20,-13 5,-8 0,0Z"/>
+    <symbol id="trebol" viewBox="-50 -50 100 100">
+      <path d="M0,0 C6,14 9,28 20,46" fill="none" stroke="#0b6b2e" stroke-width="4.5" stroke-linecap="round"/>
+      <g fill="url(#gHoja)" stroke="#0b6b2e" stroke-width="2.4">
+        <use href="#hojaTrebol" transform="rotate(-45)"/>
+        <use href="#hojaTrebol" transform="rotate(45)"/>
+        <use href="#hojaTrebol" transform="rotate(135)"/>
+        <use href="#hojaTrebol" transform="rotate(225)"/>
+      </g>
+    </symbol>
+    <symbol id="trebolTres" viewBox="-50 -50 100 100">
+      <g fill="#2bb24c" opacity=".9">
+        <use href="#hojaTrebol" transform="rotate(0)"/>
+        <use href="#hojaTrebol" transform="rotate(120)"/>
+        <use href="#hojaTrebol" transform="rotate(240)"/>
+      </g>
+    </symbol>
+    <symbol id="icoWa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<p class="aviso-demo">Demo de muestra, no es el sitio oficial de Eventos El Trébol</p>
+
+<header class="encabezado">
+  <div class="contenedor">
+    <a class="marca" href="#inicio" aria-label="El Trébol, ir al inicio">
+      <svg aria-hidden="true"><use href="#trebol"/></svg>
+      <span class="marca-nombre">El Trébol</span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#festejos">Festejos</a>
+      <a href="#incluido">Servicios</a>
+      <a href="#catering">Catering</a>
+      <a href="#galeria">Galería</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button type="button" class="btn-pausa" aria-pressed="false" data-pausa>Pausar movimiento</button>
+    <a class="btn btn-verde btn-chico" href="#presupuesto">Presupuesto</a>
+  </div>
+</header>
+
+<!-- tallo de avance: crece con el scroll y suelta una hojita en cada cuarto de página -->
+<div class="tallo-avance" aria-hidden="true"><i class="linea"></i><b class="hojita"></b><b class="hojita"></b><b class="hojita"></b><b class="hojita"></b></div>
+
+<main id="contenido">
+
+<!-- PORTADA -->
+<section class="portada" id="inicio" data-p="fija" aria-label="Portada">
+  <div class="portada-fija">
+    <div class="portada-foto">
+      <img src="img/portada-1200.webp" srcset="img/portada-480.webp 480w, img/portada-1200.webp 1200w" sizes="(max-aspect-ratio: 5/3) 170vh, 100vw" width="1200" height="724" fetchpriority="high" alt="Mesa puesta para seis con copas y velas, iluminada con luz azul, junto a la pared con el logo de El Trébol">
+    </div>
+    <div class="lluvia" aria-hidden="true" data-lluvia></div>
+    <div class="portada-texto">
+      <div class="portada-nombre" data-escribe>
+        <svg class="portada-trebol" aria-hidden="true"><use href="#trebol"/></svg>
+        <h1>El Trébol</h1>
+        <svg class="linea-logo" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2,2 C30,11 70,10 98,1" pathLength="1"/></svg>
+      </div>
+      <p class="portada-sub">Espacio para eventos</p>
+      <p class="portada-frase">Es el lugar para compartir con tu familia y amigos momentos inolvidables.</p>
+      <div class="portada-acciones">
+        <a class="btn btn-verde" href="#presupuesto">Pedí tu presupuesto</a>
+        <a class="enlace-flecha" href="#galeria">Ver el salón <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="sello-google"><span class="estrellas" aria-hidden="true">★★★★★</span> <b>4,7</b> en Google con 255 opiniones</p>
+    </div>
+    <p class="portada-pista" aria-hidden="true">Bajá despacio</p>
+  </div>
+</section>
+
+<!-- BIENVENIDA -->
+<section class="bienvenida" data-p="fija" aria-labelledby="t-bienvenida">
+  <div class="contenedor">
+    <h2 id="t-bienvenida" class="visually-hidden">Bienvenidos</h2>
+    <div class="bienvenida-fija">
+    <p class="bienvenida-texto" data-palabras>Un lugar único, especialmente pensado y diseñado para eventos *familiares, *sociales y *corporativos. Un espacio moderno y versátil, donde cuidamos cada detalle para crear un ambiente *elegante y *distendido.</p>
+    <span class="bienvenida-firma" aria-hidden="true">¡Bienvenidos!</span>
+    </div>
+  </div>
+</section>
+
+<!-- CIFRAS -->
+<section class="seccion sin-arriba" aria-label="El Trébol en números">
+  <div class="contenedor">
+    <div class="cifras">
+      <div class="cifra"><b data-cuenta="4.7" data-decimales="1">4,7</b><span>en Google</span></div>
+      <div class="cifra"><b data-cuenta="255">255</b><span>opiniones en Google</span></div>
+      <div class="cifra"><b data-cuenta="768">768</b><span>fotos en su perfil de Google</span></div>
+      <div class="cifra"><b data-cuenta="4" data-sufijo=" h">4 h</b><span>de salón en cada evento</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ¿QUÉ FESTEJÁS? -->
+<section class="festejos" id="festejos" data-p="fija" aria-labelledby="t-festejos">
+  <div class="festejos-fija">
+    <div class="contenedor">
+      <div class="festejos-grid">
+        <div>
+          <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Una hoja para cada festejo</span>
+          <h2 id="t-festejos" class="titulo-hoja">¿Qué festejás?</h2>
+          <div class="paneles" aria-live="polite">
+            <article class="panel activo" data-panel="0">
+              <span class="numero">HOJA 1 · SOCIALES</span>
+              <h3>Eventos sociales</h3>
+              <p>Para celebrar en familia y con amigos.</p>
+              <ul class="chips">
+                <li>Bautismos</li><li>Comuniones</li><li>Cumpleaños infantiles</li><li>Fiestas teens</li><li>Cumpleaños de adultos</li><li>Aniversarios</li><li>Baby showers</li><li>Fiestas de egresaditos</li><li>Bar y Bat Mitzvá</li>
+              </ul>
+            </article>
+            <article class="panel" data-panel="1">
+              <span class="numero">HOJA 2 · CORPORATIVOS</span>
+              <h3>Eventos corporativos</h3>
+              <p>Para tu empresa, tu equipo o tus clientes, con proyector y wifi.</p>
+              <ul class="chips">
+                <li>Congresos</li><li>Eventos gastronómicos</li><li>Jornadas de trabajo</li><li>Desayunos y meriendas</li><li>Lanzamientos de productos</li>
+              </ul>
+            </article>
+            <article class="panel" data-panel="2">
+              <span class="numero">HOJA 3 · CATERING</span>
+              <h3>Catering propio</h3>
+              <p>Una amplia propuesta que se adapta a la necesidad de cada evento: Pizza Party, Cazuela Party, menú de 4 pasos, bruschetas, finger food, pernil de cerdo, menús combinados y desayunos o meriendas.</p>
+              <a class="enlace-flecha" href="#catering">Ver las opciones <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="panel" data-panel="3">
+              <span class="numero">HOJA 4 · EL SALÓN</span>
+              <h3>El salón</h3>
+              <p>Moderno y versátil, con sectores de mesas y livings, patio apto fumadores y climatización frío/calor. A una cuadra de Juan B. Justo y Segurola, en Floresta.</p>
+              <a class="enlace-flecha" href="#incluido">Qué incluye <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+        <div>
+          <div class="trebol-grande" aria-hidden="true">
+            <svg class="trebol-tallo" viewBox="0 0 100 100"><path d="M0,0 C10,30 25,60 60,98" pathLength="1"/></svg>
+            <div class="hoja hoja-1" data-hoja="0" data-n="1"><img src="img/salon-13-sm.webp" width="420" height="413" loading="lazy" alt=""></div>
+            <div class="hoja hoja-2" data-hoja="1" data-n="2"><img src="img/salon-8-sm.webp" width="420" height="413" loading="lazy" alt=""></div>
+            <div class="hoja hoja-3" data-hoja="2" data-n="3"><img src="img/cat-3-sm.webp" width="420" height="413" loading="lazy" alt=""></div>
+            <div class="hoja hoja-4" data-hoja="3" data-n="4"><img src="img/salon-6-sm.webp" width="420" height="413" loading="lazy" alt=""></div>
+            <div class="trebol-centro">4</div>
+          </div>
+          <div class="festejos-puntos" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ INCLUYE -->
+<section class="seccion" id="incluido" aria-labelledby="t-incluido">
+  <div class="contenedor incluido-grid">
+    <div>
+      <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Servicio integral</span>
+      <h2 id="t-incluido" class="titulo-hoja">Todo para que tu evento sea único</h2>
+      <p class="bajada">Te ofrecemos un servicio integral y amplias opciones de catering de excelente calidad.</p>
+      <ul class="lista-tildes">
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Alquiler del salón por 4 horas.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Camareras de acuerdo a la cantidad de invitados.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Vajilla, cristalería y mantelería.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Coordinación y asesoramiento integral para tu evento.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Sectores de mesas y livings, y patio apto fumadores.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Espacio climatizado frío/calor.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Proyector, wifi y guardarropas.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Servicio de emergencias médicas.</span></li>
+        <li><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12"/><path d="M7.5 13.5l3.6 3.6 7.4-7.6" pathLength="1"/></svg><span>Cambiador para bebés.</span></li>
+      </ul>
+      <div class="adicionales">
+        <h3>Servicios adicionales (consultar)</h3>
+        <p>DJ, coordinador y grupo electrógeno. Capacidad del salón: <span class="a-confirmar">a confirmar</span></p>
+      </div>
+    </div>
+    <figure class="foco" data-p="pasa">
+      <img src="img/salon-2.webp" width="720" height="708" loading="lazy" alt="Salón con mesas cuadradas de mantel negro y sillas blancas plegables, con el logo iluminado en rosa al fondo">
+      <figcaption>Sectores de mesas · foto de su web</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- CATERING: mano de cartas -->
+<section class="catering" id="catering" data-p="fija" aria-labelledby="t-catering">
+  <div class="catering-fija">
+    <div class="contenedor catering-cab">
+      <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Catering propio</span>
+      <h2 id="t-catering" class="titulo-hoja">Elegí tu carta</h2>
+      <p class="bajada centrada">Una amplia propuesta de catering que puede adaptarse a la necesidad de cada evento. Tocá una carta y la sumamos a tu presupuesto.</p>
+    </div>
+    <div class="mano" data-mano>
+      <button type="button" class="carta" data-i="0" style="--i:0" aria-pressed="false" data-menu="Pizza Party"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-foto"><img src="img/cat-5-sm.webp" width="420" height="413" loading="lazy" alt="Pizza con muzzarella, longaniza y ají molido"></span><span class="carta-pie"><b>Pizza Party</b><small>Foto de su galería</small></span></button>
+      <button type="button" class="carta" data-i="1" style="--i:1" aria-pressed="false" data-menu="Cazuela Party"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-sin-foto"><svg aria-hidden="true"><use href="#trebol"/></svg></span><span class="carta-pie"><b>Cazuela Party</b><small>Detalle a confirmar</small></span></button>
+      <button type="button" class="carta" data-i="2" style="--i:2" aria-pressed="false" data-menu="Menú de 4 pasos"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-sin-foto"><svg aria-hidden="true"><use href="#trebol"/></svg></span><span class="carta-pie"><b>Menú de 4 pasos</b><small>Detalle a confirmar</small></span></button>
+      <button type="button" class="carta" data-i="3" style="--i:3" aria-pressed="false" data-menu="Bruschetas"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-foto"><img src="img/cat-17-sm.webp" width="420" height="413" loading="lazy" alt="Bruschetas con verdeo, hongos y queso rallado en una bandeja"></span><span class="carta-pie"><b>Bruschetas</b><small>Foto de su galería</small></span></button>
+      <button type="button" class="carta" data-i="4" style="--i:4" aria-pressed="false" data-menu="Finger food"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-sin-foto"><svg aria-hidden="true"><use href="#trebol"/></svg></span><span class="carta-pie"><b>Finger food</b><small>Detalle a confirmar</small></span></button>
+      <button type="button" class="carta" data-i="5" style="--i:5" aria-pressed="false" data-menu="Pernil de cerdo"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-foto"><img src="img/cat-3-sm.webp" width="420" height="413" loading="lazy" alt="Cocinero cortando un pernil de cerdo junto a bandejas de pan y salsas"></span><span class="carta-pie"><b>Pernil de cerdo</b><small>Foto de su galería</small></span></button>
+      <button type="button" class="carta" data-i="6" style="--i:6" aria-pressed="false" data-menu="Menús combinados"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-sin-foto"><svg aria-hidden="true"><use href="#trebol"/></svg></span><span class="carta-pie"><b>Menús combinados</b><small>Detalle a confirmar</small></span></button>
+      <button type="button" class="carta" data-i="7" style="--i:7" aria-pressed="false" data-menu="Desayunos / meriendas"><svg class="carta-esquina" aria-hidden="true"><use href="#trebolTres"/></svg><span class="carta-sin-foto"><svg aria-hidden="true"><use href="#trebol"/></svg></span><span class="carta-pie"><b>Desayunos y meriendas</b><small>Detalle a confirmar</small></span></button>
+    </div>
+    <p class="catering-nota" aria-live="polite" data-carta-estado>Sin precios en esta demo: el detalle de cada menú se confirma con el salón.</p>
+  </div>
+</section>
+
+<!-- cinta de cocina -->
+<section class="cinta" aria-label="Fotos de su cocina">
+  <div class="cinta-pista">
+    <img src="img/cat-7-sm.webp" width="420" height="413" loading="lazy" alt="Prepizzas con salsa en moldes de hierro">
+    <img src="img/cat-9-sm.webp" width="420" height="413" loading="lazy" alt="Pizzas con jamón, queso, morrones y aceitunas listas para el horno">
+    <img src="img/cat-13-sm.webp" width="420" height="413" loading="lazy" alt="Tortilla de papas dorada en un plato">
+    <img src="img/cat-15-sm.webp" width="420" height="413" loading="lazy" alt="Empanadas al horno con repulgue">
+    <img src="img/cat-11-sm.webp" width="420" height="413" loading="lazy" alt="Bandeja de bocados empanados en palitos y tortillas de papa">
+    <img src="img/cat-1-sm.webp" width="420" height="413" loading="lazy" alt="Pernil cortado en fetas junto a pancitos">
+    <img src="img/cat-5-sm.webp" width="420" height="413" loading="lazy" alt="Porción de pizza con queso derretido">
+    <img src="img/cat-17-sm.webp" width="420" height="413" loading="lazy" alt="Bruschetas con verdeo y hongos">
+  </div>
+</section>
+
+<!-- PISTA -->
+<section class="pista" data-p="pasa" aria-labelledby="t-pista">
+  <div class="pista-foto" aria-hidden="true">
+    <img class="apagada" src="img/home1.webp" width="1200" height="690" loading="lazy" alt="">
+    <img class="prendida" src="img/home1.webp" width="1200" height="690" loading="lazy" alt="">
+  </div>
+  <div class="contenedor">
+    <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Se prende la pista</span>
+    <h2 id="t-pista" class="titulo-hoja">Juego de luces, buen sonido y todo lo necesario para una fiesta</h2>
+    <p class="bajada">Así lo cuentan quienes ya festejaron. DJ como servicio adicional.</p>
+    <ul class="temas" aria-label="Lo que más se menciona en Google">
+      <li>DJ · <b>23</b> opiniones</li>
+      <li>Equipo · <b>14</b></li>
+      <li>Catering · <b>12</b></li>
+      <li>Pernil · <b>11</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="seccion" id="galeria" aria-labelledby="t-galeria">
+  <div class="contenedor">
+    <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Galería</span>
+    <h2 id="t-galeria" class="titulo-hoja">Momentos vividos en El Trébol</h2>
+    <p class="bajada">Algunos momentos compartidos con quienes confiaron en nosotros para algo tan importante. Tocá una hoja para verla grande.</p>
+    <div class="galeria-treboles">
+      <figure class="trebol-fotos">
+        <button type="button" class="foto-hoja" data-full="img/salon-1.webp"><img src="img/salon-1-sm.webp" width="420" height="413" loading="lazy" alt="Mesas largas con camino blanco y negro y sillas blancas"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-6.webp"><img src="img/salon-6-sm.webp" width="420" height="413" loading="lazy" alt="Salón con arañas y mesas de mantel blanco y camino azul"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-3.webp"><img src="img/salon-3-sm.webp" width="420" height="413" loading="lazy" alt="Mesas largas con luz violeta sobre las paredes"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-4.webp"><img src="img/salon-4-sm.webp" width="420" height="413" loading="lazy" alt="Sector de livings con sillones y puffs negros"></button>
+        <figcaption>El salón armado</figcaption>
+      </figure>
+      <figure class="trebol-fotos">
+        <button type="button" class="foto-hoja" data-full="img/salon-7.webp"><img src="img/salon-7-sm.webp" width="420" height="413" loading="lazy" alt="Invitadas comiendo en mesas junto a la pared con el logo"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-8.webp"><img src="img/salon-8-sm.webp" width="420" height="413" loading="lazy" alt="Cena con globos amarillos y blancos en el salón"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-11.webp"><img src="img/salon-11-sm.webp" width="420" height="413" loading="lazy" alt="Salón lleno durante una cena familiar"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-13.webp"><img src="img/salon-13-sm.webp" width="420" height="413" loading="lazy" alt="Invitados charlando en mesas redondas"></button>
+        <figcaption>Fiestas de verdad</figcaption>
+      </figure>
+      <figure class="trebol-fotos">
+        <button type="button" class="foto-hoja" data-full="img/salon-9.webp"><img src="img/salon-9-sm.webp" width="420" height="413" loading="lazy" alt="Pista llena con haces de luz azul y verde"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-10.webp"><img src="img/salon-10-sm.webp" width="420" height="413" loading="lazy" alt="Pista con luces rojas, láser verde y bola de espejos"></button>
+        <button type="button" class="foto-hoja" data-full="img/salon-5.webp"><img src="img/salon-5-sm.webp" width="420" height="413" loading="lazy" alt="Pared con el logo iluminado en violeta y la pista al fondo"></button>
+        <button type="button" class="foto-hoja" data-full="img/home0.webp"><img src="img/home0-sm.webp" width="420" height="236" loading="lazy" alt="Logo de El Trébol proyectado sobre una mesa con flores y copas"></button>
+        <figcaption>Luces y pista</figcaption>
+      </figure>
+    </div>
+    <p class="nota-fotos">Fotos tomadas de su web actual. Las fotos nuevas en buena resolución se cambian sin tocar el diseño.</p>
+  </div>
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <img id="visor-img" src="img/salon-1.webp" width="720" height="708" alt="">
+    <p id="visor-texto"></p>
+    <button type="button" class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar foto">×</button>
+  </dialog>
+</section>
+
+<!-- OPINIONES -->
+<section class="seccion opiniones" id="opiniones" aria-labelledby="t-opiniones">
+  <div class="contenedor opiniones-grid">
+    <div class="nota-google">
+      <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Opiniones de Google</span>
+      <h2 id="t-opiniones" class="titulo-hoja">Lo que dicen quienes festejaron</h2>
+      <b data-cuenta="4.7" data-decimales="1">4,7</b>
+      <p><span class="estrellas" aria-hidden="true">★★★★★</span> 255 opiniones</p>
+      <ul class="barras" aria-label="Opiniones por cantidad de estrellas">
+        <li><span>5★</span><span class="barra"><i class="w1"></i></span><span>198</span></li>
+        <li><span>4★</span><span class="barra"><i class="w2"></i></span><span>39</span></li>
+        <li><span>3★</span><span class="barra"><i class="w3"></i></span><span>14</span></li>
+        <li><span>2★</span><span class="barra"><i class="w4"></i></span><span>1</span></li>
+        <li><span>1★</span><span class="barra"><i class="w5"></i></span><span>3</span></li>
+      </ul>
+      <a class="enlace-flecha" href="https://www.google.com/maps/place/Eventos+El+Tr%C3%A9bol/@-34.6271393,-58.4924352,17z/data=!4m6!3m5!1s0x95bcc9c725ba3cf3:0x7bc060119ea22c0a!8m2!3d-34.6271393!4d-58.4924352!16s%2Fg%2F11c0w8vc16" target="_blank" rel="noopener">Ver todas en Google <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <div class="citas">
+        <blockquote class="cita">
+          <p>“Estuvo todo impecable: <mark>muy lindo y prolijo el salón, muy rica y abundante la comida</mark>, todo el personal se portó de 10.”</p>
+          <footer><b>Fabián</b> · cumpleaños de 60 · opinión de Google</footer>
+        </blockquote>
+        <blockquote class="cita">
+          <p>“Elegimos el espacio para celebrar un cumple de 60 y todo salió impecable. Especial mención al catering: <mark>casero, sabroso, abundante</mark> y con una cuidada presentación.”</p>
+          <footer><b>Andrea</b> · opinión de Google</footer>
+        </blockquote>
+        <blockquote class="cita">
+          <p>“Nuestra experiencia fue excelente. <mark>La buena onda, atención y amabilidad</mark> de todas las camareras y cocinero.”</p>
+          <footer><b>Jovana</b> · opinión de Google</footer>
+        </blockquote>
+      </div>
+      <ul class="frases" aria-label="Frases destacadas de Google">
+        <li>“Excelente atención, comida exquisita, el salón muy bien cuidado.”</li>
+        <li>“Un lugar hermoso, cálido.”</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRESUPUESTO + LISTA DE INVITADOS -->
+<section class="seccion presupuesto" id="presupuesto" aria-labelledby="t-presupuesto">
+  <div class="contenedor">
+    <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Presupuesto</span>
+    <h2 id="t-presupuesto" class="titulo-hoja">Contanos tu idea</h2>
+    <p class="bajada">Completá el pedido y mandalo por WhatsApp. Si querés, también podés armar tu lista de invitados.</p>
+    <div class="presu-grid">
+
+      <div class="tarjeta">
+        <svg class="tarjeta-borde" aria-hidden="true"><rect x="1" y="1" width="99%" height="99%" rx="22"/></svg>
+        <h3>Pedí tu presupuesto</h3>
+        <p>Completá estos datos y te abrimos WhatsApp con el mensaje listo para mandar.</p>
+        <form id="form-presu" novalidate>
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="p-nombre">Tu nombre *</label>
+              <input id="p-nombre" name="nombre" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="p-evento">¿Qué festejás? *</label>
+              <select id="p-evento" name="evento" required>
+                <option value="">Elegí una opción</option>
+                <optgroup label="Sociales">
+                  <option>Bautismo</option><option>Comunión</option><option>Cumpleaños infantil</option><option>Fiesta teen</option><option>Cumpleaños de adultos</option><option>Aniversario</option><option>Baby shower</option><option>Fiesta de egresaditos</option><option>Bar o Bat Mitzvá</option>
+                </optgroup>
+                <optgroup label="Corporativos">
+                  <option>Congreso</option><option>Evento gastronómico</option><option>Jornada de trabajo</option><option>Desayuno o merienda empresarial</option><option>Lanzamiento de producto</option>
+                </optgroup>
+                <option>Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="p-fecha">Fecha *</label>
+              <input id="p-fecha" name="fecha" type="date" required>
+              <span class="ayuda" id="p-fecha-dia" aria-live="polite"></span>
+            </div>
+            <div class="campo">
+              <label for="p-invitados">Invitados (opcional)</label>
+              <input id="p-invitados" name="invitados" type="number" min="1" max="999" inputmode="numeric">
+              <span class="ayuda" id="p-invitados-ayuda">Poné un número aproximado.</span>
+            </div>
+          </div>
+          <div class="campo-doble">
+            <div class="campo">
+              <label for="p-horario">Horario</label>
+              <select id="p-horario" name="horario">
+                <option value="">A definir</option><option>Mediodía</option><option>Tarde</option><option>Noche</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="p-menu">Menú</label>
+              <select id="p-menu" name="menu">
+                <option value="">Quiero que me asesoren</option>
+                <option>Pizza Party</option><option>Cazuela Party</option><option>Menú de 4 pasos</option><option>Bruschetas</option><option>Finger food</option><option>Pernil de cerdo</option><option>Menús combinados</option><option>Desayunos / meriendas</option>
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="p-comentarios">Algo más que quieras contarnos</label>
+            <textarea id="p-comentarios" name="comentarios" maxlength="500" placeholder="Ej.: necesitamos DJ, hay invitados celíacos…"></textarea>
+          </div>
+          <p class="vista-previa-titulo">Así llega tu mensaje</p>
+          <div class="vista-previa" id="vista-previa" aria-live="polite"></div>
+          <p class="estado" id="presu-estado" aria-live="polite"></p>
+          <div class="portada-acciones acciones-form">
+            <button type="submit" class="btn btn-verde"><svg width="22" height="22" aria-hidden="true"><use href="#icoWa"/></svg> Enviar por WhatsApp</button>
+            <a class="enlace-flecha" id="presu-mail" href="mailto:espacioeltrebol@gmail.com?subject=Pedido%20de%20presupuesto">O mandalo por mail <span aria-hidden="true">→</span></a>
+          </div>
+        </form>
+      </div>
+
+      <details class="tarjeta lista-opcional" id="lista">
+        <svg class="tarjeta-borde" aria-hidden="true"><rect x="1" y="1" width="99%" height="99%" rx="22"/></svg>
+        <summary><span><b>Armar lista de invitados</b> <em>Opcional</em><small>Te cuenta adultos y menores y pasa el total al pedido.</small></span></summary>
+        <p>Se guarda solo en este dispositivo. No se envía a nadie hasta que vos la descargues o mandes el total.</p>
+        <form id="form-invitado" class="invitado-alta" novalidate>
+          <div class="campo">
+            <label for="inv-nombre">Nombre del invitado</label>
+            <input id="inv-nombre" name="invitado" type="text" autocomplete="off" maxlength="60" placeholder="Ej.: Tía Marta">
+          </div>
+          <div class="grupo-tipo" role="group" aria-label="Tipo de invitado">
+            <button type="button" class="toggle" aria-pressed="true" data-tipo="adulto">Adulto</button>
+            <button type="button" class="toggle" aria-pressed="false" data-tipo="menor">Menor</button>
+          </div>
+          <button type="submit" class="btn btn-verde btn-chico">Sumar</button>
+        </form>
+        <ul class="lista-invitados" id="lista-invitados" aria-label="Invitados anotados"></ul>
+        <p class="lista-vacia" id="lista-vacia">Todavía no anotaste a nadie.</p>
+        <p class="conteo" aria-live="polite"><span><b id="c-total">0</b> en total</span><span><b id="c-adultos">0</b> adultos</span><span><b id="c-menores">0</b> menores</span></p>
+        <div class="lista-acciones">
+          <button type="button" class="btn-sec" id="lista-descargar">Descargar lista (.csv)</button>
+          <button type="button" class="btn-sec" id="lista-vaciar">Vaciar lista</button>
+        </div>
+        <p class="estado" id="lista-estado" aria-live="polite"></p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="seccion" id="contacto" aria-labelledby="t-contacto">
+  <div class="contenedor contacto-grid">
+    <div>
+      <span class="rotulo"><svg aria-hidden="true"><use href="#trebol"/></svg> Contacto</span>
+      <h2 id="t-contacto" class="titulo-hoja">Muy fácil de llegar</h2>
+      <ul class="datos">
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span><div><b>Dr. Luis Beláustegui 4421, Floresta</b><span>A 1 cuadra de Juan B. Justo y Segurola, CABA. Entrada accesible (según Google).</span></div></li>
+        <li><span class="ico"><svg aria-hidden="true"><use href="#icoWa"/></svg></span><div><b>WhatsApp y celular</b><a href="https://wa.me/5491161745050?text=Hola%20El%20Tr%C3%A9bol%2C%20quiero%20hacer%20una%20consulta">11 6174-5050</a></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h18v14H3V5Zm2 2v.3l7 4.7 7-4.7V7H5Zm14 2.7-7 4.6-7-4.6V17h14V9.7Z"/></svg></span><div><b>Mail</b><a href="mailto:espacioeltrebol@gmail.com">espacioeltrebol@gmail.com</a></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.5 2.1-.9 1.5L11 13V7h2v5.4Z"/></svg></span><div><b>Horario de atención</b><span>Todos los días de 10 a 20 h, según Google <span class="a-confirmar">a confirmar</span></span></div></li>
+      </ul>
+      <a class="btn btn-verde" href="https://wa.me/5491161745050?text=Hola%20El%20Tr%C3%A9bol%2C%20quiero%20coordinar%20una%20visita%20al%20sal%C3%B3n"><svg width="22" height="22" aria-hidden="true"><use href="#icoWa"/></svg> Coordiná una visita</a>
+    </div>
+    <div class="mapa" data-p="pasa">
+      <iframe src="https://maps.google.com/maps?q=-34.6271393,-58.4924352&amp;z=16&amp;output=embed" title="Mapa: Eventos El Trébol, Dr. Luis Beláustegui 4421, Floresta" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie" data-p="pasa">
+  <div class="pie-marca">
+    <svg aria-hidden="true"><use href="#trebol"/></svg>
+    <span>El Trébol</span>
+  </div>
+  <p>Espacio para eventos · Dr. Luis Beláustegui 4421, Floresta, CABA</p>
+  <p>Demo de muestra hecha con la información y las fotos de su web y de su perfil de Google. No es el sitio oficial.</p>
+  <button type="button" class="btn-pausa" aria-pressed="false" data-pausa>Pausar movimiento</button>
+</footer>
+
+<a class="flotante" href="https://wa.me/5491161745050?text=Hola%20El%20Tr%C3%A9bol%2C%20quiero%20hacer%20una%20consulta" aria-label="Escribinos por WhatsApp"><svg aria-hidden="true"><use href="#icoWa"/></svg></a>
+
+<script>
+(function(){
+  'use strict';
+  var html = document.documentElement;
+  var WA = '5491161745050';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function quieto(){ return html.classList.contains('quieto'); }
+  function clamp(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  /* ---------- Pausar movimiento (aria-pressed, se recuerda) ---------- */
+  var pausas = document.querySelectorAll('[data-pausa]');
+  function pintarPausa(){
+    var on = quieto();
+    pausas.forEach(function(b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  pausas.forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = !quieto();
+      html.classList.toggle('quieto', on);
+      try { localStorage.setItem('trebol-quieto', on ? '1' : '0'); } catch(e){}
+      pintarPausa(); estadoFinal(); tick();
+    });
+  });
+  pintarPausa();
+
+  /* el borde de las tarjetas se dibuja con el scroll (pathLength lo pone el script) */
+  document.querySelectorAll('.tarjeta-borde rect').forEach(function(r){ r.setAttribute('pathLength', '1'); });
+
+  /* ---------- Lluvia de tréboles en la portada ---------- */
+  var lluvia = document.querySelector('[data-lluvia]');
+  if (lluvia){
+    var ns = 'http://www.w3.org/2000/svg';
+    for (var i = 0; i < 14; i++){
+      var s = document.createElementNS(ns, 'svg');
+      var u = document.createElementNS(ns, 'use');
+      u.setAttribute('href', i % 4 === 0 ? '#trebol' : '#trebolTres');
+      s.appendChild(u);
+      s.style.setProperty('--x', (4 + (i * 53) % 92) + '%');
+      s.style.setProperty('--t', (14 + (i * 7) % 26) + 'px');
+      s.style.setProperty('--v', (60 + (i * 37) % 90));
+      s.style.setProperty('--g', ((i % 2 ? 1 : -1) * (180 + i * 30)) + 'deg');
+      lluvia.appendChild(s);
+    }
+  }
+
+  /* ---------- Nombre que se escribe al abrir ---------- */
+  var nombre = document.querySelector('[data-escribe]');
+  if (nombre){
+    if (quieto()) { nombre.style.setProperty('--escribe', 1); }
+    else {
+      nombre.style.setProperty('--escribe', 0);
+      var t0 = null;
+      var anim = function(t){
+        if (t0 === null) t0 = t;
+        var k = clamp((t - t0) / 1600);
+        var e = 1 - Math.pow(1 - k, 3);
+        nombre.style.setProperty('--escribe', e.toFixed(3));
+        if (k < 1) requestAnimationFrame(anim);
+      };
+      setTimeout(function(){ requestAnimationFrame(anim); }, 250);
+    }
+  }
+
+  /* ---------- Palabras de la bienvenida ---------- */
+  var parrafo = document.querySelector('[data-palabras]');
+  var palabras = [];
+  if (parrafo){
+    var limpio = parrafo.textContent.replace(/\*/g, '').trim();
+    var partes = parrafo.textContent.trim().split(/\s+/);
+    parrafo.textContent = '';
+    var oculto = document.createElement('span');
+    oculto.className = 'visually-hidden'; oculto.textContent = limpio;
+    parrafo.appendChild(oculto);
+    partes.forEach(function(w, idx){
+      var sp = document.createElement('span');
+      sp.setAttribute('aria-hidden', 'true');
+      if (w.charAt(0) === '*'){ sp.className = 'verde'; w = w.slice(1); }
+      sp.textContent = w;
+      parrafo.appendChild(sp);
+      if (idx < partes.length - 1) parrafo.appendChild(document.createTextNode(' '));
+      palabras.push(sp);
+    });
+  }
+
+  /* ---------- Motor de scroll: --p por sección ---------- */
+  var secciones = Array.prototype.slice.call(document.querySelectorAll('[data-p]'));
+  var hojas = document.querySelectorAll('[data-hoja]');
+  var paneles = document.querySelectorAll('[data-panel]');
+  var puntos = document.querySelectorAll('.festejos-puntos span');
+  var mano = document.querySelector('[data-mano]');
+  var tallo = document.querySelector('.tallo-avance');
+  var linea = tallo ? tallo.querySelector('.linea') : null;
+  var hojitasTallo = tallo ? Array.prototype.slice.call(tallo.querySelectorAll('.hojita')) : [];
+  var activo = -1;
+  function marcarHoja(n){
+    if (n === activo) return;
+    activo = n;
+    hojas.forEach(function(h, k){ h.classList.toggle('activa', k === n); h.classList.toggle('abierta', k <= n); });
+    paneles.forEach(function(p, k){ p.classList.toggle('activo', k === n); });
+    puntos.forEach(function(p, k){ p.classList.toggle('on', k <= n); });
+  }
+  function estadoFinal(){
+    if (!quieto()) return;
+    secciones.forEach(function(el){ el.style.setProperty('--p', 1); });
+    if (mano) mano.style.setProperty('--abre', 1);
+    palabras.forEach(function(s){ s.classList.add('on'); });
+    if (nombre) nombre.style.setProperty('--escribe', 1);
+  }
+  var pendiente = false;
+  function tick(){
+    pendiente = false;
+    if (quieto()) return;
+    var vh = window.innerHeight;
+    secciones.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) return;
+      var p;
+      if (el.dataset.p === 'fija') p = clamp(-r.top / Math.max(1, r.height - vh));
+      else p = clamp((vh - r.top) / (vh + r.height));
+      el.style.setProperty('--p', p.toFixed(4));
+      if (el.classList.contains('festejos')) marcarHoja(Math.min(3, Math.floor(p * 4.4)));
+      if (el.classList.contains('catering') && mano) mano.style.setProperty('--abre', clamp((vh * .7 - r.top) / (vh * .8)).toFixed(3));
+      if (el.classList.contains('bienvenida') && palabras.length){
+        var n = Math.round(clamp((vh * .8 - r.top) / (r.height - vh * .45)) * palabras.length);
+        palabras.forEach(function(s, k){ s.classList.toggle('on', k < n); });
+      }
+      if (el.classList.contains('pista')) el.style.setProperty('--p', clamp(p * 1.9 - .2).toFixed(4));
+      if (el.classList.contains('mapa')) el.style.setProperty('--p', clamp(p * 2.4).toFixed(4));
+      if (el.classList.contains('pie')) el.style.setProperty('--p', clamp(p * 2.2).toFixed(4));
+    });
+    if (tallo){
+      var doc = document.documentElement;
+      var av = clamp(window.scrollY / Math.max(1, doc.scrollHeight - vh));
+      if (linea) linea.style.transform = 'scaleY(' + av.toFixed(4) + ')';
+      hojitasTallo.forEach(function(g, k){ g.classList.toggle('on', av >= [0.25, 0.5, 0.75, 0.97][k]); });
+    }
+  }
+  function pedir(){ if (!pendiente){ pendiente = true; requestAnimationFrame(tick); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  if (quieto()) { estadoFinal(); marcarHoja(0); }
+  tick();
+  if (activo < 0) marcarHoja(0);
+  reduce.addEventListener('change', function(e){
+    var guardado = null; try { guardado = localStorage.getItem('trebol-quieto'); } catch(err){}
+    if (guardado === null){ html.classList.toggle('quieto', e.matches); pintarPausa(); estadoFinal(); tick(); }
+  });
+
+  /* ---------- Contadores ---------- */
+  var cuentas = document.querySelectorAll('[data-cuenta]');
+  function formatear(v, dec, suf){ return v.toFixed(dec).replace('.', ',') + (suf || ''); }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var el = en.target, fin = parseFloat(el.dataset.cuenta), dec = parseInt(el.dataset.decimales || '0', 10), suf = el.dataset.sufijo || '';
+        if (quieto()){ el.textContent = formatear(fin, dec, suf); return; }
+        var t0 = null;
+        var paso = function(t){
+          if (t0 === null) t0 = t;
+          var k = clamp((t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = formatear(fin * e, dec, suf);
+          if (k < 1) requestAnimationFrame(paso);
+        };
+        requestAnimationFrame(paso);
+      });
+    }, { threshold: .6 });
+    cuentas.forEach(function(c){ io.observe(c); });
+  }
+
+  /* ---------- Visor de fotos (dialog nativo) ---------- */
+  var visor = document.getElementById('visor'), vImg = document.getElementById('visor-img'), vTxt = document.getElementById('visor-texto');
+  var origen = null;
+  document.querySelectorAll('.foto-hoja').forEach(function(b){
+    b.addEventListener('click', function(){
+      var im = b.querySelector('img');
+      origen = b;
+      vImg.src = b.dataset.full; vImg.alt = im.alt; vTxt.textContent = im.alt;
+      if (visor.showModal) visor.showModal();
+    });
+  });
+  document.getElementById('visor-cerrar').addEventListener('click', function(){ visor.close(); });
+  visor.addEventListener('click', function(e){ if (e.target === visor) visor.close(); });
+  visor.addEventListener('close', function(){ if (origen) origen.focus(); });
+
+  /* ---------- Lista de invitados (nuevo) ---------- */
+  var CLAVE = 'trebol-invitados';
+  var invitados = [];
+  try { invitados = JSON.parse(localStorage.getItem(CLAVE) || '[]'); if (!Array.isArray(invitados)) invitados = []; } catch(e){ invitados = []; }
+  var tipo = 'adulto';
+  var ul = document.getElementById('lista-invitados'), vacia = document.getElementById('lista-vacia');
+  var cT = document.getElementById('c-total'), cA = document.getElementById('c-adultos'), cM = document.getElementById('c-menores');
+  var campoInv = document.getElementById('p-invitados'), ayudaInv = document.getElementById('p-invitados-ayuda');
+  var estadoLista = document.getElementById('lista-estado');
+  var invitadosTocado = false;
+  document.querySelectorAll('[data-tipo]').forEach(function(b){
+    b.addEventListener('click', function(){
+      tipo = b.dataset.tipo;
+      document.querySelectorAll('[data-tipo]').forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+  function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(invitados)); } catch(e){} }
+  function pl(n, uno, varios){ return n + ' ' + (n === 1 ? uno : varios); }
+  function conteos(){
+    var a = 0, m = 0;
+    invitados.forEach(function(x){ if (x.t === 'menor') m++; else a++; });
+    return { a: a, m: m, t: a + m };
+  }
+  function pintarLista(){
+    ul.textContent = '';
+    invitados.forEach(function(x, k){
+      var li = document.createElement('li');
+      var sp = document.createElement('span'); sp.textContent = x.n;
+      var sm = document.createElement('small'); sm.textContent = x.t === 'menor' ? 'Menor' : 'Adulto';
+      var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = '×';
+      bt.setAttribute('aria-label', 'Sacar a ' + x.n + ' de la lista');
+      bt.addEventListener('click', function(){
+        invitados.splice(k, 1); guardar(); pintarLista();
+        estadoLista.textContent = x.n + ' salió de la lista.';
+        document.getElementById('inv-nombre').focus();
+      });
+      li.appendChild(sp); li.appendChild(sm); li.appendChild(bt); ul.appendChild(li);
+    });
+    var c = conteos();
+    cT.textContent = c.t; cA.textContent = c.a; cM.textContent = c.m;
+    vacia.hidden = c.t > 0;
+    if (c.t === 0 && !invitadosTocado){ campoInv.value = ''; ayudaInv.textContent = 'Poné un número aproximado.'; }
+    if (c.t > 0 && !invitadosTocado){
+      campoInv.value = c.t;
+      ayudaInv.textContent = 'Tomado de tu lista: ' + pl(c.a, 'adulto', 'adultos') + ' y ' + pl(c.m, 'menor', 'menores') + '.';
+    }
+    actualizarVista();
+  }
+  document.getElementById('form-invitado').addEventListener('submit', function(e){
+    e.preventDefault();
+    var inp = document.getElementById('inv-nombre');
+    var n = inp.value.trim().replace(/\s+/g, ' ');
+    if (!n){ estadoLista.textContent = 'Escribí un nombre para sumarlo.'; inp.focus(); return; }
+    invitados.push({ n: n.slice(0, 60), t: tipo });
+    guardar(); pintarLista();
+    estadoLista.textContent = n + ' quedó en la lista.';
+    inp.value = ''; inp.focus();
+  });
+  document.getElementById('lista-descargar').addEventListener('click', function(){
+    if (!invitados.length){ estadoLista.textContent = 'La lista está vacía.'; return; }
+    var filas = [['Nombre', 'Tipo']].concat(invitados.map(function(x){ return [x.n, x.t === 'menor' ? 'Menor' : 'Adulto']; }));
+    var csv = '\ufeff' + filas.map(function(f){ return f.map(function(c){ return '"' + String(c).replace(/"/g, '""') + '"'; }).join(';'); }).join('\r\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'invitados-el-trebol.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    estadoLista.textContent = 'Lista descargada (' + pl(invitados.length, 'invitado', 'invitados') + ').';
+  });
+  var vaciarBtn = document.getElementById('lista-vaciar'), armado = false, timerVaciar = null;
+  vaciarBtn.addEventListener('click', function(){
+    if (!invitados.length){ estadoLista.textContent = 'La lista ya está vacía.'; return; }
+    if (!armado){
+      armado = true; vaciarBtn.textContent = '¿Seguro? Tocá de nuevo';
+      timerVaciar = setTimeout(function(){ armado = false; vaciarBtn.textContent = 'Vaciar lista'; }, 4000);
+      return;
+    }
+    clearTimeout(timerVaciar); armado = false; vaciarBtn.textContent = 'Vaciar lista';
+    invitados = []; guardar(); invitadosTocado = false; campoInv.value = '';
+    ayudaInv.textContent = 'Poné un número aproximado.';
+    pintarLista(); estadoLista.textContent = 'Lista vaciada.';
+  });
+  campoInv.addEventListener('input', function(){ invitadosTocado = campoInv.value !== ''; });
+
+  /* ---------- Cartas de catering: eligen el menú ---------- */
+  var selMenu = document.getElementById('p-menu'), estadoCarta = document.querySelector('[data-carta-estado]');
+  document.querySelectorAll('.carta').forEach(function(c){
+    c.setAttribute('aria-label', 'Sumar ' + c.dataset.menu + ' a mi presupuesto');
+    c.addEventListener('click', function(){
+      selMenu.value = c.dataset.menu;
+      marcarCarta();
+      estadoCarta.textContent = c.dataset.menu + ' quedó en tu presupuesto.';
+      actualizarVista();
+    });
+  });
+
+  function marcarCarta(){
+    document.querySelectorAll('.carta').forEach(function(o){ o.setAttribute('aria-pressed', o.dataset.menu === selMenu.value ? 'true' : 'false'); });
+  }
+  selMenu.addEventListener('change', marcarCarta);
+
+  /* ---------- Presupuesto por WhatsApp ---------- */
+  var form = document.getElementById('form-presu'), vista = document.getElementById('vista-previa'), estado = document.getElementById('presu-estado');
+  var fecha = document.getElementById('p-fecha'), fechaDia = document.getElementById('p-fecha-dia');
+  var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+  fecha.min = hoy.toISOString().slice(0, 10);
+  function fechaLinda(v){
+    if (!v) return '';
+    var d = new Date(v + 'T12:00:00');
+    if (isNaN(d)) return v;
+    return d.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function mensaje(){
+    var f = form.elements, c = conteos();
+    var inv = f.invitados.value;
+    var lineas = ['¡Hola El Trébol! Quiero pedir un presupuesto.'];
+    if (f.nombre.value.trim()) lineas.push('Nombre: ' + f.nombre.value.trim());
+    if (f.evento.value) lineas.push('Evento: ' + f.evento.value);
+    if (f.fecha.value) lineas.push('Fecha: ' + fechaLinda(f.fecha.value));
+    if (inv){
+      var det = (c.t > 0 && String(c.t) === String(inv)) ? ' (' + pl(c.a, 'adulto', 'adultos') + ' y ' + pl(c.m, 'menor', 'menores') + ', según mi lista)' : '';
+      lineas.push('Invitados: ' + inv + det);
+    }
+    lineas.push('Horario: ' + (f.horario.value || 'a definir'));
+    lineas.push('Menú: ' + (f.menu.value || 'quiero que me asesoren'));
+    if (f.comentarios.value.trim()) lineas.push('Comentarios: ' + f.comentarios.value.trim());
+    return lineas.join('\n');
+  }
+  function actualizarVista(){
+    vista.textContent = mensaje();
+    var m = document.getElementById('presu-mail');
+    m.href = 'mailto:espacioeltrebol@gmail.com?subject=' + encodeURIComponent('Pedido de presupuesto') + '&body=' + encodeURIComponent(mensaje());
+  }
+  form.addEventListener('input', actualizarVista);
+  form.addEventListener('change', actualizarVista);
+  fecha.addEventListener('change', function(){ fechaDia.textContent = fechaLinda(fecha.value); });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var faltan = [];
+    ['nombre', 'evento', 'fecha'].forEach(function(k){ var el = form.elements[k]; if (!el.value.trim()){ faltan.push(el); el.setAttribute('aria-invalid', 'true'); } else el.removeAttribute('aria-invalid'); });
+    if (faltan.length){
+      estado.textContent = 'Completá los campos con asterisco para mandar el pedido.';
+      faltan[0].focus(); return;
+    }
+    campoInv.removeAttribute('aria-invalid');
+    var mal = null, aviso = '';
+    if (fecha.value < fecha.min){ mal = fecha; aviso = 'Esa fecha ya pasó. Elegí una de hoy en adelante.'; }
+    else if (campoInv.validity.badInput || (campoInv.value && !/^[1-9]\d{0,2}$/.test(campoInv.value))){ mal = campoInv; aviso = 'La cantidad de invitados va de 1 a 999. También podés dejarla vacía.'; }
+    if (mal){ mal.setAttribute('aria-invalid', 'true'); estado.textContent = aviso; mal.focus(); return; }
+    estado.textContent = 'Abriendo WhatsApp…';
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(mensaje()), '_blank', 'noopener');
+  });
+  pintarLista();
+  actualizarVista();
+  if (invitados.length) document.getElementById('lista').open = true;
+
+  var flotante = document.querySelector('.flotante');
+  if ('IntersectionObserver' in window){
+    var tapando = new Set();
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) tapando.add(e.target); else tapando.delete(e.target); });
+      flotante.classList.toggle('oculto', tapando.size > 0);
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('.portada, #presupuesto').forEach(function(el){ io2.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

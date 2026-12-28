@@ -1,0 +1,38 @@
+/* Efectos de scroll solo con CSS (animation-timeline: view()).
+   Navegadores que no lo soportan: todo queda quieto y visible.
+   Se apagan con prefers-reduced-motion y con el botón "Pausar movimiento" (html.quieto). */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    html:not(.quieto) .titulo-hoja{animation:tituloHoja linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+    html:not(.quieto) .rotulo{animation:subeSuave linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    html:not(.quieto) .cifra{animation:subeSuave linear both;animation-timeline:view(block 50% 10%)}
+    html:not(.quieto) .cifra:nth-child(2){animation-range:entry 8% cover 34%}
+    html:not(.quieto) .cifra:nth-child(3){animation-range:entry 16% cover 40%}
+    html:not(.quieto) .cifra:nth-child(4){animation-range:entry 24% cover 46%}
+    html:not(.quieto) .lista-tildes li{animation:entraCostado linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    html:not(.quieto) .lista-tildes svg path{stroke-dasharray:1;animation:dibuja linear both;animation-timeline:view();animation-range:entry 30% cover 38%}
+    html:not(.quieto) .adicionales{animation:subeSuave linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    html:not(.quieto) .foto-hoja{animation:hojaSeAcomoda linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    html:not(.quieto) .foto-hoja:nth-child(2){animation-name:hojaSeAcomoda2}
+    html:not(.quieto) .foto-hoja:nth-child(3){animation-name:hojaSeAcomoda3}
+    html:not(.quieto) .foto-hoja:nth-child(4){animation-name:hojaSeAcomoda4}
+    html:not(.quieto) .cita{animation:subeSuave linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    html:not(.quieto) .cita mark{animation:subraya linear both;animation-timeline:view();animation-range:cover 25% cover 50%}
+    html:not(.quieto) .barras .barra i{animation:llena linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    html:not(.quieto) .cinta-pista{animation:corre linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    html:not(.quieto) .tarjeta-borde rect{stroke-dasharray:1;animation:dibuja linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    html:not(.quieto) .temas li{animation:subeSuave linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    html:not(.quieto) .datos li{animation:entraCostado linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  }
+}
+@keyframes tituloHoja{from{opacity:0;transform:translateY(40px) rotate(-2.5deg);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes subeSuave{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes entraCostado{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+@keyframes dibuja{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hojaSeAcomoda{from{opacity:0;transform:translate(-30%,-30%) rotate(-40deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes hojaSeAcomoda2{from{opacity:0;transform:translate(30%,-30%) rotate(40deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes hojaSeAcomoda3{from{opacity:0;transform:translate(-30%,30%) rotate(40deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes hojaSeAcomoda4{from{opacity:0;transform:translate(30%,30%) rotate(-40deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes subraya{from{background-size:0% 100%}to{background-size:100% 100%}}
+@keyframes llena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw))}}
