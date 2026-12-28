@@ -1,0 +1,69 @@
+/* C.I.O.S Dental · efectos de scroll solo con CSS (animation-timeline: view()).
+   Van aparte porque el validador vnu todavía no reconoce animation-timeline.
+   Sin soporte, o con "reducir movimiento" o "Pausar movimiento", todo queda quieto y a la vista. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.estatico) {
+
+      /* 1. Títulos: cada palabra sube y rebota, de a una */
+      .sube .w { animation: c-sube linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+      .sube .w:nth-child(2) { animation-range: entry 6% cover 31%; }
+      .sube .w:nth-child(3) { animation-range: entry 12% cover 34%; }
+      .sube .w:nth-child(4) { animation-range: entry 18% cover 37%; }
+      .sube .w:nth-child(5) { animation-range: entry 24% cover 40%; }
+      .sube .w:nth-child(6) { animation-range: entry 30% cover 43%; }
+
+      /* 2. Separador: una sonrisa que se dibuja */
+      .sonrisa-sep .dibuja { stroke-dasharray: 1; animation: c-trazo linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+
+      /* 3. Especialidades: las fichas suben en zigzag */
+      .lista-esp li { animation: c-ficha linear both; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+      .lista-esp li:nth-child(even) { animation-range: entry 8% cover 32%; }
+
+      /* 4. Esterilización: un brillo de limpio cruza la foto */
+      .foto-brillo::after { animation: c-brillo linear both; animation-timeline: view(); animation-range: cover 25% cover 70%; }
+      .foto-brillo img { animation: c-acerca linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+
+      /* 5. Tildes que se dibujan */
+      .tildes li { animation: c-entra-izq linear both; animation-timeline: view(); animation-range: entry 10% cover 30%; }
+      .tildes .tilde { stroke-dasharray: 1; animation: c-trazo linear both; animation-timeline: view(); animation-range: entry 30% cover 38%; }
+
+      /* 6. Doctora: el contorno de muela se dibuja alrededor de la foto */
+      .trazo-muela .dibuja { stroke-dasharray: 1; animation: c-trazo linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
+      .linea-tiempo i::after { animation: c-ancho linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+      .placa { animation: c-placa linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
+
+      /* 7. Opiniones: estrellas que se llenan de a una, barras que crecen y globos que se inflan */
+      .estrellas-llenas .lleno { animation: c-estrella linear both; animation-timeline: view(); animation-range: entry 30% cover 40%; }
+      .estrellas-llenas svg:nth-child(2) .lleno { animation-range: entry 38% cover 46%; }
+      .estrellas-llenas svg:nth-child(3) .lleno { animation-range: entry 46% cover 52%; }
+      .estrellas-llenas svg:nth-child(4) .lleno { animation-range: entry 54% cover 58%; }
+      .estrellas-llenas svg:nth-child(5) .lleno { animation-range: entry 62% cover 64%; }
+      .barras i::after { animation: c-ancho linear both; animation-timeline: view(); animation-range: entry 40% cover 45%; }
+      .charla figure { transform-origin: 0 100%; animation: c-inflar linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; }
+      .charla figure:nth-child(even) { transform-origin: 100% 100%; animation-range: entry 15% cover 36%; }
+
+      /* 8. Pagos y mapa */
+      .pagos span { animation: c-pop linear both; animation-timeline: view(); animation-range: entry 20% entry 100%; }
+      .mapa { animation: c-mapa linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      .mapa .fachada { animation: c-cae linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
+
+      /* 9. Pie: el logo se vuelve a dibujar */
+      .pie-logo .dibuja { stroke-dasharray: 1; animation: c-trazo linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    }
+  }
+}
+
+@keyframes c-sube { from { opacity: 0; transform: translateY(.7em) rotate(4deg) scale(.9); } 70% { opacity: 1; transform: translateY(-.08em) rotate(-1deg) scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes c-trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes c-ficha { from { opacity: 0; transform: translateY(46px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes c-brillo { from { transform: translateX(-60%); } to { transform: translateX(60%); } }
+@keyframes c-acerca { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes c-entra-izq { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes c-ancho { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes c-placa { from { opacity: 0; transform: rotate(22deg) translateY(40px); } to { opacity: 1; transform: rotate(6deg); } }
+@keyframes c-estrella { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes c-inflar { from { opacity: 0; transform: scale(.55); } 75% { opacity: 1; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes c-pop { from { opacity: 0; transform: scale(.4); } 80% { transform: scale(1.12); } to { opacity: 1; transform: none; } }
+@keyframes c-mapa { from { clip-path: inset(18% 18% 18% 18% round 60px); } to { clip-path: inset(0 0 0 0 round 28px); } }
+@keyframes c-cae { from { opacity: 0; transform: translateY(-60px) rotate(-16deg); } to { opacity: 1; transform: rotate(-4deg); } }
