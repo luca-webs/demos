@@ -1,0 +1,51 @@
+/* Efectos de scroll solo con CSS (animation-timeline: view()).
+   Van aparte porque el validador vnu todavía no conoce animation-timeline.
+   Si el navegador no los soporta, todo queda quieto y visible.
+   Con "reducir movimiento" no se aplican. Fuente: MDN "view() CSS function". */
+/* trazos finos aunque el SVG se estire (vnu no conoce vector-effect en CSS) */
+.gema-trazos path,.gema-trazos polyline,.gema-trazos line,.doc-foto svg path{vector-effect:non-scaling-stroke}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* títulos que entran con un corte en diagonal, como una faceta */
+    .corte{animation:corte linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+    @keyframes corte{
+      from{clip-path:polygon(0 -20%,6% -20%,0 120%,0 120%);transform:translateX(-12px)}
+      to{clip-path:polygon(0 -20%,130% -20%,100% 120%,0 120%);transform:none}
+    }
+    /* tarjetas de Google que suben escalonadas */
+    .sube{animation:sube linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .sube:nth-child(2){animation-range:entry 8% cover 34%}
+    .sube:nth-child(3){animation-range:entry 16% cover 40%}
+    @keyframes sube{from{opacity:0;transform:translateY(48px) rotate(1.5deg)}to{opacity:1;transform:none}}
+    /* las gemas de la nota aparecen de a una */
+    .gemitas span{animation:gemita linear both;animation-timeline:view(block 50% 10%)}
+    .gemitas span:nth-child(2){animation-delay:0s;animation-range:entry 10% cover 40%}
+    .gemitas span:nth-child(3){animation-range:entry 20% cover 45%}
+    .gemitas span:nth-child(4){animation-range:entry 30% cover 50%}
+    .gemitas span:nth-child(5){animation-range:entry 40% cover 55%}
+    @keyframes gemita{from{transform:scale(0) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+    /* fotos de pacientes: se abren con un corte de faceta y se mueven en paralaje */
+    .corte-foto{animation:faceta-foto linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+    .corte-foto:nth-child(2){animation-range:entry 6% cover 40%}
+    .corte-foto:nth-child(3){animation-range:entry 12% cover 45%}
+    .corte-foto:nth-child(4){animation-range:entry 18% cover 50%}
+    @keyframes faceta-foto{from{clip-path:polygon(0 0,40% 0,0 50%,0 50%)}to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+    .pac-grid img{animation:paralaje linear both;animation-timeline:view()}
+    @keyframes paralaje{from{transform:translateY(-6%) scale(1.14)}to{transform:translateY(6%) scale(1.14)}}
+    /* el mapa se abre desde un diamante chico */
+    .mapa{animation:mapa linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    @keyframes mapa{
+      from{clip-path:polygon(40% 30%,60% 30%,70% 45%,50% 75%,30% 45%)}
+      to{clip-path:polygon(0 0,100% 0,100% 100%,50% 100%,0 100%)}
+    }
+    /* cifras de la clínica: la línea de arriba se dibuja */
+    .cifra div{animation:linea-cifra linear both;animation-timeline:view(block 50% 10%)}
+    @keyframes linea-cifra{from{border-top-color:transparent;transform:translateY(20px);opacity:0}to{border-top-color:var(--tinta);transform:none;opacity:1}}
+    /* lista de visitas: cada ventaja entra desde la izquierda */
+    .vis-lista li{animation:entra-izq linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    .vis-lista li:nth-child(2){animation-range:entry 18% cover 40%}
+    .vis-lista li:nth-child(3){animation-range:entry 26% cover 45%}
+    @keyframes entra-izq{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  }
+}
