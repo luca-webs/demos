@@ -1,0 +1,211 @@
+/* Efectos de scroll solo con CSS (animation-timeline: view()).
+   Navegadores sin soporte: todo queda quieto y visible.
+   prefers-reduced-motion o "Pausar movimiento": apagados. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* 1. Títulos que "toman luz": un haz cálido cruza las letras */
+    .titulo-luz {
+      color: transparent;
+      background: linear-gradient(100deg, var(--tinta) 0 40%, #ffb36b 47%, #fff2dc 50%, #6cc4ec 53%, var(--tinta) 60% 100%);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: haz linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+    @keyframes haz { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+    /* 2. La frase del estudio se ilumina palabra por palabra */
+    .frase-grande .luz-pal {
+      animation: palabra linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 42%;
+    }
+    @keyframes palabra { from { color: #cfc8ba; } to { color: var(--tinta); } }
+    .frase-grande strong.luz-pal { animation-name: palabra-celeste; }
+    @keyframes palabra-celeste { from { color: #cfc8ba; } to { color: var(--cielo-osc); } }
+
+    /* 3. Líneas de aire que se dibujan entre secciones */
+    .aire path {
+      stroke-dasharray: 1;
+      animation: trazo linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 60%;
+    }
+    @keyframes trazo { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+    /* 4. Cifras que suben de a una */
+    .cifra {
+      animation: sube linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 30%;
+    }
+    .cifra:nth-child(2) { animation-range: entry 15% cover 35%; }
+    .cifra:nth-child(3) { animation-range: entry 25% cover 40%; }
+    .cifra:nth-child(4) { animation-range: entry 35% cover 45%; }
+    @keyframes sube { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+
+    /* 5. Persianas que se abren sobre cada servicio */
+    .persiana { display: flex; }
+    .persiana i {
+      animation: liston linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 6%) cover calc(20% + var(--i) * 1.5%);
+    }
+    @keyframes liston { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+
+    /* 6. Fotos de servicios con paralaje suave */
+    .tarjeta .foto img {
+      animation: paralaje linear both;
+      animation-timeline: view();
+      scale: 1.14;
+    }
+    @keyframes paralaje { from { translate: 0 -6%; } to { translate: 0 6%; } }
+
+    /* 7. Número de cada servicio que se corre */
+    .tarjeta .num {
+      animation: corrida linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+    @keyframes corrida { from { opacity: 0; letter-spacing: .6em; } to { opacity: 1; letter-spacing: .14em; } }
+
+    /* 8. El corte real del estudio entra de costado */
+    .corte-real img {
+      animation: costado linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    @keyframes costado { from { opacity: 0; transform: translateX(-40px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+
+    /* 9. Obras que se revelan con un rayo de luz en diagonal */
+    .obra .marcof {
+      animation: rayo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+    @keyframes rayo {
+      from { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+      to { clip-path: polygon(0 0, 200% 0, 0 200%, 0 0); }
+    }
+    .obra .brillo {
+      animation: brillo linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 50%;
+    }
+    @keyframes brillo { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+
+    /* 10. Extras de "Cómo trabajamos" que suben */
+    .trabajo-extra article {
+      animation: sube linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+
+    /* 11. Línea de tiempo del fundador que se dibuja */
+    .linea-tiempo { view-timeline: --tiempo block; }
+    .linea-tiempo::before {
+      animation: crece-y linear both;
+      animation-timeline: --tiempo;
+      animation-range: entry 20% cover 70%;
+    }
+    @keyframes crece-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .linea-tiempo li {
+      animation: sube linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+
+    /* 12. Barras de opiniones que se llenan */
+    .barras i::after {
+      animation: llena linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 50%;
+    }
+    @keyframes llena { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* 13. Temas de las opiniones que aparecen */
+    .temas span {
+      animation: pop linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 40%;
+    }
+    .temas span:nth-child(2) { animation-range: entry 45% cover 45%; }
+    .temas span:nth-child(3) { animation-range: entry 60% cover 50%; }
+    @keyframes pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+
+    /* 14. Opiniones que llegan con la brisa */
+    .cita {
+      animation: brisa linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .cita:nth-child(2) { animation-name: brisa2; }
+    .cita:nth-child(3) { animation-name: brisa3; }
+    @keyframes brisa { from { opacity: 0; transform: translate(60px, 20px) rotate(4deg); } to { opacity: 1; transform: none; } }
+    @keyframes brisa2 { from { opacity: 0; transform: translate(90px, -10px) rotate(-3deg); } to { opacity: 1; transform: none; } }
+    @keyframes brisa3 { from { opacity: 0; transform: translate(120px, 30px) rotate(5deg); } to { opacity: 1; transform: none; } }
+
+    /* 15. "Hasta 12 cuotas" con subrayado que crece */
+    .pagos h2 strong {
+      background: linear-gradient(var(--naranja), var(--naranja)) left 92% / 0 .18em no-repeat;
+      animation: subraya linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 50%;
+    }
+    @keyframes subraya { to { background-size: 100% .18em; } }
+
+    /* 16. Rosa de los vientos que gira con el scroll */
+    .rosa .aguja {
+      transform-origin: 50px 50px;
+      animation: gira linear both;
+      animation-timeline: view();
+    }
+    @keyframes gira { from { transform: rotate(-200deg); } to { transform: rotate(25deg); } }
+
+    /* 17. El mapa se abre como una ventana */
+    .mapa {
+      animation: abre-mapa linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    @keyframes abre-mapa { from { clip-path: inset(0 50% 0 50% round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+
+    /* 18. Logo del pie que se dibuja y se rellena */
+    .dibuja-logo {
+      stroke-dasharray: 1;
+      animation: trazo linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+    .relleno-pie {
+      animation: aparece linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 45%;
+    }
+    @keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+    /* 19. Lema del pie que se aclara */
+    .pie .lema {
+      animation: lema linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 40%;
+    }
+    @keyframes lema { from { opacity: 0; letter-spacing: .12em; filter: blur(4px); } to { opacity: 1; letter-spacing: 0; filter: none; } }
+
+    /* 20. Situaciones de la guía que entran escalonadas */
+    .situacion {
+      animation: entra-izq linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+    @keyframes entra-izq { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+  }
+}
+
+/* Pausa manual: apaga también estos efectos */
+html.quieto .titulo-luz { color: var(--tinta); background: none; }
+html.quieto .persiana { display: none; }
+html.quieto .tarjeta .foto img { scale: 1; translate: none; }
