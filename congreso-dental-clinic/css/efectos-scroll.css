@@ -1,0 +1,37 @@
+/* Congreso Dental Clinic (demo) · Efectos de scroll solo con CSS: animation-timeline: view() / scroll().
+   Van en este archivo aparte porque el validador de CSS del W3C/vnu todavía no conoce estas propiedades.
+   Los @keyframes están en index.html. Fuente: MDN "view() CSS function". */
+/* Efectos con animation-timeline: view() (CSS puro). Navegadores viejos: todo queda quieto y visible. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cabecera{animation:cabeceraSombra linear both;animation-timeline:scroll(root);animation-range:0 160px}
+    .rv{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .marcador{animation:pinta linear both;animation-timeline:view();animation-range:entry 40% cover 45%}
+    .extractos li{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    .extractos li:nth-child(2){animation-range:entry 15% cover 32%}
+    .extractos li:nth-child(3){animation-range:entry 30% cover 40%}
+    .urg::before{animation:guardia linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    .guardia{animation:subeTarjeta linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
+    .ficha{animation:delCajon linear both;animation-timeline:view();animation-range:entry 0% cover 32%}
+    .ficha:nth-child(3n+2){animation-name:delCajon2;animation-range:entry 12% cover 38%}
+    .ficha:nth-child(3n){animation-range:entry 24% cover 44%}
+    .historia__foto img{animation:paralaje linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    .anios::after{animation:linea linear both;animation-timeline:view();animation-range:entry 60% cover 55%}
+    .anios li::before{animation:prende linear both;animation-timeline:view();animation-range:entry 90% cover 50%}
+    .anios li:nth-child(n+4)::before{animation-range:entry 100% cover 52%}
+    .persona__foto{animation:circulo linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
+    .persona__foto img{animation:acerca linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+    .persona:nth-child(even) .persona__foto{animation-range:entry 12% cover 44%}
+    .nota-google__est i{animation:estrellas linear both;animation-timeline:view();animation-range:entry 30% cover 45%}
+    .barra5 i{animation:barra linear both;animation-timeline:view();animation-range:entry 40% cover 50%}
+    .burbuja{animation:burbujaI linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .burbuja:nth-child(even){animation-name:burbujaD}
+    .sello{animation:revela linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .plano .rec{stroke-dasharray:none;animation:recorrido linear both;animation-timeline:view();animation-range:entry 40% cover 55%}
+    .plano .pinmap{transform-box:fill-box;transform-origin:50% 100%;animation:salta linear both;animation-timeline:view();animation-range:entry 50% cover 45%}
+    .pie .cupula{animation:subeCupula linear both;animation-timeline:view();animation-range:entry 0% exit 0%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .rv,.ficha,.persona__foto,.burbuja,.sello,.guardia{animation:fundido linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+  }
+}
