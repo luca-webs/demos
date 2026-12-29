@@ -1,0 +1,176 @@
+/* Espacio Tachwüll · efectos de scroll solo con CSS (animation-timeline: view()).
+   Fuente: MDN "view() CSS function". En navegadores sin soporte todo queda quieto y visible. */
+
+/* Radio de la luz del farol en la portada (lo mueve el JS) */
+@property --luz{syntax:"<length-percentage>";inherits:true;initial-value:0%}
+
+/* Entrada del título de portada (al cargar, letra por letra) */
+.portada h1 .l{animation:tw-letra .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 22ms + .2s)}
+@keyframes tw-letra{from{opacity:0;transform:translateY(.45em) rotate(4deg)}}
+
+/* Estrellas del pie que titilan */
+.cielo i{animation:tw-titila 3.2s ease-in-out var(--d,0s) infinite alternate}
+@keyframes tw-titila{to{opacity:.12}}
+
+@supports (animation-timeline: view()){
+  /* 1. Títulos de sección que se asientan: letras abiertas que se cierran */
+  main section h2{animation:tw-asienta linear both;animation-timeline:view();animation-range:entry 10% cover 32%}
+  @keyframes tw-asienta{from{opacity:0;letter-spacing:.22em;filter:blur(5px)}}
+
+  /* 2. Rótulos con la rayita que se estira */
+  main .rotulo::before{transform-origin:0 50%;animation:tw-raya linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  @keyframes tw-raya{from{transform:scaleX(0)}}
+
+  /* 3. Balaustrada que se arma de izquierda a derecha */
+  .balaustrada{animation:tw-balaustrada linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+  @keyframes tw-balaustrada{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+  /* 4. Cifras que suben de a una */
+  .cifra{animation:tw-sube linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+  .cifra:nth-child(2){animation-range:entry 20% cover 40%}
+  .cifra:nth-child(3){animation-range:entry 30% cover 45%}
+  .cifra:nth-child(4){animation-range:entry 40% cover 50%}
+  @keyframes tw-sube{from{opacity:0;transform:translateY(28px)}}
+
+  /* 5. Portón de hierro que se abre hacia el evento */
+  .porton{view-timeline:--porton block}
+  .hoja-izq{animation:tw-hoja-izq linear both;animation-timeline:--porton;animation-range:entry 45% contain 45%}
+  .hoja-der{animation:tw-hoja-der linear both;animation-timeline:--porton;animation-range:entry 45% contain 45%}
+  @keyframes tw-hoja-izq{to{transform:rotateY(-108deg);opacity:.15}}
+  @keyframes tw-hoja-der{to{transform:rotateY(108deg);opacity:.15}}
+  .porton img{animation:tw-acerca linear both;animation-timeline:--porton;animation-range:entry 45% contain 60%}
+  @keyframes tw-acerca{from{scale:1.15;filter:brightness(.55)}}
+
+  /* 6. Lista con rombos que entran en fila */
+  .lista-limpia li{animation:tw-entra-izq linear both;animation-timeline:view();animation-range:entry 20% cover 38%}
+  @keyframes tw-entra-izq{from{opacity:0;transform:translateX(-24px)}}
+
+  /* 7. Cinta que corre con el scroll */
+  .cinta{view-timeline:--cinta block}
+  .cinta-pista{animation:tw-corre linear both;animation-timeline:--cinta;animation-range:cover 0% cover 100%}
+  @keyframes tw-corre{from{transform:translateX(5%)}to{transform:translateX(-45%)}}
+
+  /* 8. Paralaje en la foto del salón */
+  .corpo-foto{view-timeline:--corpo block}
+  .corpo-foto img{animation:tw-paralaje linear both;animation-timeline:--corpo;animation-range:cover 0% cover 100%}
+  @keyframes tw-paralaje{from{transform:translateY(-7%)}to{transform:translateY(7%)}}
+  .corpo-fotos .chica{animation:tw-chica linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  @keyframes tw-chica{from{transform:translateY(60px) rotate(-6deg);opacity:0}to{transform:translateY(-10px) rotate(2deg)}}
+
+  /* 9. Ventajas con la línea de arriba que se dibuja */
+  .ventajas li{position:relative;border-top-color:transparent}
+  .ventajas li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--malva);transform-origin:0 50%;animation:tw-raya linear both;animation-timeline:view();animation-range:entry 30% cover 45%}
+
+  /* 10. Lacre que se estampa en la tarjeta */
+  .tarjeta{animation:tw-tarjeta linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  @keyframes tw-tarjeta{from{opacity:0;transform:translateY(50px) rotate(-1.5deg)}}
+  .lacre{animation:tw-lacre linear both;animation-timeline:view();animation-range:entry 60% cover 52%}
+  @keyframes tw-lacre{0%{opacity:0;transform:scale(2.6) rotate(-35deg)}70%{opacity:1;transform:scale(.92) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+  .paso{animation:tw-sube linear both;animation-timeline:view();animation-range:entry 30% cover 48%}
+
+  /* 11. Galería que se revela: de blanco y negro velado a color */
+  .mosaico li{animation:tw-sube linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  .foto-btn img{animation:tw-revela linear both;animation-timeline:view();animation-range:entry 10% cover 48%}
+  @keyframes tw-revela{from{filter:grayscale(1) sepia(.35) contrast(1.25) brightness(.62) blur(3px)}to{filter:none}}
+
+  /* 12. Barras de las reseñas que se llenan */
+  .barras i::after{animation:tw-raya linear both;animation-timeline:view();animation-range:entry 30% cover 45%}
+
+  /* 13. Opiniones que cuelgan como faroles */
+  .op{transform-origin:50% 0;animation:tw-cuelga linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+  .op:nth-child(2){animation-range:entry 20% cover 46%}
+  .op:nth-child(3){animation-range:entry 30% cover 52%}
+  @keyframes tw-cuelga{0%{opacity:0;transform:translateY(-40px) rotate(-5deg)}60%{opacity:1;transform:rotate(2deg)}100%{transform:none}}
+
+  /* 14. Plano de San Telmo: las calles se dibujan y cae el pin */
+  .plano{view-timeline:--plano block}
+  .plano .calle{stroke-dasharray:1;animation:tw-calle linear both;animation-timeline:--plano;animation-range:entry 20% cover 50%}
+  @keyframes tw-calle{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .plano .pin{animation:tw-pin linear both;animation-timeline:--plano;animation-range:cover 40% cover 58%}
+  @keyframes tw-pin{0%{opacity:0;transform:translateY(-140px)}70%{opacity:1;transform:translateY(6px)}85%{transform:translateY(-8px)}100%{transform:none}}
+  .plano .plaza,.plano .calle-n{animation:tw-aparece linear both;animation-timeline:--plano;animation-range:cover 35% cover 50%}
+  @keyframes tw-aparece{from{opacity:0}}
+
+  /* 15. Datos de contacto en cascada */
+  .datos li{animation:tw-entra-izq linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+
+  /* 16. Marca del pie que se enciende como farol */
+  .pie-marca{animation:tw-enciende linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  @keyframes tw-enciende{from{opacity:.15;text-shadow:0 0 0 rgb(242 154 46 / 0)}}
+}
+
+/* Movimiento reducido: apagamos los efectos grandes y dejamos un fundido suave.
+   Fuente: MDN "prefers-reduced-motion". */
+@media (prefers-reduced-motion: reduce){
+  main section h2,main .rotulo::before,.balaustrada,.cifra,.hoja-izq,.hoja-der,.porton img,.lista-limpia li,.cinta-pista,.corpo-foto img,.corpo-fotos .chica,.ventajas li::before,.tarjeta,.lacre,.paso,.mosaico li,.foto-btn img,.barras i::after,.op,.plano .calle,.plano .pin,.plano .plaza,.plano .calle-n,.datos li,.pie-marca,.portada h1 .l,.cielo i{animation:tw-fundido .4s ease both!important;animation-timeline:auto!important}
+  .hoja{display:none}
+  @keyframes tw-fundido{from{opacity:0}to{opacity:1}}
+}
+/* Botón "Pausar movimiento" */
+.quieto main section h2,.quieto main .rotulo::before,.quieto .balaustrada,.quieto .cifra,.quieto .porton img,.quieto .lista-limpia li,.quieto .cinta-pista,.quieto .corpo-foto img,.quieto .corpo-fotos .chica,.quieto .ventajas li::before,.quieto .tarjeta,.quieto .lacre,.quieto .paso,.quieto .mosaico li,.quieto .foto-btn img,.quieto .barras i::after,.quieto .op,.quieto .plano .calle,.quieto .plano .pin,.quieto .plano .plaza,.quieto .plano .calle-n,.quieto .datos li,.quieto .pie-marca,.quieto .portada h1 .l,.quieto .cielo i{animation:none!important}
+
+/* ===== mejoras ===== */
+/* overflow:hidden impedía fijar el pasillo y dejaba quietos los efectos view(); clip recorta igual */
+.catering,.corpo,.columnata-fija,.foto-btn,.barras i,.pie{overflow:clip}
+.corpo-foto,.porton,.cinta,.plano{overflow:hidden}
+.eventos,.visita,.servicio,.opiniones,.intro{overflow-x:clip}
+/* sin animación de letras en títulos dentro de escenas fijas */
+.columnata-fija h2{animation:none}
+.portada-texto{text-shadow:0 2px 18px rgb(21 19 17 / .75)}
+.portada-texto .btn{text-shadow:none}
+.tarjeta{padding-bottom:6rem}
+/* cifras: se mueve el texto y no la caja (antes quedaban franjas grises) */
+.cifra{animation:none;margin:0}
+@media (min-width:801px){.columnata-fotos{justify-self:center;width:100%;max-width:calc((100svh - var(--alto-enc,4.2rem) - 3rem) * .8)}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    html:not(.quieto) .cifra>*{animation:tw-sube linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  }
+}
+@media (max-width:900px){.cifras{grid-template-columns:repeat(2,1fr)}.cifra{padding:1.2rem .9rem}}
+@media (max-width:800px){
+  .hiedra{width:1.3rem;opacity:.35}
+}
+@media (max-width:700px){
+  .pista-scroll{display:none}
+  .aviso-demo{font-size:.74rem;line-height:1.4}
+  .portada-texto{padding-bottom:calc(1.2rem + var(--aviso,0px))}
+}
+.aviso-demo{margin:0}
+.marca b{white-space:nowrap}
+.encabezado .btn{white-space:nowrap}
+@media (max-width:380px){
+  .encabezado-int{gap:.6rem}
+  .marca b{font-size:1.15rem}
+  .marca small{font-size:.64rem;letter-spacing:.28em}
+  .encabezado .btn{font-size:.85rem;padding-inline:.8rem}
+}
+@media (max-width:500px) and (max-height:620px){
+  .portada-texto{padding-bottom:calc(.8rem + var(--aviso,0px))}
+  .portada-texto .rotulo{display:none}
+  .portada h1{font-size:2rem}
+  .portada-bajada{font-size:.95rem;margin:.6rem 0 .8rem}
+  .portada-acciones{gap:.5rem;flex-wrap:nowrap}
+  .portada-acciones .btn{min-height:2.7rem;padding:.5rem .8rem;font-size:.88rem;white-space:nowrap}
+  .sello-google{margin-top:.7rem}
+}
+/* columnata: que entre entera también en pantallas bajas */
+@media (min-width:801px){.templo{max-width:max(15rem,calc((100svh - 25rem) * 1.7))}}
+@media (max-width:800px){
+  .columnata-fotos{aspect-ratio:auto;height:28svh;flex:none}
+  .templo{width:100%;max-width:min(26rem,38svh)}
+}
+@media (max-width:800px) and (max-height:700px){
+  .columnata-texto p{font-size:.88rem;line-height:1.45}
+  .columnata-texto .rotulo{margin-bottom:.3rem}
+}
+@media (max-width:800px) and (max-height:620px){
+  .columnata-fotos{height:24svh}
+  .columnata-texto p,.columnata-texto .rotulo{display:none}
+}
+/* imprimir: solo la ficha, en una hoja */
+@media print{
+  body *:not(:has(#hoja-ficha)):not(#hoja-ficha):not(#hoja-ficha *){display:none!important}
+  body *:has(#hoja-ficha){display:block!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;width:auto!important;max-width:none!important;background:none!important}
+  #hoja-ficha{position:static!important;margin:0!important;animation:none!important}
+}
