@@ -1,0 +1,160 @@
+/* ArtedeObra · efectos de scroll solo con CSS (animation-timeline).
+   Van aparte porque el validador vnu todavía no conoce animation-timeline.
+   Sin soporte, todo queda quieto y completo. Con "reducir movimiento" queda un fundido suave.
+   Con el botón "Pausar movimiento" (html.quieto) no se anima nada. */
+
+/* las líneas de dibujo arrancan sin trazar solo si el navegador las puede animar */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+
+    /* sierra del encabezado: gira con todo el scroll de la página */
+    html:not(.quieto) .sierra-h .giro {
+      transform-box: fill-box; transform-origin: center;
+      animation: girar linear both; animation-timeline: scroll(root);
+    }
+    @keyframes girar { to { rotate: 1440deg; } }
+
+    /* sierra del pie: entra girando y frena */
+    html:not(.quieto) .pie .sierra .giro {
+      transform-box: fill-box; transform-origin: center;
+      animation: frenar both; animation-timing-function: cubic-bezier(.15,.8,.25,1);
+      animation-timeline: view(); animation-range: entry 0% cover 55%;
+    }
+    @keyframes frenar { from { rotate: -900deg; } to { rotate: 0deg; } }
+
+    /* títulos que suben desde una línea de corte */
+    html:not(.quieto) .tit-rv {
+      animation: corte linear both; animation-timeline: view(block 50% 10%);
+      animation-range: entry 0% entry 90%;
+    }
+    @keyframes corte {
+      from { clip-path: inset(0 0 100% 0); translate: 0 .6em; }
+      to { clip-path: inset(0 0 -10% 0); translate: 0 0; }
+    }
+
+    /* kicker: la rayita se alarga */
+    html:not(.quieto) .kicker::before {
+      animation: rayita linear both; animation-timeline: view(); animation-range: entry 10% cover 30%;
+    }
+    @keyframes rayita { from { width: 0; } to { width: 26px; } }
+
+    /* cotas e íconos de línea que se dibujan */
+    html:not(.quieto) .dib path {
+      stroke-dasharray: 1;
+      animation: trazar linear both; animation-timeline: view(); animation-range: entry 25% cover 45%;
+    }
+    @keyframes trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+    /* cuadrícula de calco que se corre en "Por qué" */
+    html:not(.quieto) .porque {
+      animation: calco linear both; animation-timeline: view();
+    }
+    @keyframes calco { from { background-position: 0 0, 0 0; } to { background-position: 0 -132px, -44px 0; } }
+
+    /* pilares: entran de costado como piezas que se apoyan */
+    html:not(.quieto) .pilar {
+      animation: apoyar linear both; animation-timeline: view(); animation-range: entry 5% cover 35%;
+    }
+    html:not(.quieto) .pilar:nth-child(2) { animation-range: entry 25% cover 42%; }
+    html:not(.quieto) .pilar:nth-child(3) { animation-range: entry 45% cover 50%; }
+    @keyframes apoyar {
+      from { opacity: 0; translate: 80px 0; rotate: 3deg; }
+      to { opacity: 1; translate: 0 0; rotate: 0deg; }
+    }
+
+    /* láminas: suben y la foto pasa de cianotipo a color */
+    html:not(.quieto) .lamina {
+      animation: subir linear both; animation-timeline: view(); animation-range: entry 0% cover 30%;
+    }
+    html:not(.quieto) .lamina:nth-child(3n+2) { animation-range: entry 15% cover 36%; }
+    html:not(.quieto) .lamina:nth-child(3n) { animation-range: entry 30% cover 42%; }
+    @keyframes subir { from { opacity: 0; translate: 0 70px; } to { opacity: 1; translate: 0 0; } }
+    html:not(.quieto) .lamina img {
+      animation: revelar linear both; animation-timeline: view(); animation-range: entry 40% cover 55%;
+    }
+    @keyframes revelar {
+      from { filter: grayscale(1) invert(1) sepia(1) hue-rotate(175deg) saturate(3) brightness(.75) contrast(1.4); scale: 1.12; }
+      55% { filter: grayscale(.6) sepia(.4) hue-rotate(160deg) saturate(1.6); }
+      to { filter: none; scale: 1; }
+    }
+
+    /* sello de aprobado que cae sobre cada lámina */
+    html:not(.quieto) .sello {
+      animation: sellar linear both; animation-timeline: view(); animation-range: cover 38% cover 50%;
+    }
+    @keyframes sellar {
+      from { opacity: 0; scale: 2.4; rotate: -40deg; }
+      70% { opacity: 1; scale: .9; rotate: -11deg; }
+      to { opacity: 1; scale: 1; rotate: 0deg; }
+    }
+
+    /* galería: la cinta de obra naranja y negra se corre y la foto queda con paralaje */
+    html:not(.quieto) .obra .ph { view-timeline: --ph block; }
+    html:not(.quieto) .obra .ph::after {
+      animation: cinta-obra linear both; animation-timeline: --ph; animation-range: entry 0% cover 22%;
+    }
+    @keyframes cinta-obra { from { transform: translateX(0); } to { transform: translateX(130%); } }
+    html:not(.quieto) .obra .ph img {
+      animation: paralaje linear both; animation-timeline: --ph;
+    }
+    @keyframes paralaje { from { translate: 0 -6%; scale: 1.14; } to { translate: 0 6%; scale: 1.14; } }
+
+    /* modos de presupuesto */
+    html:not(.quieto) .modo {
+      animation: subir linear both; animation-timeline: view(); animation-range: entry 0% cover 30%;
+    }
+    html:not(.quieto) .modo.dest { animation-range: entry 20% cover 38%; }
+
+    /* ladrillos que caen y encastran */
+    html:not(.quieto) .ladrillo {
+      animation: encastrar linear both; animation-timeline: view(); animation-range: entry 20% cover 40%;
+    }
+    html:not(.quieto) .ladrillo:nth-child(2) { animation-range: entry 45% cover 48%; }
+    html:not(.quieto) .ladrillo:nth-child(3) { animation-range: entry 60% cover 52%; }
+    @keyframes encastrar {
+      0% { opacity: 0; translate: 0 -140px; rotate: -7deg; }
+      70% { opacity: 1; translate: 0 6px; rotate: 1deg; }
+      85% { translate: 0 -3px; rotate: 0deg; }
+      100% { opacity: 1; translate: 0 0; rotate: 0deg; }
+    }
+
+    /* reseñas: barras que crecen y citas que entran */
+    html:not(.quieto) .barras .b i {
+      animation: barra linear both; animation-timeline: view(); animation-range: entry 30% cover 40%;
+    }
+    @keyframes barra { from { width: 0; } }
+    html:not(.quieto) .cita {
+      animation: cita linear both; animation-timeline: view(); animation-range: entry 0% cover 30%;
+    }
+    @keyframes cita {
+      from { opacity: 0; translate: -50px 0; border-left-width: 0; }
+      to { opacity: 1; translate: 0 0; border-left-width: 4px; }
+    }
+
+    /* barrios que corren con el scroll */
+    html:not(.quieto) .barrios .fila {
+      animation: barrios linear both; animation-timeline: view();
+    }
+    @keyframes barrios { from { translate: 5% 0; } to { translate: -40% 0; } }
+
+    /* el plano del depto sale como de un plotter */
+    html:not(.quieto) .plano-dp {
+      animation: plotter linear both; animation-timeline: view(); animation-range: entry 20% cover 45%;
+    }
+    @keyframes plotter { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+    /* mapa que se abre de punta a punta como una cota */
+    html:not(.quieto) .mapa iframe {
+      animation: abrir linear both; animation-timeline: view(); animation-range: entry 20% cover 45%;
+    }
+    @keyframes abrir { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  }
+
+  /* reducir movimiento: solo un fundido suave */
+  @media (prefers-reduced-motion: reduce) {
+    .pilar, .lamina, .modo, .cita, .ladrillo {
+      animation: fundido linear both; animation-timeline: view(); animation-range: entry 0% cover 25%;
+    }
+    @keyframes fundido { from { opacity: 0; } to { opacity: 1; } }
+  }
+}
