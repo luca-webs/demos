@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Meel Medicina Estética · Villa del Parque (demo)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Meel, medicina estética en Villa del Parque: tratamientos faciales y corporales con la Dra. Sabrina Giselle Szydlowski, dermatóloga. Cuenca 2290, CABA. Demo de muestra.">
+<meta property="og:title" content="Meel Medicina Estética · Villa del Parque">
+<meta property="og:description" content="Tratamientos para tu cuerpo y el cuidado de tu piel. Cuenca 2290, CABA.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://luca-webs.github.io/demos/meel-medicina-estetica/">
+<meta property="og:image" content="https://luca-webs.github.io/demos/meel-medicina-estetica/img/og-meel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#2f3033">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--perla:#eceef2;--tinta:#14151a;--gris:#595d68;--led:#00a9f0;--led-osc:#0270a3;--vidrio:rgba(255,255,255,.62);--borde:rgba(255,255,255,.9);
+  --iris:conic-gradient(from var(--giro,0deg),#aee6ff,#d9ccff,#ffdcd0,#e8f7ff,#b9c2d0,#aee6ff);--tit:"Syne",system-ui,sans-serif;--txt:"Manrope",system-ui,sans-serif;--r:28px}
+@property --giro{syntax:"<angle>";inherits:false;initial-value:0deg}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--perla);color:var(--tinta);font:400 1rem/1.6 var(--txt);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--tit);font-weight:700;line-height:1.02;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,1.1rem + 3.4vw,3.9rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--led-osc);outline-offset:3px}
+
+/* fondo de cromo líquido */
+.fondo{position:fixed;inset:0;z-index:-1;overflow:clip;pointer-events:none}
+.fondo i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;filter:blur(70px);opacity:.75;animation:flota 22s ease-in-out infinite alternate}
+.fondo i:nth-child(1){background:#bfe8ff;left:-18vmax;top:-16vmax}
+.fondo i:nth-child(2){background:#dcd2ff;right:-22vmax;top:22vh;animation-delay:-8s}
+.fondo i:nth-child(3){background:#ffe1d6;left:18vw;bottom:-34vmax;animation-delay:-15s}
+@keyframes flota{to{transform:translate(9vmax,7vmax) scale(1.14)}}
+
+.aviso{margin:0;padding:.5em 1em;text-align:center;font-size:.72rem;background:var(--tinta);color:#fff}
+/* dock lateral: app, no encabezado */
+.dock{position:fixed;left:14px;top:50%;translate:0 -50%;z-index:60;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 8px;border-radius:40px;background:rgba(20,21,26,.92);color:#fff;backdrop-filter:blur(14px)}
+.dock a{width:64px;min-height:54px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:.62rem;font-weight:700;opacity:.72;position:relative}
+.dock a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock a:hover,.dock a.on{opacity:1;background:rgba(255,255,255,.13)}
+.dock .logo{font:700 .95rem var(--tit);letter-spacing:.02em;opacity:1;min-height:46px}
+.dock b{position:absolute;top:4px;right:8px;min-width:19px;height:19px;border-radius:99px;background:var(--led);color:#05202e;display:grid;place-items:center;font-size:.68rem}
+.dock b[hidden]{display:none}
+.dock .wa{display:none}
+.cuerpo-pag{padding-left:100px}
+.ancho{width:min(1240px,100% - 2rem);margin-inline:auto}
+.secc{padding:clamp(4rem,8vw,7rem) 0 0}
+.rot{display:flex;align-items:center;gap:.6rem;font:700 .7rem var(--txt);letter-spacing:.18em;text-transform:uppercase;color:var(--led-osc);margin-bottom:.9rem}
+.rot::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--led);box-shadow:0 0 10px var(--led)}
+.vidrio{background:var(--vidrio);border:1px solid var(--borde);border-radius:var(--r);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -40px rgba(30,40,70,.45)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:.6em 1.4em;border-radius:99px;border:1px solid var(--tinta);background:var(--tinta);color:#fff;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(20,21,26,.8)}
+.btn-claro{background:transparent;color:var(--tinta)}
+.sumar[aria-pressed="true"]{background:var(--led);border-color:var(--led);color:#05202e}
+.chip{min-height:42px;padding:.35em 1em;border-radius:99px;border:1px solid #cfd3dc;background:rgba(255,255,255,.75);cursor:pointer;font-weight:500;font-size:.9rem;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+
+/* escáner */
+.lab{min-height:calc(100svh - 34px);display:grid;grid-template-columns:1fr minmax(260px,.8fr) 1fr;gap:clamp(1rem,2.5vw,2.5rem);align-items:center;padding:1.5rem 0}
+.lab h1{font-size:clamp(2.2rem,.8rem + 3.3vw,3.9rem)}
+.lab h1 em{font-style:normal;color:transparent;background:linear-gradient(100deg,#2b2e38,#565c6b 35%,#1d1f27 55%,#026a99 85%);-webkit-background-clip:text;background-clip:text}
+.lab .bajada{color:var(--gris);margin:1.1rem 0 1.4rem;max-width:30em}
+.acciones{display:flex;flex-wrap:wrap;gap:.6rem}
+.sello{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:center;margin-top:1.3rem;font-size:.9rem}
+.sello b{font:700 1.7rem var(--tit)}
+.estado{display:inline-flex;align-items:center;gap:.45em;padding:.2em .8em;border-radius:99px;background:#fff;font-weight:700;font-size:.78rem}
+.estado i{width:8px;height:8px;border-radius:50%;background:#d0593f}.estado.abierto i{background:#1c9d5b}
+.pod{position:relative;height:min(78svh,640px);min-height:440px;border-radius:999px;padding:4px;background:var(--iris);animation:iris 9s linear infinite}
+@keyframes iris{to{--giro:360deg}}
+.pod-in{position:relative;height:100%;border-radius:inherit;overflow:clip;background:radial-gradient(120% 80% at 50% 25%,#2b3140,#101217 70%);display:flex;align-items:center;justify-content:center;padding:26px 8px}
+.pod svg{height:100%;width:auto;max-width:100%}
+.pod .cuerpo{fill:url(#cromo);opacity:.9}
+.pod .z{fill:var(--led);fill-opacity:0;stroke:transparent;cursor:pointer;pointer-events:all;transition:fill-opacity .25s}
+.pod .z[data-z="piel"],.pod .z[data-z="espalda"]{pointer-events:none}
+.pod .z:hover{fill-opacity:.3}
+.pod .z.on{fill-opacity:.72;stroke:#bff0ff;stroke-width:1.5;filter:drop-shadow(0 0 7px var(--led))}
+.escan{position:absolute;left:0;right:0;height:2px;top:8%;background:linear-gradient(90deg,transparent,#8fe2ff,transparent);box-shadow:0 0 22px 6px rgba(0,169,240,.45);animation:escan 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes escan{to{top:92%}}
+.panel-zona{padding:1.4rem;min-width:0}
+.panel-zona h2{font-size:1.45rem;margin-bottom:.8rem}
+.grupo-z{font:700 .68rem var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris);margin:.7rem 0 .45rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.res{margin-top:1rem;border-top:1px solid rgba(20,21,26,.12);padding-top:1rem;min-height:9rem}
+.res h3{font-size:1.15rem;margin-bottom:.5rem}
+.res ul{list-style:none;margin:0 0 .8rem;padding:0;display:grid;gap:.4rem}
+.res li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:.5rem .5rem .5rem .9rem;font-size:.86rem;line-height:1.35}
+.res li button{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--tinta);background:transparent;cursor:pointer;font-weight:700;font-size:1.1rem}
+.res li button[aria-pressed="true"]{background:var(--led);border-color:var(--led)}
+.nota{font-size:.82rem;color:var(--gris);margin:0}
+@media (max-width:1100px){.lab{grid-template-columns:1fr 1fr}.lab>.intro{grid-column:1/-1}.pod{height:560px}}
+
+/* explorador de tratamientos */
+.filtros{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.4rem}
+.filtros+.filtros{margin-top:.6rem;align-items:center}
+.filtros span{font:700 .68rem var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris);width:6.5rem}
+.explora{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.2rem;margin-top:1.4rem;align-items:start}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.lista li[hidden]{display:none}
+.fila{width:100%;display:grid;grid-template-columns:52px 1fr auto;gap:.9rem;align-items:center;text-align:left;border:1px solid transparent;border-radius:22px;background:rgba(255,255,255,.55);padding:.55rem .9rem .55rem .55rem;cursor:pointer;min-height:66px}
+.fila i{width:52px;height:52px;border-radius:16px;overflow:clip;background:var(--iris);display:block}
+.fila i img{width:100%;height:100%;object-fit:cover}
+.fila strong{display:block;font:600 1.02rem/1.2 var(--tit)}
+.fila small{color:var(--gris);font-size:.74rem}
+.fila>span:last-child{font-size:1.2rem;transition:translate .2s}
+.fila[aria-expanded="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.fila[aria-expanded="true"] small{color:#b9c0cf}
+.fila[aria-expanded="true"]>span:last-child{translate:6px 0}
+.detalle{position:sticky;top:20px;overflow:clip;min-width:0}
+.det{display:none;animation:entra .45s ease both}
+.det.on{display:block}
+@keyframes entra{from{opacity:0;translate:0 14px}}
+.det-foto{height:300px;background:var(--iris);position:relative;display:grid;place-items:center}
+.det-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.det-foto b{font:700 clamp(1.8rem,1rem + 2.4vw,3rem)/1.05 var(--tit);color:#2b2e38;text-align:center;padding:1rem}
+.det-txt{padding:1.5rem}
+.det-txt h3{font-size:1.9rem;margin-bottom:.6rem}
+.det-txt dl{display:grid;grid-template-columns:8.5rem 1fr;gap:.5rem 1rem;font-size:.9rem;margin:0 0 1.3rem}
+.det-txt dt{font-weight:700}.det-txt dd{margin:0;color:var(--gris)}
+.vacio{margin:1rem 0 0;font-weight:700}
+@media (max-width:860px){.explora{grid-template-columns:minmax(0,1fr)}.detalle{display:none}.lista .det.on{margin:6px 0 10px;background:var(--vidrio);border:1px solid var(--borde);border-radius:var(--r);overflow:clip}.det-foto{height:210px}.det-txt dl{grid-template-columns:1fr;gap:.1rem}.det-txt dd{margin-bottom:.5rem}.filtros span{width:100%}}
+
+/* doctora: credencial holográfica */
+.doc{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.credencial{--mx:50%;--my:30%;position:relative;border-radius:34px;padding:4px;background:var(--iris);animation:iris 9s linear infinite;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s;width:100%;max-width:380px;justify-self:center}
+.cred-in{border-radius:30px;background:#fff;padding:14px;position:relative;overflow:clip}
+.cred-in img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
+.cred-in::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 38%);mix-blend-mode:soft-light}
+.cred-pie{display:flex;justify-content:space-between;align-items:center;padding:.9rem .4rem .2rem;font-weight:700;font-size:.8rem}
+.cred-pie b{font:700 1.2rem var(--tit)}
+.titulos{list-style:none;margin:1.6rem 0;padding:0;display:grid;gap:.5rem}
+.titulos li{display:flex;gap:.8rem;padding:.8rem 1.1rem;border-radius:18px;background:var(--vidrio);border:1px solid var(--borde)}
+.titulos li::before{content:"✦";color:var(--led-osc)}
+@media (max-width:860px){.doc{grid-template-columns:minmax(0,1fr)}}
+
+/* antes y después */
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.8rem}
+.comp{margin:0;padding:12px}
+.comp-marco{position:relative;border-radius:20px;overflow:clip;height:480px;--c:50%;background:#dfe2e8}
+.comp-marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comp-marco .desp{clip-path:inset(0 0 0 var(--c))}
+.comp-marco i{position:absolute;top:0;bottom:0;left:var(--c);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 14px 3px var(--led);pointer-events:none}
+.comp-marco i::after{content:"⟷";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal}
+.comp-marco input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.comp-marco:focus-within{outline:3px solid var(--led-osc)}
+.comp-marco span{position:absolute;top:12px;background:rgba(20,21,26,.8);color:#fff;border-radius:99px;padding:.2em .8em;font-size:.72rem;font-weight:700;pointer-events:none}
+.comp figcaption{padding:.8rem .4rem .1rem;font-size:.84rem;color:var(--gris)}
+@media (max-width:700px){.casos{grid-template-columns:minmax(0,1fr)}.comp-marco{height:420px}}
+
+/* primera consulta */
+.ruta{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;position:relative}
+.ruta::before{content:"";position:absolute;left:8%;right:8%;top:38px;height:3px;background:linear-gradient(90deg,transparent,var(--led),transparent);box-shadow:0 0 14px var(--led)}
+.ruta li{position:relative;padding:1.4rem}
+.ruta b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--tinta);color:#fff;font:700 1.1rem var(--tit);margin-bottom:1rem}
+.ruta h3{font-size:1.3rem;margin-bottom:.4rem}
+@media (max-width:860px){.ruta{grid-template-columns:minmax(0,1fr)}.ruta::before{display:none}}
+
+/* el lugar */
+.carril{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.8rem max(1rem,calc((100% - 1240px)/2)) 1rem;scrollbar-width:thin}
+.carril figure{flex:none;margin:0;position:relative;scroll-snap-align:center;border-radius:var(--r);overflow:clip;width:min(78vw,720px);height:min(60vh,500px);min-height:300px}
+.carril img{width:100%;height:100%;object-fit:cover}
+.carril figcaption{position:absolute;left:14px;bottom:14px;background:var(--vidrio);border:1px solid var(--borde);backdrop-filter:blur(12px);border-radius:99px;padding:.35em 1.1em;font-weight:700}
+
+/* opiniones */
+.voces{display:grid;grid-template-columns:.8fr 1.2fr;gap:1.2rem;margin-top:1.8rem}
+.voces>div{min-width:0}
+.punt{padding:1.8rem}
+.punt .g{font:700 clamp(4.5rem,3rem + 6vw,8rem)/.9 var(--tit);margin:0}
+.barras{list-style:none;margin:1rem 0;padding:0;display:grid;gap:.35rem;font-size:.8rem}
+.barras li{display:grid;grid-template-columns:2rem 1fr 2.4rem;gap:.6rem;align-items:center}
+.barras .b{height:7px;border-radius:9px;background:#d9dce3;overflow:clip}
+.barras i{display:block;height:100%;width:var(--v);background:var(--led)}
+.citas{display:grid;gap:1.2rem;align-content:start}
+.cita{margin:0;padding:1.8rem}
+.cita blockquote{margin:0;font:500 clamp(1.15rem,.9rem + 1vw,1.6rem)/1.4 var(--tit)}
+.cita figcaption{margin-top:1rem;font-weight:700;font-size:.9rem}.cita figcaption span{display:block;font-weight:400;color:var(--gris)}
+.temas{display:flex;flex-wrap:wrap;gap:.4rem}
+.temas span{background:#fff;border-radius:99px;padding:.35em 1em;font-size:.85rem}
+@media (max-width:860px){.voces{grid-template-columns:minmax(0,1fr)}}
+
+/* mi consulta */
+.consulta{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem;margin-top:1.8rem;align-items:start}
+.consulta>*{min-width:0}
+.form{padding:clamp(1.2rem,3vw,2rem)}
+.form label,.form legend{display:block;font-weight:700;font-size:.88rem;margin:1rem 0 .4rem;padding:0}
+.form input,.form select,.form textarea{width:100%;min-height:50px;border-radius:16px;border:1px solid #cfd3dc;background:#fff;padding:.6em 1em}
+.form textarea{min-height:90px;resize:vertical}
+.form fieldset{border:0;margin:0;padding:0;min-width:0}
+.sel{display:flex;flex-wrap:wrap;gap:.4rem;min-height:44px;align-items:center}
+.sel button{min-height:40px;border-radius:99px;border:0;background:var(--led);color:#05202e;font-weight:700;padding:.3em 1em;cursor:pointer;font-size:.86rem}
+.error{color:#a3341c;font-weight:700;font-size:.85rem;margin:.3rem 0 0;min-height:1.3em}
+.previa{white-space:pre-line;overflow-wrap:anywhere;background:#dcf8d0;border-radius:18px 18px 4px 18px;padding:.9rem 1.1rem;margin:1rem 0 0;font-size:.92rem}
+.datos{padding:1.6rem;list-style:none;margin:0}
+.datos li{display:grid;grid-template-columns:6rem 1fr;gap:.8rem;padding:.65rem 0;border-bottom:1px solid rgba(20,21,26,.1);overflow-wrap:anywhere;font-size:.92rem}
+.mapa{width:100%;height:320px;border:0;border-radius:var(--r);margin-top:1.2rem}
+@media (max-width:860px){.consulta{grid-template-columns:minmax(0,1fr)}}
+.pie{margin-top:clamp(4rem,8vw,7rem);padding:3rem 1rem;text-align:center;background:var(--tinta);color:#fff;border-radius:var(--r) var(--r) 0 0}
+.pie p.m{font:700 clamp(4rem,17vw,13rem)/.9 var(--tit);margin:0;color:transparent;background:linear-gradient(180deg,#fff,#7d8494 55%,#dfe6f2);-webkit-background-clip:text;background-clip:text}
+.pausa{min-height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:.3em 1.2em;cursor:pointer}
+
+@media (max-width:860px){
+  .dock{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));translate:none;flex-direction:row;justify-content:space-around;padding:6px}
+  .dock a{width:auto;flex:1;min-width:0;min-height:50px}
+  .dock .logo,.dock .doc-l{display:none}
+  .dock .wa{display:flex;background:#25d366;color:#06210f;opacity:1}
+  .cuerpo-pag{padding-left:0}
+  html{scroll-padding-top:12px}
+  .lab{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .pod{height:430px;min-height:0;width:min(100%,300px);align-self:center}
+  body{padding-bottom:76px}
+}
+.quieto .fondo i,.quieto .escan,.quieto .pod,.quieto .credencial{animation:none}
+.quieto .det{animation:none}
+.quieto .credencial{transform:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<noscript><style>.det{display:block}</style></noscript>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="aviso">Demo de muestra, no es el sitio oficial de Meel.</p>
+<nav class="dock" aria-label="Secciones">
+  <a class="logo" href="#zonas" aria-label="Meel, inicio">MEEL</a>
+  <a href="#zonas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M5 10h14M12 9v6m-4 6 4-6 4 6"/></svg>Zonas</a>
+  <a href="#tratamientos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Catálogo</a>
+  <a class="doc-l" href="#doctora"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>Doctora</a>
+  <a href="#consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14l-1.5 13h-11zM9 6a3 3 0 0 1 6 0"/></svg>Mi consulta<b id="cuenta" hidden>0</b></a>
+  <a class="wa" href="https://wa.me/5491150981828?text=Hola%2C%20quiero%20pedir%20una%20consulta%20en%20Meel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/></svg>WhatsApp</a>
+</nav>
+
+<div class="cuerpo-pag">
+<main>
+<section class="ancho lab" id="zonas" aria-labelledby="titulo">
+  <div class="intro">
+    <p class="rot">Meel · Cuenca 2290 · CABA</p>
+    <h1 id="titulo">Medicina estética <em>en Villa del Parque</em></h1>
+    <p class="bajada">Tratamientos para tu cuerpo y el cuidado de tu piel, con la mirada de una dermatóloga. Tocá la zona que te gustaría consultar.</p>
+    <div class="acciones"><a class="btn" href="#consulta">Pedí tu consulta</a><a class="btn btn-claro" href="#tratamientos">Ver tratamientos</a></div>
+    <div class="sello"><b>4,6</b><span>★★★★★ · 124 reseñas en Google</span><span class="estado" id="estado"><i></i><span>Horario a confirmar</span></span></div>
+  </div>
+  <div class="pod"><div class="pod-in"><svg viewBox="0 0 220 470" role="img" aria-label="Silueta de frente con la zona elegida marcada">
+          <g class="cuerpo">
+            <ellipse cx="110" cy="44" rx="27" ry="33"/>
+            <path d="M98 74 H122 V92 H98 Z"/>
+            <path d="M70 96 C84 88 136 88 150 96 C162 104 164 130 162 160 L158 222 C156 240 160 252 164 268 L56 268 C60 252 64 240 62 222 L58 160 C56 130 58 104 70 96 Z"/>
+            <path d="M68 100 C52 110 46 140 42 176 L36 246 C35 256 46 258 48 248 L58 180 Z"/>
+            <path d="M152 100 C168 110 174 140 178 176 L184 246 C185 256 174 258 172 248 L162 180 Z"/>
+            <path d="M58 266 H162 C166 300 160 330 156 360 L150 452 C150 462 132 462 132 452 L118 318 H102 L88 452 C88 462 70 462 70 452 L64 360 C60 330 54 300 58 266 Z"/>
+          </g>
+          <g>
+            <ellipse class="z" data-z="frente" cx="110" cy="26" rx="20" ry="9"/>
+            <ellipse class="z" data-z="ojos" cx="110" cy="42" rx="22" ry="6"/>
+            <g class="z" data-z="mejillas"><ellipse cx="96" cy="54" rx="8" ry="9"/><ellipse cx="124" cy="54" rx="8" ry="9"/></g>
+            <ellipse class="z" data-z="labios" cx="110" cy="63" rx="12" ry="6"/>
+            <ellipse class="z" data-z="papada" cx="110" cy="76" rx="14" ry="6"/>
+            <rect class="z" data-z="cuello" x="96" y="78" width="28" height="16" rx="6"/>
+            <ellipse class="z" data-z="piel" cx="110" cy="46" rx="29" ry="34" opacity=".5"/>
+            <g class="z" data-z="brazos"><ellipse cx="52" cy="150" rx="11" ry="34"/><ellipse cx="168" cy="150" rx="11" ry="34"/></g>
+            <ellipse class="z" data-z="abdomen" cx="110" cy="200" rx="34" ry="30"/>
+            <g class="z" data-z="flancos"><ellipse cx="68" cy="222" rx="8" ry="22"/><ellipse cx="152" cy="222" rx="8" ry="22"/></g>
+            <rect class="z" data-z="espalda" x="74" y="104" width="72" height="80" rx="20" opacity=".6"/>
+            <ellipse class="z" data-z="gluteos" cx="110" cy="276" rx="50" ry="14"/>
+            <g class="z" data-z="muslos"><ellipse cx="85" cy="320" rx="20" ry="36"/><ellipse cx="135" cy="320" rx="20" ry="36"/></g>
+            <g class="z" data-z="rodillas"><circle cx="80" cy="372" r="10"/><circle cx="140" cy="372" r="10"/></g>
+            <g class="z" data-z="pantorrillas"><ellipse cx="78" cy="412" rx="9" ry="26"/><ellipse cx="142" cy="412" rx="9" ry="26"/></g>
+          </g>
+        </svg><span class="escan" aria-hidden="true"></span></div></div>
+  <div class="panel-zona vidrio">
+    <h2>¿Qué querés mejorar?</h2>
+    
+        <p class="grupo-z">Rostro</p>
+        <div class="chips" role="group" aria-label="Zonas del rostro">
+          <button class="chip" type="button" aria-pressed="false" data-zona="frente">Frente y cejas</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="ojos">Ojos y ojeras</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="mejillas">Mejillas y pómulos</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="labios">Labios y surcos</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="papada">Papada</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="cuello">Cuello</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="piel">Manchas, poros y textura</button>
+        </div>
+        <p class="grupo-z">Cuerpo</p>
+        <div class="chips" role="group" aria-label="Zonas del cuerpo">
+          <button class="chip" type="button" aria-pressed="false" data-zona="brazos">Brazos</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="abdomen">Abdomen</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="flancos">Flancos</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="espalda">Espalda</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="gluteos">Glúteos</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="muslos">Muslos</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="rodillas">Rodillas</button>
+          <button class="chip" type="button" aria-pressed="false" data-zona="pantorrillas">Pantorrillas</button>
+        </div>
+        
+    <div class="res" id="res" aria-live="polite"><h3>Elegí una zona</h3><p class="nota">Vanquish ME, Venus Legacy y Mesoterapia trabajan sobre el cuerpo en general (adiposidad, celulitis, flacidez): también podés consultar por ellos.</p></div>
+  </div>
+</section>
+
+<section class="secc ancho" id="tratamientos" aria-labelledby="t-trat">
+  <p class="rot">Catálogo</p>
+  <h2 id="t-trat">Doce tratamientos, elegí por dónde mirar</h2>
+  <div class="filtros" role="group" aria-label="Rostro o cuerpo"><span>Dónde</span><button type="button" class="chip" data-donde="" aria-pressed="true">Todo</button><button type="button" class="chip" data-donde="rostro" aria-pressed="false">Rostro</button><button type="button" class="chip" data-donde="cuerpo" aria-pressed="false">Cuerpo</button></div>
+  <div class="filtros" role="group" aria-label="Capa de la piel"><span>Hasta dónde llega</span><button type="button" class="chip" data-capa="" aria-pressed="true">Cualquier capa</button><button type="button" class="chip" data-capa="superficie" aria-pressed="false">Superficie</button><button type="button" class="chip" data-capa="dermis" aria-pressed="false">Dermis</button><button type="button" class="chip" data-capa="grasa" aria-pressed="false">Grasa</button><button type="button" class="chip" data-capa="musculo" aria-pressed="false">Músculo</button></div>
+  <p class="vacio" id="vacio" hidden>No hay tratamientos con esa combinación. Probá con otra capa.</p>
+  <div class="explora"><ul class="lista" id="lista"><li><button type="button" class="fila" data-id="morpheus8" data-donde="rostro cuerpo" data-capas="superficie dermis grasa" aria-expanded="false"><i><img src="img/t-morpheus-sm.webp" alt="" loading="lazy"></i><span><strong>Morpheus8</strong><small>Facial y corporal</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="doublo" data-donde="rostro" data-capas="musculo" aria-expanded="false"><i><img src="img/t-doublo.webp" alt="" loading="lazy"></i><span><strong>Doublo Gold</strong><small>Facial · HIFU</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="etherea" data-donde="rostro" data-capas="superficie" aria-expanded="false"><i><img src="img/t-etherea.webp" alt="" loading="lazy"></i><span><strong>Etherea-MX</strong><small>Facial · Láser y luz pulsada</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="rellenos" data-donde="rostro" data-capas="dermis" aria-expanded="false"><i><img src="img/t-rellenos.webp" alt="" loading="lazy"></i><span><strong>Rellenos con ácido hialurónico</strong><small>Facial · Inyectable</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="radiesse" data-donde="rostro" data-capas="dermis" aria-expanded="false"><i></i><span><strong>Relleno y bioestimulación con Radiesse</strong><small>Facial · Bioestimulación</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="microdermo" data-donde="rostro" data-capas="superficie" aria-expanded="false"><i></i><span><strong>Microdermoabrasión</strong><small>Facial · Superficie</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="cooltech" data-donde="cuerpo" data-capas="grasa" aria-expanded="false"><i><img src="img/t-cooltech.webp" alt="" loading="lazy"></i><span><strong>Cooltech</strong><small>Corporal · Criolipólisis</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="vanquish" data-donde="cuerpo" data-capas="grasa" aria-expanded="false"><i></i><span><strong>Vanquish ME</strong><small>Corporal · Radiofrecuencia</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="emtone" data-donde="cuerpo" data-capas="dermis" aria-expanded="false"><i><img src="img/t-emtone.webp" alt="" loading="lazy"></i><span><strong>Emtone</strong><small>Corporal · Celulitis</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="venus" data-donde="rostro cuerpo" data-capas="dermis" aria-expanded="false"><i></i><span><strong>Venus Legacy</strong><small>Rostro y cuerpo · Radiofrecuencia</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="cmslim" data-donde="cuerpo" data-capas="musculo" aria-expanded="false"><i><img src="img/t-cmslim.webp" alt="" loading="lazy"></i><span><strong>CmSlim</strong><small>Corporal · Músculo</small></span><span aria-hidden="true">→</span></button></li><li><button type="button" class="fila" data-id="mesoterapia" data-donde="rostro cuerpo" data-capas="grasa" aria-expanded="false"><i></i><span><strong>Mesoterapia</strong><small>Cuerpo y cabello</small></span><span aria-hidden="true">→</span></button></li></ul><div class="detalle vidrio" id="detalle"><article class="det" data-id="morpheus8"><div class="det-foto"><img src="img/t-morpheus.webp" alt="Cabezal de microagujas de Morpheus8 sobre la frente" loading="lazy"></div><div class="det-txt"><p class="rot">Facial y corporal</p><h3>Morpheus8</h3><p>Radiofrecuencia fraccionada con microagujas. Trabaja en capas profundas para estimular colágeno y remodelar el tejido debajo de la piel.</p><dl>
+              <dt>Para qué se indica</dt><dd>Arrugas finas, poros dilatados, cicatrices de acné y quirúrgicas, flacidez de rostro, cuello y cuerpo, párpado inferior, manchas por sol y papada.</dd>
+              <dt>Zonas</dt><dd>Ojos, cara, cuello, abdomen, espalda y piernas.</dd></dl><button type="button" class="btn sumar" data-sumar="Morpheus8" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="doublo"><div class="det-foto"><img src="img/t-doublo.webp" alt="Mujer de perfil sobre fondo gris azulado" loading="lazy"></div><div class="det-txt"><p class="rot">Facial · HIFU</p><h3>Doublo Gold</h3><p>Ultrasonido focalizado de alta intensidad. Genera puntos de calor a distintas profundidades, de la epidermis al músculo superficial, sin agujas.</p><dl>
+              <dt>Para qué se indica</dt><dd>Tensado de la piel del rostro, mejillas, cejas, surco nasolabial y papada.</dd>
+              <dt>Antes</dt><dd>Consulta previa para evaluarte y armar el plan.</dd></dl><button type="button" class="btn sumar" data-sumar="Doublo Gold (HIFU)" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="etherea"><div class="det-foto"><img src="img/t-etherea.webp" alt="Rostro de mujer con la piel del rostro iluminada" loading="lazy"></div><div class="det-txt"><p class="rot">Facial · Láser y luz pulsada</p><h3>Etherea-MX</h3><p>Plataforma láser para fotorejuvenecimiento, manchas, marcas de acné, algunas lesiones de rosácea, arrugas y vasitos dilatados del rostro.</p><dl>
+              <dt>Cuándo</dt><dd>Se puede hacer todo el año; la web recomienda otoño e invierno, con menos sol.</dd>
+              <dt>Antes</dt><dd>Diagnóstico con la médica para elegir el procedimiento.</dd></dl><button type="button" class="btn sumar" data-sumar="Etherea-MX" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="rellenos"><div class="det-foto"><img src="img/t-rellenos.webp" alt="Rostro de mujer con la mano en la mejilla sobre fondo gris" loading="lazy"></div><div class="det-txt"><p class="rot">Facial · Inyectable</p><h3>Rellenos con ácido hialurónico</h3><p>Pequeñas infiltraciones para zonas que pierden volumen: surcos nasogenianos, labios, líneas de marioneta, pómulos y ojeras.</p><dl>
+              <dt>Duración de la sesión</dt><dd>Unos 15 minutos, con pomada anestésica o frío local.</dd>
+              <dt>Detalle</dt><dd>Se usa un ácido hialurónico de distinta densidad según la zona.</dd></dl><button type="button" class="btn sumar" data-sumar="Rellenos con ácido hialurónico" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="radiesse"><div class="det-foto"><b aria-hidden="true">Radiesse</b></div><div class="det-txt"><p class="rot">Facial · Bioestimulación</p><h3>Relleno y bioestimulación con Radiesse</h3><p>Hidroxiapatita de calcio para rellenar arrugas y dar volumen. Diluido, estimula colágeno y elastina.</p><dl>
+              <dt>Procedimiento</dt><dd>Ambulatorio, con agujas finas.</dd></dl><button type="button" class="btn sumar" data-sumar="Radiesse" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="microdermo"><div class="det-foto"><b aria-hidden="true">Microdermoabrasión</b></div><div class="det-txt"><p class="rot">Facial · Superficie</p><h3>Microdermoabrasión</h3><p>Un pulido de las capas superficiales con puntas de diamante y succión suave, que se elige según el grosor de tu piel.</p><dl>
+              <dt>Duración de la sesión</dt><dd>Unos 20 minutos; se siente como un masaje facial.</dd>
+              <dt>Sesiones</dt><dd>La web habla de unas 6, una por semana.</dd></dl><button type="button" class="btn sumar" data-sumar="Microdermoabrasión con puntas de diamante" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="cooltech"><div class="det-foto"><img src="img/t-cooltech.webp" alt="Mujer sentada sobre fondo gris claro" loading="lazy"></div><div class="det-txt"><p class="rot">Corporal · Criolipólisis</p><h3>Cooltech</h3><p>Aplicadores con vacío suave que llevan frío intenso (hasta -8 °C) a la grasa localizada. El adipocito es sensible al frío; el tejido de alrededor, no.</p><dl>
+              <dt>Zonas</dt><dd>Papada, cuello, brazos, abdomen, flancos, espalda, glúteo bajo, muslos, rodillas y pantalón de montar.</dd>
+              <dt>Antes</dt><dd>Consulta previa para medir la zona y el volumen. No se hace en embarazo ni lactancia.</dd></dl><button type="button" class="btn sumar" data-sumar="Cooltech" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="vanquish"><div class="det-foto"><b aria-hidden="true">Vanquish ME</b></div><div class="det-txt"><p class="rot">Corporal · Radiofrecuencia</p><h3>Vanquish ME</h3><p>Radiofrecuencia selectiva de campo ancho, sin contacto con la piel, que calienta el tejido adiposo de la zona.</p><dl>
+              <dt>Sesión</dt><dd>Unos 60 minutos, con calor moderado.</dd>
+              <dt>Sesiones</dt><dd>De 4 a 6, una por semana. Pide tomar mucha agua antes y después.</dd></dl><button type="button" class="btn sumar" data-sumar="Vanquish ME" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="emtone"><div class="det-foto"><img src="img/t-emtone.webp" alt="Profesional aplicando Emtone en la parte posterior del muslo" loading="lazy"></div><div class="det-txt"><p class="rot">Corporal · Celulitis</p><h3>Emtone</h3><p>Combina ondas de presión con radiofrecuencia monopolar para trabajar la apariencia de la celulitis y la circulación de la zona.</p><dl>
+              <dt>Zonas</dt><dd>Abdomen, flancos, glúteos, muslos, rodillas y brazos.</dd>
+              <dt>Sesiones</dt><dd>De 4 a 8.</dd></dl><button type="button" class="btn sumar" data-sumar="Emtone" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="venus"><div class="det-foto"><b aria-hidden="true">Venus Legacy</b></div><div class="det-txt"><p class="rot">Rostro y cuerpo · Radiofrecuencia</p><h3>Venus Legacy</h3><p>Radiofrecuencia multipolar y monopolar con vacío. En el rostro, para flacidez y papada; en el cuerpo, celulitis, flacidez y adiposidad.</p><dl>
+              <dt>Sesión</dt><dd>30 minutos por zona, con calor agradable y masaje. Después seguís con tu día.</dd>
+              <dt>Sesiones</dt><dd>De 6 a 8, una por semana.</dd></dl><button type="button" class="btn sumar" data-sumar="Venus Legacy" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="cmslim"><div class="det-foto"><img src="img/t-cmslim.webp" alt="Mujer corriendo vista desde arriba" loading="lazy"></div><div class="det-txt"><p class="rot">Corporal · Músculo</p><h3>CmSlim</h3><p>Un campo electromagnético que llega al músculo y lo contrae de forma continua, con cuatro programas de distinta intensidad.</p><dl>
+              <dt>Sesión</dt><dd>30 minutos.</dd>
+              <dt>Zonas</dt><dd>Glúteos, abdomen, brazos, hombros, muslos y pantorrillas.</dd></dl><button type="button" class="btn sumar" data-sumar="CmSlim" aria-pressed="false">Sumar a mi consulta</button></div></article><article class="det" data-id="mesoterapia"><div class="det-foto"><b aria-hidden="true">Mesoterapia</b></div><div class="det-txt"><p class="rot">Cuerpo y cabello</p><h3>Mesoterapia</h3><p>Medicación aplicada con microagujas. El producto cambia según lo que se trabaja: caída del cabello, celulitis, flacidez o adiposidad localizada.</p><dl>
+              <dt>Sesiones</dt><dd>Unas 8, una por semana.</dd></dl><button type="button" class="btn sumar" data-sumar="Mesoterapia" aria-pressed="false">Sumar a mi consulta</button></div></article></div></div>
+  <p class="nota" style="margin-top:1rem">Según la información de cada tratamiento en la web de Meel. Qué conviene en tu caso lo define la médica en la consulta.</p>
+</section>
+
+<section class="secc ancho doc" id="doctora" aria-labelledby="t-doc">
+  <div class="credencial" id="credencial"><div class="cred-in"><img src="img/dra-sabrina.webp" width="395" height="527" loading="lazy" alt="Dra. Sabrina Giselle Szydlowski, con ambo blanco"><div class="cred-pie"><b>MEEL</b><span>Directora médica</span></div></div></div>
+  <div>
+    <p class="rot">Quién te atiende</p>
+    <h2 id="t-doc">Dra. Sabrina Giselle Szydlowski</h2>
+    <ul class="titulos">
+        <li>Médica dermatóloga egresada de la Universidad de Buenos Aires</li>
+        <li>Miembro titular de la Sociedad Argentina de Dermatología</li>
+        <li>Miembro titular de la Sociedad Argentina de Medicina Estética</li>
+        <li>Miembro fundador de la Sociedad Argentina contra la Psoriasis</li>
+      </ul>
+    <a class="btn" href="#consulta">Pedí tu consulta con la doctora</a>
+  </div>
+</section>
+
+<section class="secc ancho" id="casos" aria-labelledby="t-casos">
+  <p class="rot">Antes y después</p>
+  <h2 id="t-casos">Arrastrá y compará</h2>
+  <div class="casos"><figure class="comp vidrio"><div class="comp-marco"><img src="img/ad-piernas-antes.webp" alt="Antes: parte posterior del muslo con celulitis marcada" loading="lazy"><img class="desp" src="img/ad-piernas-despues.webp" alt="Después: el mismo muslo con la piel más pareja" loading="lazy"><span style="left:12px">Antes</span><span style="right:12px">Después</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después, muslo"></div><figcaption>Muslo · foto publicada en la página de Morpheus8 de su web.</figcaption></figure><figure class="comp vidrio"><div class="comp-marco"><img src="img/ad-flanco-antes.webp" alt="Antes: abdomen y flanco de perfil" loading="lazy"><img class="desp" src="img/ad-flanco-despues.webp" alt="Después: el mismo abdomen y flanco de perfil" loading="lazy"><span style="left:12px">Antes</span><span style="right:12px">Después</span><i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después, abdomen y flanco"></div><figcaption>Abdomen y flanco · foto publicada en la página de Cooltech de su web.</figcaption></figure></div>
+  <p class="nota" style="margin-top:1rem">Las imágenes de antes y después corresponden a personas que realizaron el tratamiento. Cada caso es diferente: la consulta con la médica te ayuda a conocer el tuyo.</p>
+</section>
+
+<section class="secc ancho" aria-labelledby="t-primera">
+  <p class="rot">Tu primera consulta</p>
+  <h2 id="t-primera">Primero te evalúan, después se decide</h2>
+  <ol class="ruta"><li class="vidrio"><b>1</b><h3>Evaluación</h3><p>Contás qué te gustaría mejorar y la médica te evalúa: la zona, tu piel y, si hace falta, el volumen a tratar.</p></li><li class="vidrio"><b>2</b><h3>Plan</h3><p>Con eso se define el tratamiento y el plan de sesiones. En los tratamientos corporales, el valor depende de lo que se mide en el consultorio.</p></li><li class="vidrio"><b>3</b><h3>Antes de empezar</h3><p>Si hay algo por lo que no conviene hacerlo (por ejemplo, embarazo o lactancia en Cooltech), te lo dicen antes de empezar.</p></li></ol>
+</section>
+
+<section class="secc" id="lugar" aria-labelledby="t-lugar">
+  <div class="ancho"><p class="rot">El lugar</p><h2 id="t-lugar">Blanco, plata y luz</h2></div>
+  <div class="carril" tabindex="0" role="region" aria-label="Fotos de Meel, deslizá para ver más">
+    <figure><img src="img/recepcion.webp" loading="lazy" alt="Recepción con mostrador gris plata, escalera y arañas de cristal"><figcaption>Recepción</figcaption></figure>
+    <figure><img src="img/sala.webp" loading="lazy" alt="Sala de espera con sillones blancos y el logo de Meel iluminado"><figcaption>Sala de espera</figcaption></figure>
+    <figure><img src="img/consultorio.webp" loading="lazy" alt="Consultorio con camilla blanca y el cartel de Meel"><figcaption>Consultorio</figcaption></figure>
+    <figure><img src="img/consulta.webp" loading="lazy" alt="La doctora conversando con una paciente en su escritorio"><figcaption>La consulta</figcaption></figure>
+    <figure><img src="img/sesion.webp" loading="lazy" alt="Sesión facial con Morpheus8"><figcaption>En sesión</figcaption></figure>
+  </div>
+</section>
+
+<section class="secc ancho" id="opiniones" aria-labelledby="t-op">
+  <p class="rot">Opiniones</p>
+  <h2 id="t-op">Lo que dicen en Google</h2>
+  <div class="voces">
+    <div class="punt vidrio"><p class="g">4,6</p><p>★★★★★ · 124 reseñas</p><ul class="barras" aria-label="Reseñas por estrellas">
+        <li><span>5★</span><span class="b"><i style="--v:88%"></i></span><span>109</span></li>
+        <li><span>4★</span><span class="b"><i style="--v:2.4%"></i></span><span>3</span></li>
+        <li><span>3★</span><span class="b"><i style="--v:.8%"></i></span><span>1</span></li>
+        <li><span>2★</span><span class="b"><i style="--v:1.6%"></i></span><span>2</span></li>
+        <li><span>1★</span><span class="b"><i style="--v:7.3%"></i></span><span>9</span></li>
+      </ul><a href="https://www.google.com/maps/search/?api=1&amp;query=Meel%20Medicina%20Est%C3%A9tica%20Cuenca%202290" target="_blank" rel="noopener">Ver todas en Google</a></div>
+    <div class="citas"><figure class="cita vidrio"><blockquote>“Excelente atención de principio a fin. Me asesoraron con mucha paciencia, respondieron todas mis dudas y me hicieron sentir muy cómoda durante el procedimiento.”</blockquote><figcaption>María Celeste<span>Opinión de Google</span></figcaption></figure><figure class="cita vidrio"><blockquote>“Excelente experiencia. Cada paciente es única, así te hacen sentir.”</blockquote><figcaption>Rami<span>Opinión de Google</span></figcaption></figure><div><p class="grupo-z">Lo que más se repite en las reseñas</p><div class="temas"><span>El profesionalismo de la doctora</span><span>La Dra. Sabrina</span><span>La atención de las chicas</span><span>Equipos de primera línea</span></div></div></div>
+  </div>
+</section>
+
+<section class="secc ancho" id="consulta" aria-labelledby="t-con">
+  <p class="rot">Mi consulta</p>
+  <h2 id="t-con">Lo que elegiste, listo para mandar</h2>
+  <div class="consulta">
+    <form class="form vidrio" id="form" novalidate>
+      <fieldset><legend>Elegiste</legend><div class="sel" id="sel" aria-live="polite"></div></fieldset>
+      <label for="fTrat">Sumar un tratamiento</label>
+      <select id="fTrat"><option value="">Elegí de la lista (opcional)</option><option>Morpheus8</option><option>Doublo Gold (HIFU)</option><option>Etherea-MX</option><option>Rellenos con ácido hialurónico</option><option>Radiesse</option><option>Microdermoabrasión con puntas de diamante</option><option>Cooltech</option><option>Vanquish ME</option><option>Emtone</option><option>Venus Legacy</option><option>CmSlim</option><option>Mesoterapia</option></select>
+      <label for="fNombre">Tu nombre</label>
+      <input type="text" id="fNombre" autocomplete="given-name" required aria-describedby="fError">
+      <p class="error" id="fError" role="alert"></p>
+      <fieldset><legend>¿Ya viniste a Meel?</legend><div class="chips" data-grupo="vino"><button type="button" class="chip" aria-pressed="false" data-v="Es mi primera vez">Es mi primera vez</button><button type="button" class="chip" aria-pressed="false" data-v="Ya soy paciente">Ya soy paciente</button></div></fieldset>
+      <fieldset><legend>¿Qué horario te queda mejor?</legend><div class="chips" data-grupo="hora"><button type="button" class="chip" aria-pressed="false" data-v="a la mañana">Mañana</button><button type="button" class="chip" aria-pressed="false" data-v="al mediodía">Mediodía</button><button type="button" class="chip" aria-pressed="false" data-v="a la tarde">Tarde</button></div></fieldset>
+      <label for="fMsj">Algo más (opcional)</label>
+      <textarea id="fMsj"></textarea>
+      <p class="previa" id="previa" aria-live="polite"></p>
+      <p style="margin:1rem 0 0"><button class="btn" type="submit" style="width:100%">Enviar por WhatsApp</button></p>
+    </form>
+    <div>
+      <ul class="datos vidrio">
+        <li><b>Dirección</b><span>Cuenca 2290, Villa del Parque, CABA</span></li>
+        <li><b>WhatsApp</b><a href="https://wa.me/5491150981828?text=Hola%2C%20quiero%20pedir%20una%20consulta%20en%20Meel." target="_blank" rel="noopener">11 5098-1828</a></li>
+        <li><b>Teléfono</b><a href="tel:+541175350960">11 7535-0960</a></li>
+        <li><b>Mail</b><a href="mailto:info@meel.com.ar">info@meel.com.ar</a></li>
+        <li><b>Horario</b><span>Lunes a viernes de 9 a 20 h (según Google, a confirmar)</span></li>
+        <li><b>Redes</b><span><a href="https://www.instagram.com/meelmedicinaestetica" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/meelmedicinaestetica/" target="_blank" rel="noopener">Facebook</a></span></li>
+      </ul>
+      <iframe class="mapa" src="https://maps.google.com/maps?q=-34.6091424,-58.4888425&amp;z=16&amp;output=embed" title="Mapa: Meel en Cuenca 2290" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <p class="m" aria-hidden="true">MEEL</p>
+  <p>Medicina estética de elite · Cuenca 2290 · Villa del Parque</p>
+  <button type="button" class="pausa" id="pausa" aria-pressed="false">Pausar movimiento</button>
+  <p style="font-size:.8rem;opacity:.65;margin:1.4rem 0 0">Demo de muestra hecha con la información pública de Meel. No es el sitio oficial.</p>
+</footer>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cromo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f9"/><stop offset=".35" stop-color="#848c9e"/><stop offset=".6" stop-color="#d9dfea"/><stop offset="1" stop-color="#565d6e"/></linearGradient></defs></svg>
+<script>
+(()=>{
+const d=document,root=d.documentElement,$=s=>d.querySelector(s),$$=s=>[...d.querySelectorAll(s)];
+const WA='https://wa.me/5491150981828?text=';
+const ZONAS={
+    frente:{t:'Frente y cejas',l:['Doublo Gold (cejas)','Morpheus8 (arrugas finas)','Etherea-MX (arrugas)']},
+    ojos:{t:'Ojos y ojeras',l:['Morpheus8 (ojos y párpado inferior)','Rellenos con ácido hialurónico (ojeras, bolsas y arrugas alrededor de los ojos)']},
+    mejillas:{t:'Mejillas y pómulos',l:['Doublo Gold (mejillas)','Rellenos con ácido hialurónico (pómulos)','Morpheus8 (cara)']},
+    labios:{t:'Labios y surcos',l:['Rellenos con ácido hialurónico (labios, surcos nasogenianos, marionetas y arrugas alrededor de la boca)','Doublo Gold (surco nasolabial)','Radiesse (arrugas y volumen)']},
+    papada:{t:'Papada',l:['Doublo Gold','Morpheus8','Cooltech','Venus Legacy']},
+    cuello:{t:'Cuello',l:['Morpheus8','Doublo Gold (rostro y cuello)','Cooltech']},
+    piel:{t:'Manchas, poros y textura',l:['Etherea-MX (manchas, marcas de acné, vasitos)','Microdermoabrasión (textura y brillo)','Morpheus8 (poros y cicatrices de acné)']},
+    brazos:{t:'Brazos',l:['Cooltech','Emtone','CmSlim']},
+    abdomen:{t:'Abdomen',l:['Cooltech','Emtone','CmSlim','Morpheus8']},
+    flancos:{t:'Flancos',l:['Cooltech','Emtone']},
+    espalda:{t:'Espalda',l:['Cooltech','Morpheus8']},
+    gluteos:{t:'Glúteos',l:['Cooltech (glúteo bajo)','Emtone','CmSlim']},
+    muslos:{t:'Muslos',l:['Cooltech (interno, externo y pantalón de montar)','Emtone','CmSlim','Morpheus8 (piernas)']},
+    rodillas:{t:'Rodillas',l:['Cooltech','Emtone']},
+    pantorrillas:{t:'Pantorrillas',l:['CmSlim']}
+  };
+const NOMBRES=[["Morpheus8", "Morpheus8"], ["Doublo", "Doublo Gold (HIFU)"], ["Etherea-MX", "Etherea-MX"], ["Rellenos", "Rellenos con ácido hialurónico"], ["Radiesse", "Radiesse"], ["Microdermo", "Microdermoabrasión con puntas de diamante"], ["Cooltech", "Cooltech"], ["Vanquish ME", "Vanquish ME"], ["Emtone", "Emtone"], ["Venus Legacy", "Venus Legacy"], ["CmSlim", "CmSlim"], ["Mesoterapia", "Mesoterapia"]];
+/* selección compartida: escáner, catálogo y formulario */
+const elegidos=new Set();
+function pintarSel(){
+  const s=$('#sel');s.textContent='';
+  if(!elegidos.size){const p=d.createElement('span');p.className='nota';p.textContent='Todavía nada: tocá una zona o sumá un tratamiento. También podés mandarlo así y que te orienten.';s.append(p)}
+  elegidos.forEach(v=>{const b=d.createElement('button');b.type='button';b.textContent=v+'  ✕';b.setAttribute('aria-label','Quitar '+v);b.onclick=()=>{alternar(v);($('#sel button')||$('#fTrat')).focus()};s.append(b)});
+  const c=$('#cuenta');c.textContent=elegidos.size;c.hidden=!elegidos.size;
+  $$('[data-sumar]').forEach(b=>{const on=elegidos.has(b.dataset.sumar);b.setAttribute('aria-pressed',on);
+    if(b.classList.contains('sumar'))b.textContent=on?'✓ En mi consulta':'Sumar a mi consulta';else b.textContent=on?'✓':'+'});
+  armar();
+}
+function alternar(v){elegidos.has(v)?elegidos.delete(v):elegidos.add(v);pintarSel()}
+d.addEventListener('click',e=>{const b=e.target.closest('[data-sumar]');if(b)alternar(b.dataset.sumar)});
+/* escáner */
+let zona='';
+function elegirZona(k){
+  zona=zona===k?'':k;
+  $$('[data-zona]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.zona===zona));
+  $$('.pod .z').forEach(z=>z.classList.toggle('on',z.dataset.z===zona));
+  const r=$('#res');r.textContent='';
+  const h=d.createElement('h3');r.append(h);
+  if(!zona){h.textContent='Elegí una zona';return}
+  const z=ZONAS[zona];h.textContent=z.t;
+  const ul=d.createElement('ul');
+  z.l.forEach(x=>{const li=d.createElement('li'),sp=d.createElement('span'),b=d.createElement('button'),n=NOMBRES.find(n=>x.startsWith(n[0]));
+    sp.textContent=x;li.append(sp);
+    if(n){b.type='button';b.dataset.sumar=n[1];b.setAttribute('aria-label','Sumar '+n[1]+' a mi consulta');li.append(b)}
+    ul.append(li)});
+  const p=d.createElement('p');p.className='nota';p.textContent='Estos tratamientos nombran esta zona en la web de Meel. La médica define en la consulta cuál conviene.';
+  const bz=d.createElement('button');bz.type='button';bz.className='btn sumar';bz.dataset.sumar='Zona: '+z.t;bz.style.marginTop='.8rem';
+  r.append(ul,p,bz);pintarSel();
+}
+d.addEventListener('click',e=>{const t=e.target.closest('[data-zona],.pod .z');if(t)elegirZona(t.dataset.zona||t.dataset.z)});
+/* catálogo */
+const lista=$('#lista'),detalle=$('#detalle'),dets=$$('.det'),filas=$$('.fila'),chico=matchMedia('(max-width:860px)');
+let actual=filas[0].dataset.id,abierto=!chico.matches;
+function mostrar(){
+  filas.forEach(f=>f.setAttribute('aria-expanded',abierto&&f.dataset.id===actual));
+  dets.forEach(x=>{const on=abierto&&x.dataset.id===actual;x.classList.toggle('on',on);
+    if(chico.matches)$('.fila[data-id="'+x.dataset.id+'"]').parentNode.append(x);else detalle.append(x)});
+}
+filas.forEach(f=>f.addEventListener('click',()=>{abierto=!(chico.matches&&abierto&&actual===f.dataset.id);actual=f.dataset.id;mostrar();
+  if(chico.matches&&abierto)f.scrollIntoView({block:'start'})}));
+chico.addEventListener('change',()=>{abierto=!chico.matches;mostrar()});
+let donde='',capa='';
+function filtrar(){
+  let primero='';
+  filas.forEach(f=>{const ok=(!donde||f.dataset.donde.includes(donde))&&(!capa||f.dataset.capas.includes(capa));f.parentNode.hidden=!ok;if(ok&&!primero)primero=f.dataset.id});
+  $('#vacio').hidden=!!primero;detalle.style.visibility=primero?'':'hidden';
+  if(primero&&$('.fila[data-id="'+actual+'"]').parentNode.hidden){actual=primero;abierto=!chico.matches}
+  mostrar();
+}
+$$('.filtros button').forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  if('donde' in b.dataset)donde=b.dataset.donde;else capa=b.dataset.capa;filtrar()}));
+/* comparadores */
+$$('.comp-marco input').forEach(i=>i.addEventListener('input',()=>i.parentNode.style.setProperty('--c',i.value+'%')));
+/* formulario */
+const elegido={vino:'',hora:''};
+function texto(){
+  const n=$('#fNombre').value.trim(),m=$('#fMsj').value.trim();
+  let s='Hola'+(n?', soy '+n:'')+'. Quiero pedir una consulta en Meel.';
+  const z=[...elegidos].filter(v=>v.startsWith('Zona: ')).map(v=>v.slice(6).toLowerCase()),t=[...elegidos].filter(v=>!v.startsWith('Zona: '));
+  if(t.length)s+='\nMe interesa: '+t.join(', ')+'.';
+  if(z.length)s+='\nZonas: '+z.join(', ')+'.';
+  if(!elegidos.size)s+='\nTodavía no sé qué tratamiento me conviene.';
+  if(elegido.vino)s+='\n'+elegido.vino+'.';
+  if(elegido.hora)s+='\nMe queda mejor '+elegido.hora+'.';
+  if(m)s+='\n'+m;
+  return s;
+}
+function armar(){$('#previa').textContent=texto()}
+$('#form').addEventListener('input',()=>{$('#fError').textContent='';armar()});
+$('#fTrat').addEventListener('change',e=>{if(e.target.value){elegidos.add(e.target.value);e.target.value='';pintarSel()}});
+$$('[data-grupo]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';
+  g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on);elegido[g.dataset.grupo]=on?b.dataset.v:'';armar()}));
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fNombre');
+  if(!n.value.trim()){$('#fError').textContent='Contanos tu nombre para armar el mensaje.';n.focus();return}
+  window.open(WA+encodeURIComponent(texto()),'_blank','noopener')});
+/* abierto o cerrado, hora de Buenos Aires */
+function estado(){const a=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Buenos_Aires'})),h=a.getHours()+a.getMinutes()/60,ok=a.getDay()>=1&&a.getDay()<=5&&h>=9&&h<20;
+  const el=$('#estado');el.classList.toggle('abierto',ok);el.lastElementChild.textContent=ok?'Abierto ahora':'Cerrado ahora'}
+estado();setInterval(estado,60000);
+/* movimiento */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)'),pausa=$('#pausa'),cred=$('#credencial');let quieto=reduce.matches;
+function mov(){root.classList.toggle('quieto',quieto);pausa.setAttribute('aria-pressed',quieto);pausa.textContent=quieto?'Activar movimiento':'Pausar movimiento'}
+pausa.addEventListener('click',()=>{quieto=!quieto;mov()});
+cred.addEventListener('pointermove',e=>{if(quieto||e.pointerType!=='mouse')return;const r=cred.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  cred.style.setProperty('--ry',((x-.5)*12)+'deg');cred.style.setProperty('--rx',((.5-y)*10)+'deg');cred.firstElementChild.style.setProperty('--mx',x*100+'%');cred.firstElementChild.style.setProperty('--my',y*100+'%')});
+cred.addEventListener('pointerleave',()=>{cred.style.removeProperty('--rx');cred.style.removeProperty('--ry')});
+/* sección activa en el dock */
+const enlaces=$$('.dock a[href^="#"]:not(.logo)');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enlaces.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'}).observe($('#zonas'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)enlaces.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['tratamientos','doctora','consulta'].forEach(i=>io.observe(d.getElementById(i)));
+mov();mostrar();pintarSel();
+})();
+</script>
+</body>
+</html>
